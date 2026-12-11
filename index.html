@@ -1,0 +1,2216 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>JAIN AGENCY Portal</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>window.PORTAL_API = "https://script.google.com/macros/s/AKfycbxVXKv-lylgG5Xrgn1DFGeL6mdTD-riPzZYTOSOaRFIVUU_cE8GaZfhH0iHmF0_ho_KLA/exec";</script>
+  <script src="shim.js"></script>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <style>
+  :root {
+    --ivory: #FAF7F0;
+    --blue: #1B3A5C;
+    --teal: #2A9D8F;
+    --gold: #C9A227;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --border: #e8e2d4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--ivory); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  #app { max-width: 560px; margin: 0 auto; min-height: 100vh; }
+  .hidden { display: none !important; }
+  .screen { min-height: 100vh; }
+  .center { display: flex; align-items: center; justify-content: center; }
+  .spinner { width: 36px; height: 36px; border: 4px solid var(--border); border-top-color: var(--teal);
+    border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+   
+  .login-wrap { padding: 40px 20px; text-align: center; }
+  .brand { font-weight: 800; letter-spacing: 3px; color: var(--blue); font-size: 26px; }
+  .brand-line { width: 60px; height: 3px; background: var(--gold); margin: 10px auto 28px; border-radius: 2px; }
+  select { width: 100%; padding: 14px; font-size: 17px; border: 1px solid var(--border); border-radius: 10px;
+    background: #fff; color: var(--text); }
+  .dots { display: flex; justify-content: center; gap: 16px; margin: 26px 0 18px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--blue); }
+  .dot.on { background: var(--blue); }
+  .err { color: #c0392b; min-height: 22px; font-size: 14px; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 8px auto 0; }
+  .key { padding: 18px 0; font-size: 24px; border: none; border-radius: 14px; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08); color: var(--blue); cursor: pointer; user-select: none; }
+  .key:active { background: #efe9da; }
+  .key.ghost { background: transparent; box-shadow: none; font-size: 16px; color: var(--muted); }
+
+   
+  .header { background: var(--blue); color: #fff; border-bottom: 3px solid var(--gold);
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 5; }
+  .header .b { font-weight: 800; letter-spacing: 2px; font-size: 16px; }
+  .header .u { font-size: 13px; opacity: .9; }
+  .btn { border: none; border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  .btn-light { background: rgba(255,255,255,.15); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--blue); color: var(--blue); }
+
+  .content { padding: 14px 16px 40px; }
+  .prev { font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--blue); margin: 22px 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--teal);
+    border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; color: var(--blue); }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 6px; text-align: center;
+    cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .tile:active { transform: scale(.97); }
+  .tile .i { font-size: 28px; }
+  .tile .n { margin-top: 6px; font-size: 13px; color: var(--blue); font-weight: 600; }
+
+   
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tabs .btn.active { background: var(--blue); color: #fff; }
+  .log { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
+  .log .t { font-weight: 600; color: var(--blue); }
+  .log .fail { color: #c0392b; font-weight: 700; }
+  .log .ok { color: var(--teal); font-weight: 700; }
+
+  .cs { text-align: center; padding: 60px 20px; }
+  .cs .i { font-size: 56px; }
+  .cs h2 { color: var(--blue); margin: 12px 0 6px; }
+  .cs p { color: var(--muted); }
+
+   
+  .card h3 .sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .card h3 .count { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 6px; border-radius: 11px;
+    background: var(--teal); color: #fff; font-size: 12px; text-align: center; }
+  .card.gold { border-left-color: var(--gold); }
+  .card.blue { border-left-color: var(--blue); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  .tbl td { padding: 8px 4px; border-bottom: 1px solid #f1ece0; }
+  .tbl tr.link td:first-child { color: var(--blue); font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .tbl .num { text-align: right; white-space: nowrap; }
+  .g { color: #1e8e3e; font-weight: 700; } .y { color: #b7791f; font-weight: 700; } .r { color: #c0392b; font-weight: 700; }
+  .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .chip { flex: 1; min-width: 70px; text-align: center; border-radius: 10px; padding: 8px 4px; background: #f6f2e8; font-size: 12px; }
+  .chip b { display: block; font-size: 20px; }
+  .item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #f1ece0; }
+  .item:first-of-type { border-top: none; }
+  .list-card .item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .item-main { flex: 1; min-width: 0; }
+  .item-t { font-weight: 600; color: var(--text); font-size: 14px; }
+  .item-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .item-s .od { color: #c0392b; font-weight: 700; }
+  .item-s .td { color: var(--teal); font-weight: 700; }
+  .badges { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #eef3f8; color: var(--blue); }
+  .badge.cov { background: #fff4d6; color: #8a6d00; }
+  .badge.off { background: #f3f3f3; color: #888; }
+  .btn-done { min-width: 64px; }
+  .btn:disabled { opacity: .5; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; }
+  .btn-danger { background: transparent; border: 1px solid #c0392b; color: #c0392b; }
+  .tabs.scroll { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .tabs.scroll .btn { white-space: nowrap; }
+  .pay { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #f1ece0; font-size: 13px; }
+  .pay:first-of-type { border-top: none; }
+  .pay .amt { font-weight: 700; color: var(--blue); white-space: nowrap; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 15; display: flex; align-items: flex-end; justify-content: center; }
+  .modal { background: var(--ivory); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    border-radius: 16px 16px 0 0; padding: 14px 16px 24px; }
+  .modal-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .modal-h strong { color: var(--blue); font-size: 16px; }
+  .modal-x { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+  .fld { margin-bottom: 10px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .fld input, .fld select { width: 100%; padding: 10px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  .row2 { display: flex; gap: 8px; } .row2 > * { flex: 1; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .filters select, .filters input { padding: 8px; font-size: 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; width: 100%; }
+  .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .thumb { position: relative; width: 72px; height: 72px; }
+  .thumb img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+  .thumb button { position: absolute; top: -6px; right: -6px; border: none; border-radius: 50%; width: 22px; height: 22px;
+    background: #c0392b; color: #fff; font-size: 13px; cursor: pointer; }
+  .file-btn { display: inline-block; position: relative; overflow: hidden; }
+  .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .btn-full { width: 100%; padding: 12px; font-size: 16px; margin-top: 6px; }
+
+   
+  .fld textarea { width: 100%; padding: 10px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; font-family: inherit; min-height: 64px; resize: vertical; }
+  .fld input[readonly] { background: #f3efe5; color: var(--muted); }
+  .fld .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .picker-wrap { position: relative; }
+  .picker-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 12; background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; max-height: 260px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .picker-opt { padding: 10px 12px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; cursor: pointer;
+    border-bottom: 1px solid #f3efe5; }
+  .picker-opt:active { background: #efe9da; }
+  .picker-empty { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+  .chk-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1ece0; }
+  .chk-row label { flex: 1; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .chk-row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--teal); }
+  .chk-row input[type=number] { width: 70px; padding: 8px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px; }
+  .chk-row input[type=number]:disabled { background: #f3efe5; }
+  .file-list { margin-top: 8px; }
+  .file-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
+  .file-row img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  .file-row .pdf { width: 44px; height: 44px; border-radius: 6px; background: #eef3f8; color: var(--blue); display: flex;
+    align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .file-row span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .head-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
+  .head-box div { padding: 2px 0; }
+  .head-box b { color: var(--blue); display: inline-block; min-width: 70px; }
+  .sample-card { position: relative; }
+  .sample-card .rm { position: absolute; top: 10px; right: 10px; }
+  .done-box { text-align: center; padding: 40px 10px; }
+  .done-box .big { font-size: 22px; font-weight: 800; color: var(--blue); margin: 10px 0; }
+  .click { cursor: pointer; }
+
+   
+  .htiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (min-width: 480px) { .htiles { grid-template-columns: repeat(4, 1fr); } }
+  .htile { background: #fff; border: 1px solid var(--border); border-top: 4px solid #cfcac0; border-radius: 12px;
+    padding: 10px 10px 8px; cursor: pointer; user-select: none; min-height: 84px; }
+  .htile:active { transform: scale(.97); }
+  .htile .ht-t { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .htile .ht-v { font-size: 20px; font-weight: 800; color: #9aa0a6; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .htile .ht-s { font-size: 11px; color: var(--muted); }
+  .htile.on { border-top-color: var(--teal); }
+  .htile.on .ht-t, .htile.on .ht-v { color: var(--teal); }
+  .htile.gold { border-top-color: var(--gold); }
+  .htile.gold .ht-t, .htile.gold .ht-v { color: #9a7b12; }
+  .htile.zero { background: #f6f4ef; }
+  .htile.open { box-shadow: 0 0 0 2px var(--blue) inset; }
+  .htile .ht-v .g, .htile .ht-v .y, .htile .ht-v .r { font-weight: 800; }
+
+   
+  .badge.uH { background: #ffebee; color: #b71c1c; font-weight: 700; }
+  .badge.uM { background: #fff8e1; color: #7c5800; font-weight: 700; }
+  .badge.uL { background: #e3f2fd; color: #1565c0; font-weight: 700; }
+  .dl-btns { display: flex; flex-direction: column; gap: 6px; }
+  .dl-new { background: #fff; border: 1px dashed var(--gold); border-radius: 10px; padding: 10px; margin: 6px 0 10px; }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 30; max-width: 90%; }
+</style>
+</head>
+<body>
+  <div id="app">
+    <div id="loading" class="screen center"><div class="spinner"></div></div>
+    <div id="loginScreen" class="screen hidden">
+  <div class="login-wrap">
+    <div class="brand">JAIN AGENCY</div>
+    <div class="brand-line"></div>
+    <select id="loginName"><option value="">Select your name</option></select>
+    <div class="dots" id="pinDots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="err" id="loginErr"></div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key ghost" data-k="C">Clear</button><button class="key" data-k="0">0</button><button class="key ghost" data-k="B">&#9003;</button>
+    </div>
+  </div>
+</div>
+    <div id="homeScreen" class="screen hidden">
+  <div class="header">
+    <div>
+      <div class="b">JAIN AGENCY</div>
+      <div class="u" id="hdrUser"></div>
+    </div>
+    <button class="btn btn-light" id="btnLogout">Logout</button>
+  </div>
+
+  <div class="content" id="homeMain">
+    <div class="prev">
+      <span id="prevLogin">Previous login: —</span>
+      <button class="btn btn-outline" id="btnLogs">Logs</button>
+    </div>
+
+    <div id="placeholderCards" style="margin-top:14px"></div>
+
+    <div class="section-title">APPS</div>
+    <div class="tiles" id="appTiles"></div>
+  </div>
+
+  <div class="content hidden" id="logsView">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <button class="btn btn-outline" id="btnLogsBack">&larr; Back</button>
+      <strong style="color:var(--blue)">Login history</strong>
+    </div>
+    <div class="tabs" id="logTabs">
+      <button class="btn btn-outline active" data-t="mine">Mine</button>
+      <button class="btn btn-outline hidden" data-t="all" id="tabAll">All</button>
+    </div>
+    <div id="logList"></div>
+  </div>
+</div>
+    <div id="comingSoonScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="btnCsBack">&larr; Back</button>
+    <div class="b">JAIN AGENCY</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="cs">
+    <div class="i" id="csIcon"></div>
+    <h2 id="csTitle"></h2>
+    <p>Coming soon</p>
+  </div>
+</div>
+    <div id="checklistScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="clBack">&larr; Back</button>
+    <div class="b">CHECKLIST</div>
+    <button class="btn btn-light" id="clManage" style="visibility:hidden">Manage</button>
+  </div>
+  <div class="content">
+    <div class="tabs scroll" id="clTabs"></div>
+    <div id="clList" class="list-card"></div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var cl = { data: null, tab: 'due' };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+
+  P.openChecklist = function () {
+    P.show('checklistScreen');
+    load();
+  };
+
+  function load() {
+    $('clList').innerHTML = spinner();
+    P.call('getMyChecklist', [P.state.token], function (d) {
+      cl.data = d;
+      $('clManage').style.visibility = d.canManage ? 'visible' : 'hidden';
+      if (!d.tabs.some(function (t) { return t.key === cl.tab; })) cl.tab = 'due';
+      render();
+    }, function (msg) { $('clList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+
+  function render() {
+    var d = cl.data;
+    $('clTabs').innerHTML = d.tabs.map(function (t) {
+      return '<button class="btn btn-outline' + (t.key === cl.tab ? ' active' : '') + '" data-tab="' + esc(t.key) + '">' +
+        esc(t.label) + ' (' + t.items.length + ')</button>';
+    }).join('');
+    var tab = d.tabs.filter(function (t) { return t.key === cl.tab; })[0] || d.tabs[0];
+    $('clList').innerHTML = tab.items.length ? tab.items.map(P.itemHtml).join('')
+      : '<p class="muted">' + (tab.key === 'due' ? 'Nothing due. Well done!' : 'No tasks.') + '</p>';
+  }
+
+  $('clTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    cl.tab = b.dataset.tab; render();
+  });
+  $('clBack').addEventListener('click', function () { P.loadHome(); });
+  $('clManage').addEventListener('click', function () { if (P.openAdmin) P.openAdmin(); });
+  P.bindDone($('clList'), load);
+
+   
+
+   
+  function compress(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1280, w = img.naturalWidth, h = img.naturalHeight;
+        var k = Math.min(1, max / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        cb(cv.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { cb(null); };
+    reader.readAsDataURL(file);
+  }
+
+  function submitDone(it, amount, photos, onOk, onFail) {
+    P.call('markDone', [P.state.token, it.taskId, amount, photos], function (res) {
+      P.toast('Done (' + res.result + '). Next due ' + res.nextDue);
+      onOk();
+    }, onFail);
+  }
+
+  P.openDone = function (it, btn, after) {
+    after = after || function () {};
+    if (!it.needPhoto && !it.needAmount) {
+      btn.disabled = true; btn.textContent = '...';
+      submitDone(it, '', [], function () { after(); }, function (msg) {
+        btn.disabled = false; btn.textContent = 'Done'; P.toast(msg);
+      });
+      return;
+    }
+
+    var photos = [];
+    var html = '<div class="muted" style="margin-bottom:10px">' + esc(it.taskId) + ' · ' + esc(it.dueText) +
+      (it.coveringFor ? ' · Covering for ' + esc(it.coveringFor) : '') + '</div>';
+    if (it.needAmount) {
+      html += '<div class="fld"><label>Amount (₹)</label><input id="dnAmt" type="number" inputmode="decimal" step="0.01" value="' +
+        esc(it.amount) + '"></div>';
+    }
+    if (it.needPhoto) {
+      html += '<div class="fld"><label>Photo proof (at least 1)</label>' +
+        '<div class="row2"><span class="btn btn-outline file-btn">Camera<input id="dnCam" type="file" accept="image/*" capture="environment"></span>' +
+        '<span class="btn btn-outline file-btn">Choose file<input id="dnFile" type="file" accept="image/*" multiple></span></div>' +
+        '<div class="thumbs" id="dnThumbs"></div></div>';
+    }
+    html += '<div class="err" id="dnErr"></div><button class="btn btn-teal btn-full" id="dnSave">Mark Done</button>';
+    P.modal(it.task, html);
+
+    function renderThumbs() {
+      var el = $('dnThumbs'); if (!el) return;
+      el.innerHTML = photos.map(function (p, i) {
+        return '<div class="thumb"><img src="' + p + '"><button data-rm="' + i + '">&times;</button></div>';
+      }).join('');
+    }
+    function addFiles(files) {
+      Array.prototype.forEach.call(files || [], function (f) {
+        if (photos.length >= 6) { P.toast('Maximum 6 photos'); return; }
+        compress(f, function (data) {
+          if (!data) { P.toast('Could not read image'); return; }
+          if (photos.length < 6) { photos.push(data); renderThumbs(); }
+        });
+      });
+    }
+    if (it.needPhoto) {
+      $('dnCam').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+      $('dnFile').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+      $('dnThumbs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-rm]'); if (!b) return;
+        photos.splice(+b.dataset.rm, 1); renderThumbs();
+      });
+    }
+    $('dnSave').addEventListener('click', function () {
+      var amt = it.needAmount ? $('dnAmt').value.trim() : '';
+      if (it.needAmount && !amt) { $('dnErr').textContent = 'Please enter the amount.'; return; }
+      if (it.needPhoto && !photos.length) { $('dnErr').textContent = 'Please add at least 1 photo.'; return; }
+      var b = this; b.disabled = true; b.textContent = 'Saving...';
+      submitDone(it, amt, photos, function () { P.closeModal(); after(); }, function (msg) {
+        b.disabled = false; b.textContent = 'Mark Done'; $('dnErr').textContent = msg;
+      });
+    });
+  };
+});
+</script>
+    <div id="adminScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="adBack">&larr; Back</button>
+    <div class="b">MANAGE</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs scroll" id="adTabs">
+      <button class="btn btn-outline active" data-t="tasks">Tasks</button>
+      <button class="btn btn-outline" data-t="absence" id="adTabAbs">Absence</button>
+      <button class="btn btn-outline" data-t="reassign" id="adTabRe">Reassign</button>
+      <button class="btn btn-outline" data-t="log">Done Log</button>
+    </div>
+
+    <div id="adTasks">
+      <div class="filters">
+        <select id="fDoer"><option value="">All doers</option></select>
+        <select id="fFreq"><option value="">All frequencies</option></select>
+        <select id="fGroup"><option value="">All groups</option></select>
+        <input id="fSearch" type="search" placeholder="Search">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <label class="muted"><input type="checkbox" id="fInactive"> Show inactive</label>
+        <button class="btn btn-teal hidden" id="adAdd">+ Add task</button>
+      </div>
+      <div id="adTaskList" class="list-card"></div>
+    </div>
+
+    <div id="adAbsence" class="hidden">
+      <div id="adAbsForm"></div>
+      <div id="adAbsList" class="list-card"></div>
+    </div>
+
+    <div id="adReassign" class="hidden">
+      <div id="adReForm"></div>
+      <div id="adReList" class="list-card"></div>
+    </div>
+
+    <div id="adLog" class="hidden">
+      <div class="filters" style="grid-template-columns:1fr"><input id="lgSearch" type="search" placeholder="Search task, ID or name"></div>
+      <div id="adLogList" class="list-card"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var ad = { meta: null, tab: 'tasks', tasksById: {}, filtersReady: false };
+  var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function opts(list, sel, first) {
+    return (first || '') + list.map(function (v) {
+      var val = typeof v === 'object' ? v.v : v, lab = typeof v === 'object' ? v.l : v;
+      return '<option value="' + esc(val) + '"' + (String(val) === String(sel) ? ' selected' : '') + '>' + esc(lab) + '</option>';
+    }).join('');
+  }
+  
+
+  function confirmAction(title, question, confirmLabel, serverFn, args, okMsg, reload) {
+    P.modal(title,
+      '<p style="font-size:15px;color:var(--text);margin:4px 0 16px">' + esc(question) + '</p>' +
+      '<div class="err" id="cfErr"></div>' +
+      '<div class="row2"><button class="btn btn-outline btn-full" id="cfCancel">Cancel</button>' +
+      '<button class="btn btn-teal btn-full" id="cfOk">' + esc(confirmLabel || 'Confirm') + '</button></div>');
+    $('cfCancel').addEventListener('click', P.closeModal);
+    $('cfOk').addEventListener('click', function () {
+      var b = this; b.disabled = true; b.textContent = 'Please wait...';
+      $('cfCancel').disabled = true;
+      P.call(serverFn, args, function (res) {
+        P.closeModal();
+        P.toast(okMsg(res));
+        reload();
+      }, function (msg) {
+        b.disabled = false; b.textContent = confirmLabel || 'Confirm';
+        $('cfCancel').disabled = false;
+        $('cfErr').textContent = msg;
+      });
+    });
+  }
+  function shortDate(s) { return String(s || '').slice(0, 6); } 
+
+  P.openAdmin = function () {
+    P.show('adminScreen');
+    switchTab('tasks');
+  };
+
+  function switchTab(t) {
+    ad.tab = t;
+    Array.prototype.forEach.call($('adTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    ['tasks', 'absence', 'reassign', 'log'].forEach(function (k) {
+      $({ tasks: 'adTasks', absence: 'adAbsence', reassign: 'adReassign', log: 'adLog' }[k]).classList.toggle('hidden', k !== t);
+    });
+    if (t === 'tasks') loadTasks();
+    if (t === 'absence' || t === 'reassign') loadBuddy();
+    if (t === 'log') loadLog();
+  }
+
+   
+  function filters() {
+    return { doer: $('fDoer').value, freq: $('fFreq').value, group: $('fGroup').value,
+      search: $('fSearch').value, showInactive: $('fInactive').checked };
+  }
+
+  function loadTasks() {
+    $('adTaskList').innerHTML = spinner();
+    P.call('getAllTasks', [P.state.token, filters()], function (d) {
+      ad.meta = d;
+      $('adTabAbs').classList.toggle('hidden', !d.canBuddy);
+      $('adTabRe').classList.toggle('hidden', !d.canBuddy);
+      $('adAdd').classList.toggle('hidden', !d.canForm);
+      if (!ad.filtersReady) {
+        $('fDoer').innerHTML = opts(d.doers, '', '<option value="">All doers</option>');
+        $('fFreq').innerHTML = opts(d.frequencies, '', '<option value="">All frequencies</option>');
+        $('fGroup').innerHTML = opts(d.groups, '', '<option value="">All groups</option>');
+        ad.filtersReady = true;
+      }
+      renderTasks();
+    }, function (msg) { $('adTaskList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+
+  function ruleText(t) {
+    if (t.freq === 'Daily') return 'Daily' + (t.time ? ' at ' + t.time : '');
+    if (t.freq === 'Weekly') return 'Weekly · ' + (t.rule || '-');
+    if (t.freq === 'Monthly') return 'Monthly · ' + (t.rule === 'LastSat' ? 'Last Saturday' : 'day ' + (t.rule || '-'));
+    if (t.freq === 'Bi-Monthly') return 'Bi-Monthly · day ' + (t.rule || '-');
+    return t.freq;
+  }
+
+  function renderTasks() {
+    var d = ad.meta;
+    ad.tasksById = {};
+    $('adTaskList').innerHTML = '<p class="muted" style="margin:0 0 8px">' + d.tasks.length + ' task(s)</p>' +
+      (d.tasks.map(function (t) {
+        ad.tasksById[t.taskId] = t;
+        var badges = '';
+        if (t.proof && t.proof !== 'None') badges += '<span class="badge">' + esc(t.proof) + '</span>';
+        if (t.amount !== '') badges += '<span class="badge">' + esc(P.fmtAmt(t.amount)) + '</span>';
+        if (t.via) badges += '<span class="badge cov">With ' + esc(t.assignee) + ' (' + esc(t.via) + ')</span>';
+        if (!t.active) badges += '<span class="badge off">Inactive</span>';
+        if (t.private) badges += '<span class="badge">Private</span>';
+        var od = t.due && t.due < d.today;
+        return '<div class="item"><div class="item-main">' +
+          '<div class="item-t">' + esc(t.task) + '</div>' +
+          '<div class="item-s">' + esc(t.taskId) + ' · ' + esc(ruleText(t)) + ' · ' + esc(t.doer) + (t.group ? ' · ' + esc(t.group) : '') + '</div>' +
+          '<div class="item-s">Next: <span class="' + (od ? 'od' : '') + '">' + esc(t.dueFmt || '-') + '</span> · ' + esc(t.dueText) + '</div>' +
+          (badges ? '<div class="badges">' + badges + '</div>' : '') + '</div>' +
+          (d.canForm ? '<div style="display:flex;flex-direction:column;gap:6px">' +
+            '<button class="btn btn-outline btn-sm" data-edit="' + esc(t.taskId) + '">Edit</button>' +
+            (d.canEdit ? '<button class="btn btn-sm ' + (t.active ? 'btn-danger' : 'btn-teal') + '" data-act="' + esc(t.taskId) + '">' +
+            (t.active ? 'Deactivate' : 'Activate') + '</button>' : '') + '</div>' : '') +
+          '</div>';
+      }).join('') || '<p class="muted">No tasks match.</p>');
+  }
+
+  var searchT;
+  $('fSearch').addEventListener('input', function () { clearTimeout(searchT); searchT = setTimeout(loadTasks, 400); });
+  ['fDoer', 'fFreq', 'fGroup', 'fInactive'].forEach(function (id) { $(id).addEventListener('change', loadTasks); });
+  $('adAdd').addEventListener('click', function () { openForm(null); });
+  $('adTaskList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-edit]');
+    if (b) { openForm(ad.tasksById[b.dataset.edit]); return; }
+    b = e.target.closest('[data-act]');
+    if (b) {
+      var t = ad.tasksById[b.dataset.act];
+      var verb = t.active ? 'Deactivate' : 'Activate';
+      confirmAction(verb + ' task', verb + ' ' + t.taskId + ' - ' + t.task + ' (' + t.doer + ')?', verb,
+        'setActive', [P.state.token, t.taskId, !t.active],
+        function () { return t.taskId + (t.active ? ' deactivated' : ' activated'); }, loadTasks);
+    }
+  });
+
+   
+  function openForm(t) {
+    var d = ad.meta, isEdit = !!t;
+    t = t || { task: '', group: '', doer: '', freq: 'Daily', rule: '', time: '19:00', due: d.today, proof: 'None', amount: '' };
+    var dueParts = (t.due || d.today).split('-');
+    var pr = String(t.proof || '').toLowerCase(), hasP = /photo|image|pic/.test(pr), hasA = /amount|amt/.test(pr);
+    t.proof = hasA && hasP ? 'Amount+Photo' : hasP ? 'Photo' : hasA ? 'Amount' : 'None';
+    var groupOpts = opts(d.groups, t.group, '<option value="">(No group)</option>') + '<option value="__new">+ New group</option>';
+    var html =
+      '<div class="fld"><label>Task</label><input id="tfTask" value="' + esc(t.task) + '"></div>' +
+      '<div class="fld"><label>Group</label><select id="tfGroup">' + groupOpts + '</select>' +
+      '<input id="tfGroupNew" class="hidden" style="margin-top:6px" placeholder="New group name"></div>' +
+      '<div class="fld"><label>Doer</label><select id="tfDoer">' + opts(d.doers, t.doer, '<option value="">Select</option>') + '</select></div>' +
+      '<div class="fld"><label>Frequency</label><select id="tfFreq">' + opts(d.frequencies, t.freq) + '</select></div>' +
+      '<div id="tfDue"></div>' +
+      '<div class="row2"><div class="fld"><label>Proof</label><select id="tfProof">' + opts(d.proofs, t.proof || 'None') + '</select></div>' +
+      '<div class="fld"><label>Amount (optional)</label><input id="tfAmt" type="number" step="0.01" value="' + esc(t.amount) + '"></div></div>' +
+      '<div class="fld"><label>' + (isEdit ? 'Next due from' : 'Start date') + '</label><input id="tfStart" type="date" value="' + esc(t.due || d.today) + '"></div>' +
+      (d.canPrivate ? '<div class="fld"><label><input type="checkbox" id="tfPrivate"' + (t.private ? ' checked' : '') + '> Private (only Owner can see)</label></div>' : '') +
+      '<div class="err" id="tfErr"></div>' +
+      '<button class="btn btn-teal btn-full" id="tfSave">' + (isEdit ? 'Save changes' : 'Add task') + '</button>';
+    P.modal(isEdit ? 'Edit ' + t.taskId : 'Add task', html);
+
+    
+    if (t.doer && d.doers.indexOf(t.doer) < 0) $('tfDoer').innerHTML += '<option selected>' + esc(t.doer) + '</option>';
+
+    function renderDue() {
+      var f = $('tfFreq').value, h = '';
+      if (f === 'Daily') {
+        h = '<div class="fld"><label>Due time</label><input id="tdTime" type="time" value="' + esc(t.time || '19:00') + '"></div>';
+      } else if (f === 'Weekly') {
+        h = '<div class="fld"><label>Weekday</label><select id="tdWeekday">' + opts(WEEKDAYS, t.rule || 'Sat') + '</select></div>';
+      } else if (f === 'Monthly') {
+        var days = []; for (var i = 1; i <= 31; i++) days.push(String(i));
+        days.push({ v: 'LastSat', l: 'Last Saturday' });
+        h = '<div class="fld"><label>Day of month</label><select id="tdMonthDay">' + opts(days, t.rule || String(+dueParts[2])) + '</select></div>';
+      } else if (f === 'Bi-Monthly') {
+        var bdays = []; for (var j = 1; j <= 31; j++) bdays.push(String(j));
+        h = '<div class="fld"><label>Day of month</label><select id="tdMonthDay">' + opts(bdays, /^\d+$/.test(t.rule) ? t.rule : String(+dueParts[2])) + '</select></div>' +
+          '<p class="muted" style="margin:-4px 0 10px">Repeats every 2 months from the start date.</p>';
+      } else if (f === 'Quarterly' || f === 'Half-Yearly') {
+        var ms = MONTHS.map(function (m, i) { return { v: i + 1, l: m }; });
+        h = '<div class="row2"><div class="fld"><label>First month</label><select id="tdMonth">' + opts(ms, +dueParts[1]) + '</select></div>' +
+          '<div class="fld"><label>Day</label><input id="tdDay" type="number" min="1" max="31" value="' + (+dueParts[2]) + '"></div></div>' +
+          '<p class="muted" style="margin:-4px 0 10px">Repeats every ' + (f === 'Quarterly' ? '3' : '6') + ' months from this month.</p>';
+      } else if (f === 'Yearly') {
+        h = '<div class="fld"><label>Yearly date</label><input id="tdYear" type="date" value="' + esc(t.due || d.today) + '"></div>';
+      }
+      $('tfDue').innerHTML = h;
+    }
+    renderDue();
+    $('tfFreq').addEventListener('change', renderDue);
+    $('tfGroup').addEventListener('change', function () {
+      $('tfGroupNew').classList.toggle('hidden', this.value !== '__new');
+      if (this.value === '__new') $('tfGroupNew').focus();
+    });
+
+    $('tfSave').addEventListener('click', function () {
+      function v(id) { var el = $(id); return el ? el.value : ''; }
+      var group = v('tfGroup') === '__new' ? v('tfGroupNew').trim() : v('tfGroup');
+      var data = {
+        task: v('tfTask'), group: group, doer: v('tfDoer'), freq: v('tfFreq'),
+        time: v('tdTime'), weekday: v('tdWeekday'), monthDay: v('tdMonthDay'),
+        month: v('tdMonth'), day: v('tdDay'), yearDate: v('tdYear'),
+        proof: v('tfProof'), amount: v('tfAmt'), start: v('tfStart'),
+        private: d.canPrivate && $('tfPrivate') && $('tfPrivate').checked ? 'Yes' : ''
+      };
+      if (!data.task.trim()) { $('tfErr').textContent = 'Task is required.'; return; }
+      if (!data.doer) { $('tfErr').textContent = 'Doer is required.'; return; }
+      var b = this; b.disabled = true; b.textContent = 'Saving...';
+      var fn = isEdit ? 'editTask' : 'addTask';
+      var args = isEdit ? [P.state.token, t.taskId, data] : [P.state.token, data];
+      P.call(fn, args, function (res) {
+        P.closeModal();
+        P.toast((isEdit ? 'Saved ' : 'Added ') + res.taskId + '. Next due ' + res.nextDue);
+        if (group && ad.meta.groups.indexOf(group) < 0) ad.filtersReady = false;
+        loadTasks();
+      }, function (msg) {
+        b.disabled = false; b.textContent = isEdit ? 'Save changes' : 'Add task'; $('tfErr').textContent = msg;
+      });
+    });
+  }
+
+   
+  function loadBuddy() {
+    var listEl = ad.tab === 'absence' ? $('adAbsList') : $('adReList');
+    listEl.innerHTML = spinner();
+    P.call('listAbsences', [P.state.token], function (d) {
+      ad.buddy = d;
+      if (ad.tab === 'absence') renderAbsence();
+      else P.call('getAllTasks', [P.state.token, {}], function (td) { ad.activeTasks = td.tasks; renderReassign(); });
+    }, function (msg) { listEl.innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+
+  function renderAbsence() {
+    var d = ad.buddy, today = ad.meta ? ad.meta.today : '';
+    $('adAbsForm').innerHTML = d.canEdit ?
+      '<div class="card"><h3>Add absence</h3>' +
+      '<div class="row2"><div class="fld"><label>Doer (absent)</label><select id="abDoer">' + opts(d.doers, '', '<option value="">Select</option>') + '</select></div>' +
+      '<div class="fld"><label>Buddy</label><select id="abBuddy">' + opts(d.doers, '', '<option value="">Select</option>') + '</select></div></div>' +
+      '<div class="row2"><div class="fld"><label>From</label><input id="abFrom" type="date" value="' + esc(today) + '"></div>' +
+      '<div class="fld"><label>To</label><input id="abTo" type="date" value="' + esc(today) + '"></div></div>' +
+      '<div class="err" id="abErr"></div><button class="btn btn-teal btn-full" id="abSave">Add absence</button></div>' : '';
+    $('adAbsList').innerHTML = d.absences.length ? d.absences.map(function (a) {
+      return '<div class="item"><div class="item-main"><div class="item-t">' + esc(a.doer) + ' &rarr; ' + esc(a.buddy) + '</div>' +
+        '<div class="item-s">' + esc(a.from) + ' to ' + esc(a.to) + ' · ' + esc(a.id) + ' · by ' + esc(a.by) + '</div>' +
+        '<div class="badges"><span class="badge' + (a.status === 'Past' ? ' off' : a.status === 'Current' ? ' cov' : '') + '">' + esc(a.status) + '</span></div></div>' +
+        (d.canEdit && a.status !== 'Past' ? '<button class="btn btn-danger btn-sm" data-cab="' + esc(a.id) + '">Cancel</button>' : '') + '</div>';
+    }).join('') : '<p class="muted">No absences.</p>';
+
+    if (d.canEdit) $('abSave').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('addAbsence', [P.state.token, $('abDoer').value, $('abBuddy').value, $('abFrom').value, $('abTo').value], function () {
+        P.toast('Absence added'); loadBuddy();
+      }, function (msg) { b.disabled = false; $('abErr').textContent = msg; });
+    });
+  }
+  $('adAbsList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cab]'); if (!b) return;
+    var a = (ad.buddy.absences || []).filter(function (x) { return x.id === b.dataset.cab; })[0];
+    if (!a) return;
+    confirmAction('Cancel absence', 'Cancel absence ' + a.id + ': ' + a.doer + ' -> ' + a.buddy +
+      ' (' + shortDate(a.from) + ' to ' + shortDate(a.to) + ')?', 'Cancel absence',
+      'cancelAbsence', [P.state.token, a.id], function () { return 'Absence ' + a.id + ' cancelled'; }, loadBuddy);
+  });
+
+  function renderReassign() {
+    var d = ad.buddy;
+    var taskOpts = (ad.activeTasks || []).map(function (t) {
+      return { v: t.taskId, l: t.taskId + ' · ' + t.task + ' (' + t.assignee + ')' };
+    });
+    $('adReForm').innerHTML = d.canEdit ?
+      '<div class="card"><h3>Reassign for today</h3>' +
+      '<div class="fld"><label>Task</label><select id="reTask">' + opts(taskOpts, '', '<option value="">Select</option>') + '</select></div>' +
+      '<div class="fld"><label>Buddy</label><select id="reBuddy">' + opts(d.doers, '', '<option value="">Select</option>') + '</select></div>' +
+      '<div class="err" id="reErr"></div><button class="btn btn-teal btn-full" id="reSave">Reassign today</button></div>' : '';
+    $('adReList').innerHTML = '<div class="section-title" style="margin-top:6px">TODAY</div>' + (d.reassigns.length ? d.reassigns.map(function (r) {
+      return '<div class="item"><div class="item-main"><div class="item-t">' + esc(r.taskId) + ': ' + esc(r.fromDoer) + ' &rarr; ' + esc(r.buddy) + '</div>' +
+        '<div class="item-s">by ' + esc(r.by) + '</div></div>' +
+        (d.canEdit ? '<button class="btn btn-danger btn-sm" data-cre="' + r.rowId + '">Cancel</button>' : '') + '</div>';
+    }).join('') : '<p class="muted">No reassignments today.</p>');
+
+    if (d.canEdit) $('reSave').addEventListener('click', function () {
+      if (!$('reTask').value) { $('reErr').textContent = 'Choose a task.'; return; }
+      var b = this; b.disabled = true;
+      P.call('reassignToday', [P.state.token, $('reTask').value, $('reBuddy').value], function () {
+        P.toast('Reassigned for today'); loadBuddy();
+      }, function (msg) { b.disabled = false; $('reErr').textContent = msg; });
+    });
+  }
+  $('adReList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cre]'); if (!b) return;
+    var r = (ad.buddy.reassigns || []).filter(function (x) { return x.rowId === +b.dataset.cre; })[0];
+    if (!r) return;
+    confirmAction('Cancel reassign', 'Cancel today\'s reassign of ' + r.taskId + ': ' + r.fromDoer + ' -> ' + r.buddy + '?',
+      'Cancel reassign', 'cancelReassign', [P.state.token, r.rowId],
+      function () { return 'Reassign of ' + r.taskId + ' cancelled'; }, loadBuddy);
+  });
+
+   
+  function loadLog() {
+    $('adLogList').innerHTML = spinner();
+    P.call('getRecentLog', [P.state.token, $('lgSearch').value], function (rows) {
+      ad.logRows = {};
+      rows.forEach(function (r) { ad.logRows[r.rowId] = r; });
+      $('adLogList').innerHTML = rows.length ? rows.map(function (r) {
+        var cls = { Green: 'g', Yellow: 'y', Red: 'r' }[r.result] || '';
+        var photos = r.photos.map(function (u, i) {
+          return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">Photo ' + (i + 1) + '</a>';
+        }).join('');
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(r.task) + '</div>' +
+          '<div class="item-s">' + esc(r.taskId) + ' · Doer ' + esc(r.doer) + ' · Done by ' + esc(r.doneBy) + '</div>' +
+          '<div class="item-s">Due ' + esc(r.due) + ' · Done ' + esc(r.done) + ' · <span class="' + cls + '">' + esc(r.result) + '</span>' +
+          (r.amount !== '' ? ' · ' + esc(P.fmtAmt(r.amount)) : '') + '</div>' +
+          '<div class="badges">' + photos + (r.undone ? '<span class="badge off">Undone</span>' : '') + '</div></div>' +
+          (!r.undone ? '<button class="btn btn-danger btn-sm" data-undo="' + r.rowId + '">Undo</button>' : '') + '</div>';
+      }).join('') : '<p class="muted">No entries.</p>';
+    }, function (msg) { $('adLogList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+  var lgT;
+  $('lgSearch').addEventListener('input', function () { clearTimeout(lgT); lgT = setTimeout(loadLog, 400); });
+  $('adLogList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-undo]'); if (!b) return;
+    var r = (ad.logRows || {})[+b.dataset.undo];
+    if (!r) return;
+    confirmAction('Undo', 'Undo ' + r.taskId + ' - ' + r.task + ' (' + r.doer + ', due ' + shortDate(r.due) + ')?', 'Undo',
+      'undo', [P.state.token, r.rowId],
+      function (res) { return 'Undone ' + r.taskId + '. Due again ' + res.restoredDue; }, loadLog);
+  });
+
+  $('adTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t);
+  });
+  $('adBack').addEventListener('click', function () { P.openChecklist(); });
+});
+</script>
+    <div id="inwardScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="inBack">&larr; Back</button>
+    <div class="b">INWARD POST</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs" id="inTabs">
+      <button class="btn btn-outline active" data-t="new">New entry</button>
+      <button class="btn btn-outline" data-t="list">List</button>
+    </div>
+
+    <div id="inNewView">
+      <div id="inForm">
+        <div class="fld"><label>Post date</label><input id="inDate" type="date"></div>
+        <div class="fld"><label>Party</label><input id="inParty" placeholder="Search or type a new name"><div class="hint" id="inPartyHint"></div></div>
+        <div class="fld"><label>City</label><input id="inCity" placeholder="City"><div class="hint" id="inCityHint"></div></div>
+        <div class="fld"><label>Courier</label><input id="inCourier" placeholder="Search or type a courier"><div class="hint" id="inCourierHint"></div></div>
+        <div class="fld"><label>Receipt no.</label><input id="inReceipt"></div>
+
+        <div class="fld"><label>Items (tick and enter quantity)</label><div id="inItems"></div>
+          <input id="inOtherName" class="hidden" style="margin-top:8px" placeholder="Name of other item (required)"></div>
+
+        <div class="fld"><label>Attachments (photos / PDF)</label>
+          <div class="row2">
+            <span class="btn btn-outline file-btn">Camera<input id="inCam" type="file" accept="image/*" capture="environment"></span>
+            <span class="btn btn-outline file-btn">Choose files<input id="inPick" type="file" accept="image/*,application/pdf" multiple></span>
+          </div>
+          <div class="file-list" id="inFiles"></div>
+        </div>
+
+        <div class="fld"><label>Remarks</label><textarea id="inRemarks"></textarea></div>
+        <div class="err" id="inErr"></div>
+        <button class="btn btn-teal btn-full" id="inSave">Save</button>
+      </div>
+
+      <div id="inDone" class="done-box hidden">
+        <div style="font-size:44px">&#10003;</div>
+        <div class="big" id="inDoneId"></div>
+        <div class="muted" id="inDoneNote"></div>
+        <button class="btn btn-teal btn-full" id="inNew" style="margin-top:20px">New entry</button>
+      </div>
+    </div>
+
+    <div id="inListView" class="hidden">
+      <div class="filters" style="grid-template-columns:1fr"><input id="inSearch" type="search" placeholder="Search party or PostID"></div>
+      <div id="inList" class="list-card"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var ITEMS = [
+    { key: 'BillLR', label: 'Bill & LR' }, { key: 'Cutting', label: 'Cutting' }, { key: 'Cheque', label: 'Cheque' },
+    { key: 'PaymentReceipt', label: 'Payment Receipt' }, { key: 'Sample', label: 'Sample' }, { key: 'Other', label: 'Other' }
+  ];
+  var st = { m: { parties: [], cities: [], couriers: [], categories: [] }, partyType: '', files: [], list: [] };
+  P.inwardMasters = function () { return st.m; };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function cityFor(code) {
+    code = String(code || '').toUpperCase();
+    for (var i = 0; i < st.m.cities.length; i++) if (st.m.cities[i].code === code) return st.m.cities[i].city;
+    return '';
+  }
+  function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
+
+   
+  $('inItems').innerHTML = ITEMS.map(function (it) {
+    return '<div class="chk-row"><label><input type="checkbox" id="inChk_' + it.key + '" data-k="' + it.key + '">' + esc(it.label) + '</label>' +
+      '<input type="number" min="1" id="inQty_' + it.key + '" value="1" disabled></div>';
+  }).join('');
+  $('inItems').addEventListener('change', function (e) {
+    var k = e.target.dataset.k; if (!k) return;
+    $('inQty_' + k).disabled = !e.target.checked;
+    if (k === 'Other') $('inOtherName').classList.toggle('hidden', !e.target.checked);
+  });
+
+   
+  P.picker($('inParty'), function () {
+    return st.m.parties.map(function (p) { return { label: p.name, sub: p.type === 'S' ? 'S' : 'B', p: p }; });
+  }, function (it) {
+    st.partyType = it.p.type;
+    $('inCity').value = it.p.city || cityFor(it.p.code);
+    updatePartyHints();
+  }, function () {
+    st.partyType = '';
+    var c = cityFor(codeOf($('inParty').value));
+    if (c) $('inCity').value = c;
+    updatePartyHints();
+  });
+  P.picker($('inCourier'), function () {
+    return st.m.couriers.map(function (c) { return { label: c }; });
+  }, function () { updateCourierHint(); }, function () { updateCourierHint(); });
+  $('inCity').addEventListener('input', updatePartyHints);
+
+  function updatePartyHints() {
+    var name = $('inParty').value.trim(), code = codeOf(name);
+    var known = st.m.parties.filter(function (p) { return p.name === name; })[0];
+    if (known) st.partyType = known.type;
+    $('inPartyHint').textContent = !name ? '' : known ? (known.type === 'S' ? 'Supplier' : 'Buyer') : 'New party (not in FMS)';
+    var city = $('inCity').value.trim();
+    $('inCityHint').textContent = !code ? '' : cityFor(code) ? 'Code ' + code
+      : (city ? 'New code ' + code + ' will be saved as ' + city : 'Unknown code ' + code + '. Type the city to save it.');
+  }
+  function updateCourierHint() {
+    var v = $('inCourier').value.trim();
+    var known = st.m.couriers.some(function (c) { return c.toLowerCase() === v.toLowerCase(); });
+    $('inCourierHint').textContent = v && !known ? 'New courier will be saved' : '';
+  }
+
+   
+  function renderFiles() {
+    $('inFiles').innerHTML = st.files.map(function (f, i) {
+      return '<div class="file-row">' + (f.isImage ? '<img src="' + f.data + '">' : '<div class="pdf">PDF</div>') +
+        '<span>' + esc(f.name) + '</span><button class="btn btn-danger btn-sm" data-rmf="' + i + '">Remove</button></div>';
+    }).join('');
+  }
+  function addFiles(list) {
+    Array.prototype.forEach.call(list || [], function (file) {
+      if (st.files.length >= 15) { P.toast('Maximum 15 files'); return; }
+      P.readAttachment(file, function (f, err) {
+        if (!f) { P.toast(err); return; }
+        st.files.push(f); renderFiles();
+      });
+    });
+  }
+  $('inCam').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  $('inPick').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  $('inFiles').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rmf]'); if (!b) return;
+    st.files.splice(+b.dataset.rmf, 1); renderFiles();
+  });
+
+   
+  P.openInward = function () {
+    P.show('inwardScreen');
+    switchTab('new');
+    resetForm();
+    loadMasters();
+  };
+  function loadMasters() {
+    P.call('getInwardMasters', [P.state.token], function (m) {
+      st.m = m;
+      $('inDate').value = m.today; 
+      if (m.partyError) P.toast(m.partyError);
+    });
+  }
+  function resetForm() {
+    $('inForm').classList.remove('hidden'); $('inDone').classList.add('hidden');
+    $('inDate').value = st.m.today || new Date().toISOString().slice(0, 10);
+    ['inParty', 'inCity', 'inCourier', 'inReceipt', 'inRemarks', 'inOtherName'].forEach(function (id) { $(id).value = ''; });
+    ['inPartyHint', 'inCityHint', 'inCourierHint', 'inErr'].forEach(function (id) { $(id).textContent = ''; });
+    ITEMS.forEach(function (it) { $('inChk_' + it.key).checked = false; $('inQty_' + it.key).value = 1; $('inQty_' + it.key).disabled = true; });
+    $('inOtherName').classList.add('hidden');
+    st.partyType = ''; st.files = []; renderFiles();
+    $('inSave').disabled = false; $('inSave').textContent = 'Save';
+  }
+
+   
+  $('inSave').addEventListener('click', function () {
+    var err = $('inErr'); err.textContent = '';
+    var items = {}, any = false;
+    ITEMS.forEach(function (it) {
+      if ($('inChk_' + it.key).checked) { items[it.key] = Math.max(1, parseInt($('inQty_' + it.key).value, 10) || 1); any = true; }
+    });
+    var data = {
+      postDate: $('inDate').value, party: $('inParty').value.trim(), partyType: st.partyType,
+      city: $('inCity').value.trim(), courier: $('inCourier').value.trim(), receiptNo: $('inReceipt').value.trim(),
+      items: items, otherName: $('inOtherName').value.trim(), remarks: $('inRemarks').value.trim()
+    };
+    if (!data.party) { err.textContent = 'Party is required.'; return; }
+    if (!any) { err.textContent = 'Tick at least one item.'; return; }
+    if (items.Other && !data.otherName) { err.textContent = 'Enter the name for Other.'; return; }
+
+    var b = this; b.disabled = true; b.textContent = 'Saving...';
+    P.call('saveInward', [P.state.token, data], function (res) {
+      
+      if (data.courier && st.m.couriers.indexOf(data.courier) < 0) st.m.couriers.push(data.courier);
+      var code = codeOf(data.party);
+      if (code && data.city && !cityFor(code)) st.m.cities.push({ code: code, city: data.city });
+
+      var jobs = st.files.map(function (f) { return { id: res.postId, file: f }; });
+      P.uploadQueue('uploadInwardFile', jobs, function (i, n) { b.textContent = 'Uploading file ' + (i + 1) + ' of ' + n + '...'; },
+        function (errors) {
+          if (errors.length) P.toast('Saved ' + res.postId + ', but ' + errors.length + ' file(s) failed: ' + errors[0]);
+          if (res.sample && P.openSample) {
+            P.toast('Saved ' + res.postId + '. Now register the samples.');
+            P.openSample(res.prefill);
+            return;
+          }
+          $('inForm').classList.add('hidden'); $('inDone').classList.remove('hidden');
+          $('inDoneId').textContent = 'Saved ' + res.postId;
+          $('inDoneNote').textContent = jobs.length ? (jobs.length - errors.length) + ' file(s) uploaded' : '';
+          window.scrollTo(0, 0);
+        });
+    }, function (msg) { b.disabled = false; b.textContent = 'Save'; err.textContent = msg; });
+  });
+  $('inNew').addEventListener('click', resetForm);
+
+   
+  function switchTab(t) {
+    Array.prototype.forEach.call($('inTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    $('inNewView').classList.toggle('hidden', t !== 'new');
+    $('inListView').classList.toggle('hidden', t !== 'list');
+    if (t === 'list') loadList();
+  }
+  function loadList() {
+    $('inList').innerHTML = spinner();
+    P.call('listInward', [P.state.token, $('inSearch').value], function (rows) {
+      st.list = rows;
+      $('inList').innerHTML = rows.length ? rows.map(function (r, i) {
+        return '<div class="item click" data-i="' + i + '"><div class="item-main">' +
+          '<div class="item-t">' + esc(r.party) + (r.partyType ? ' <span class="badge">' + esc(r.partyType) + '</span>' : '') + '</div>' +
+          '<div class="item-s">' + esc(r.postId) + ' · ' + esc(r.postDate) + (r.city ? ' · ' + esc(r.city) : '') + '</div>' +
+          '<div class="item-s">' + esc(r.items.join(', ')) + (r.files.length ? ' · ' + r.files.length + ' file(s)' : '') + '</div>' +
+          '</div></div>';
+      }).join('') : '<p class="muted">No posts.</p>';
+    }, function (msg) { $('inList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+  var sT;
+  $('inSearch').addEventListener('input', function () { clearTimeout(sT); sT = setTimeout(loadList, 400); });
+  $('inList').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-i]'); if (!el) return;
+    var r = st.list[+el.dataset.i];
+    function line(k, v) { return v ? '<div><b>' + esc(k) + '</b> ' + esc(v) + '</div>' : ''; }
+    P.modal(r.postId, '<div class="head-box">' +
+      line('Date', r.postDate) + line('Party', r.party + (r.partyType ? ' (' + r.partyType + ')' : '')) + line('City', r.city) +
+      line('Courier', r.courier) + line('Receipt', r.receiptNo) + line('Items', r.items.join(', ')) +
+      line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) + '</div>' +
+      (r.files.length ? '<div class="badges">' + r.files.map(function (u, i) {
+        return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">File ' + (i + 1) + '</a>';
+      }).join('') + '</div>' : '<p class="muted">No files.</p>'));
+  });
+
+  $('inTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
+  $('inBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
+    <div id="sampleScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="smBack">&larr; Back</button>
+    <div class="b">SAMPLES</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs" id="smTabs">
+      <button class="btn btn-outline active" data-t="new">New entry</button>
+      <button class="btn btn-outline" data-t="list">List</button>
+    </div>
+
+    <div id="smNewView">
+      <div id="smForm">
+        <div id="smHeadInward" class="head-box hidden"></div>
+        <div id="smHeadLocal">
+          <div class="fld"><label>Date</label><input id="smDate" type="date"></div>
+          <div class="fld"><label>Party (optional)</label><input id="smParty" placeholder="Search or type a name"><div class="hint" id="smPartyHint"></div></div>
+          <div class="fld"><label>City</label><input id="smCity" placeholder="City"></div>
+        </div>
+        <div id="smCards"></div>
+        <button class="btn btn-outline btn-full" id="smAdd">+ Add sample</button>
+        <div class="err" id="smErr" style="margin-top:10px"></div>
+        <button class="btn btn-teal btn-full" id="smSave">Save samples</button>
+      </div>
+
+      <div id="smDone" class="done-box hidden">
+        <div style="font-size:44px">&#10003;</div>
+        <div class="big" id="smDoneId"></div>
+        <div class="muted" id="smDoneNote"></div>
+        <button class="btn btn-teal btn-full" id="smNew" style="margin-top:20px">New sample entry</button>
+        <button class="btn btn-outline btn-full hidden" id="smNewInward">New inward entry</button>
+        <button class="btn btn-outline btn-full" id="smHome">Home</button>
+      </div>
+    </div>
+
+    <div id="smListView" class="hidden">
+      <div class="filters">
+        <input id="sfParty" type="search" placeholder="Party">
+        <select id="sfCat"><option value="">All categories</option></select>
+        <input id="sfDate" type="date">
+        <button class="btn btn-outline" id="sfClear">Clear</button>
+      </div>
+      <div id="smList" class="list-card"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var st = { m: { parties: [], cities: [], categories: [] }, prefill: null, cards: [], seq: 0 };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function cityFor(code) {
+    code = String(code || '').toUpperCase();
+    for (var i = 0; i < st.m.cities.length; i++) if (st.m.cities[i].code === code) return st.m.cities[i].city;
+    return '';
+  }
+  function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
+
+   
+  P.picker($('smParty'), function () {
+    return st.m.parties.map(function (p) { return { label: p.name, sub: p.type, p: p }; });
+  }, function (it) {
+    $('smCity').value = it.p.city || cityFor(it.p.code);
+    $('smPartyHint').textContent = it.p.type === 'S' ? 'Supplier' : 'Buyer';
+  }, function () {
+    var c = cityFor(codeOf($('smParty').value));
+    if (c) $('smCity').value = c;
+    $('smPartyHint').textContent = $('smParty').value.trim() ? 'New party (not in FMS)' : '';
+  });
+
+  
+
+  P.openSample = function (prefill) {
+    st.prefill = prefill || null;
+    P.show('sampleScreen');
+    switchTab('new');
+    resetForm();
+    P.call('getInwardMasters', [P.state.token], function (m) {
+      st.m = m;
+      if (!st.prefill) $('smDate').value = m.today;
+      fillCatSelects();
+      if (m.partyError) P.toast(m.partyError);
+    });
+  };
+
+  function resetForm() {
+    $('smForm').classList.remove('hidden'); $('smDone').classList.add('hidden');
+    var pf = st.prefill;
+    $('smHeadInward').classList.toggle('hidden', !pf);
+    $('smHeadLocal').classList.toggle('hidden', !!pf);
+    if (pf) {
+      $('smHeadInward').innerHTML = '<div><b>Source</b> Inward</div><div><b>Batch</b> ' + esc(pf.batchId) + '</div>' +
+        '<div><b>Date</b> ' + esc(pf.dateFmt || pf.date) + '</div><div><b>Party</b> ' + esc(pf.party) + '</div>' +
+        '<div><b>City</b> ' + esc(pf.city || '-') + '</div>';
+    } else {
+      $('smDate').value = st.m.today || '';
+      $('smParty').value = ''; $('smCity').value = ''; $('smPartyHint').textContent = '';
+    }
+    st.cards = []; $('smCards').innerHTML = '';
+    addCard();
+    $('smErr').textContent = '';
+    $('smSave').disabled = false; $('smSave').textContent = 'Save samples';
+  }
+
+   
+  function catOptions(sel) {
+    return '<option value="">Select category</option>' + st.m.categories.map(function (c) {
+      return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('') + '<option value="__new">+ New category</option>';
+  }
+  function fillCatSelects() {
+    st.cards.forEach(function (c) {
+      var sel = $('smCat_' + c.id); if (!sel) return;
+      var v = sel.value; sel.innerHTML = catOptions(v === '__new' ? '' : v);
+      if (v === '__new') sel.value = '__new';
+    });
+    $('sfCat').innerHTML = '<option value="">All categories</option>' + st.m.categories.map(function (c) {
+      return '<option>' + esc(c) + '</option>';
+    }).join('');
+  }
+  function addCard() {
+    var id = ++st.seq;
+    st.cards.push({ id: id, photos: [] });
+    var div = document.createElement('div');
+    div.className = 'card sample-card'; div.id = 'smCard_' + id;
+    div.innerHTML =
+      '<h3>Sample <span class="smNum"></span></h3>' +
+      '<button class="btn btn-danger btn-sm rm" data-rmcard="' + id + '">Remove</button>' +
+      '<div class="fld"><label>Item / Design *</label><input id="smItem_' + id + '"></div>' +
+      '<div class="fld"><label>Category</label><select id="smCat_' + id + '" data-cat="' + id + '">' + catOptions('') + '</select>' +
+      '<input id="smCatNew_' + id + '" class="hidden" style="margin-top:6px" placeholder="New category name"></div>' +
+      '<div class="fld"><label>Photos</label><div class="row2">' +
+      '<span class="btn btn-outline file-btn">Camera<input type="file" accept="image/*" capture="environment" data-ph="' + id + '"></span>' +
+      '<span class="btn btn-outline file-btn">Choose<input type="file" accept="image/*" multiple data-ph="' + id + '"></span></div>' +
+      '<div class="thumbs" id="smThumbs_' + id + '"></div></div>' +
+      '<div class="fld"><label>Remarks</label><input id="smRem_' + id + '"></div>';
+    $('smCards').appendChild(div);
+    numberCards();
+  }
+  function numberCards() {
+    st.cards.forEach(function (c, i) {
+      var el = $('smCard_' + c.id);
+      el.querySelector('.smNum').textContent = i + 1;
+      el.querySelector('.rm').classList.toggle('hidden', st.cards.length < 2);
+    });
+  }
+  function cardById(id) { return st.cards.filter(function (c) { return c.id === id; })[0]; }
+  function renderThumbs(c) {
+    $('smThumbs_' + c.id).innerHTML = c.photos.map(function (p, i) {
+      return '<div class="thumb"><img src="' + p.data + '"><button data-rmph="' + c.id + ':' + i + '">&times;</button></div>';
+    }).join('');
+  }
+
+  $('smAdd').addEventListener('click', function () { addCard(); });
+  $('smCards').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rmcard]');
+    if (b) {
+      var id = +b.dataset.rmcard;
+      st.cards = st.cards.filter(function (c) { return c.id !== id; });
+      $('smCard_' + id).remove(); numberCards(); return;
+    }
+    b = e.target.closest('[data-rmph]');
+    if (b) {
+      var p = b.dataset.rmph.split(':'), c = cardById(+p[0]);
+      c.photos.splice(+p[1], 1); renderThumbs(c);
+    }
+  });
+  $('smCards').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.cat) {
+      $('smCatNew_' + t.dataset.cat).classList.toggle('hidden', t.value !== '__new');
+      return;
+    }
+    if (t.dataset.ph) {
+      var c = cardById(+t.dataset.ph);
+      Array.prototype.forEach.call(t.files || [], function (f) {
+        if (c.photos.length >= 8) { P.toast('Maximum 8 photos per sample'); return; }
+        P.compressImage(f, function (data) {
+          if (!data) { P.toast('Could not read image'); return; }
+          c.photos.push({ name: f.name.replace(/\.[^.]+$/, '') + '.jpg', data: data });
+          renderThumbs(c);
+        });
+      });
+      t.value = '';
+    }
+  });
+
+   
+  $('smSave').addEventListener('click', function () {
+    var err = $('smErr'); err.textContent = '';
+    if (!st.cards.length) { err.textContent = 'Add at least one sample.'; return; }
+    var cards = [], bad = 0;
+    st.cards.forEach(function (c, i) {
+      var item = $('smItem_' + c.id).value.trim();
+      var cat = $('smCat_' + c.id).value;
+      if (cat === '__new') cat = $('smCatNew_' + c.id).value.trim();
+      if (!item && !bad) bad = i + 1;
+      cards.push({ item: item, category: cat, remarks: $('smRem_' + c.id).value.trim() });
+    });
+    if (bad) { err.textContent = 'Sample ' + bad + ': Item / Design is required.'; return; }
+
+    var pf = st.prefill;
+    var head = pf ? { source: 'Inward', batchId: pf.batchId }
+      : { source: 'Local', date: $('smDate').value, party: $('smParty').value.trim(), city: $('smCity').value.trim() };
+
+    var b = this; b.disabled = true; b.textContent = 'Saving...';
+    var photosByCard = st.cards.map(function (c) { return c.photos; });
+    P.call('saveSamples', [P.state.token, head, cards], function (res) {
+      cards.forEach(function (c) {
+        if (c.category && st.m.categories.indexOf(c.category) < 0) st.m.categories.push(c.category);
+      });
+      var jobs = [];
+      res.srNos.forEach(function (sr, i) {
+        photosByCard[i].forEach(function (p) { jobs.push({ id: sr, file: p }); });
+      });
+      P.uploadQueue('uploadSamplePhoto', jobs, function (i, n) { b.textContent = 'Uploading photo ' + (i + 1) + ' of ' + n + '...'; },
+        function (errors) {
+          if (errors.length) P.toast(errors.length + ' photo(s) failed: ' + errors[0]);
+          $('smForm').classList.add('hidden'); $('smDone').classList.remove('hidden');
+          var ids = res.srNos;
+          $('smDoneId').textContent = 'Saved ' + (ids.length > 1 ? ids[0] + ' to ' + ids[ids.length - 1] : ids[0]);
+          $('smDoneNote').textContent = ids.length + ' sample(s)' + (jobs.length ? ', ' + (jobs.length - errors.length) + ' photo(s) uploaded' : '') +
+            (pf ? ' · Batch ' + pf.batchId : '');
+          $('smNewInward').classList.toggle('hidden', !pf);
+          fillCatSelects();
+          window.scrollTo(0, 0);
+        });
+    }, function (msg) { b.disabled = false; b.textContent = 'Save samples'; err.textContent = msg; });
+  });
+  $('smNew').addEventListener('click', resetForm);
+  $('smNewInward').addEventListener('click', function () { if (P.openInward) P.openInward(); });
+  $('smHome').addEventListener('click', function () { P.loadHome(); });
+
+   
+  function switchTab(t) {
+    Array.prototype.forEach.call($('smTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    $('smNewView').classList.toggle('hidden', t !== 'new');
+    $('smListView').classList.toggle('hidden', t !== 'list');
+    if (t === 'list') loadList();
+  }
+  function loadList() {
+    $('smList').innerHTML = spinner();
+    var f = { party: $('sfParty').value, category: $('sfCat').value, date: $('sfDate').value };
+    P.call('listSamples', [P.state.token, f], function (rows) {
+      $('smList').innerHTML = rows.length ? rows.map(function (r) {
+        var photos = r.photos.map(function (u, i) {
+          return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">Photo ' + (i + 1) + '</a>';
+        }).join('');
+        return '<div class="item"><div class="item-main">' +
+          '<div class="item-t">' + esc(r.item) + (r.category ? ' <span class="badge">' + esc(r.category) + '</span>' : '') + '</div>' +
+          '<div class="item-s">' + esc(r.srNo) + ' · ' + esc(r.date) + ' · ' + esc(r.source) + (r.batchId ? ' ' + esc(r.batchId) : '') + '</div>' +
+          '<div class="item-s">' + esc(r.party || 'No party') + (r.city ? ' · ' + esc(r.city) : '') + ' · by ' + esc(r.enteredBy) + '</div>' +
+          (r.remarks ? '<div class="item-s">' + esc(r.remarks) + '</div>' : '') +
+          '<div class="badges">' + (photos || '<span class="badge off">No photo</span>') + '</div></div></div>';
+      }).join('') : '<p class="muted">No samples.</p>';
+    }, function (msg) { $('smList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+  var fT;
+  $('sfParty').addEventListener('input', function () { clearTimeout(fT); fT = setTimeout(loadList, 400); });
+  $('sfCat').addEventListener('change', loadList);
+  $('sfDate').addEventListener('change', loadList);
+  $('sfClear').addEventListener('click', function () { $('sfParty').value = ''; $('sfCat').value = ''; $('sfDate').value = ''; loadList(); });
+
+  $('smTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
+  $('smBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
+    <div id="rateScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="rtBack">&larr; Back</button>
+    <div class="b">RATE HISTORY</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="fld"><input id="rtText" type="search" placeholder="Search item (e.g. bluebell, kurti)"></div>
+    <div class="tabs" id="rtCat">
+      <button class="btn btn-outline active" data-c="All">All</button>
+      <button class="btn btn-outline" data-c="Nighty">Nighty</button>
+      <button class="btn btn-outline" data-c="Others">Others</button>
+    </div>
+    <div class="fld"><label>Buyer</label><select id="rtBuyer"></select></div>
+    <div class="fld"><label>Supplier</label><select id="rtSupplier"></select></div>
+    <div class="fld"><label>Item</label><select id="rtItem"></select></div>
+    <div id="rtResult"></div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var st = { meta: null, cat: 'All', seq: 0 };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function isNighty(item) { var s = String(item || '').toUpperCase(); return s.indexOf('N-') === 0 || s.indexOf('NIGHTY') >= 0; }
+  function num(n) { return n === '' || n == null ? '-' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+  function rupee(n) { return n === '' || n == null ? '-' : '₹' + num(n); }
+
+  P.openRate = function () {
+    P.show('rateScreen');
+    if (st.meta) { refreshLists(); run(); return; }
+    $('rtResult').innerHTML = spinner();
+    P.call('getRateMeta', [P.state.token], function (m) {
+      st.meta = m;
+      st.itemCat = m.items.map(isNighty);
+      refreshLists(); run();
+    }, function (msg) { $('rtResult').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  };
+
+   
+  function combos(useBuyer, useSupplier) {
+    var m = st.meta, words = $('rtText').value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
+    var b = useBuyer ? $('rtBuyer').value : '', s = useSupplier ? $('rtSupplier').value : '';
+    var bi = b ? m.buyers.indexOf(b) : -1, si = s ? m.suppliers.indexOf(s) : -1;
+    return m.combos.filter(function (c) {
+      if (bi >= 0 && c[0] !== bi) return false;
+      if (si >= 0 && c[1] !== si) return false;
+      if (st.cat === 'Nighty' && !st.itemCat[c[2]]) return false;
+      if (st.cat === 'Others' && st.itemCat[c[2]]) return false;
+      if (words.length) {
+        var t = m.items[c[2]].toLowerCase();
+        for (var i = 0; i < words.length; i++) if (t.indexOf(words[i]) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function fillSelect(sel, names, idxs, allLabel) {
+    var cur = sel.value, uniq = {}, list = [];
+    idxs.forEach(function (i) { if (!uniq[i]) { uniq[i] = 1; list.push(names[i]); } });
+    list.sort(function (a, b) { return a.localeCompare(b); });
+    sel.innerHTML = '<option value="">' + esc(allLabel) + ' (' + list.length + ')</option>' + list.map(function (n) {
+      return '<option' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>';
+    }).join('');
+    if (cur && list.indexOf(cur) < 0) sel.value = '';
+  }
+
+   
+  function refreshLists() {
+    var m = st.meta;
+    fillSelect($('rtBuyer'), m.buyers, combos(false, false).map(function (c) { return c[0]; }), 'All buyers');
+    fillSelect($('rtSupplier'), m.suppliers, combos(true, false).map(function (c) { return c[1]; }), 'All suppliers');
+    fillSelect($('rtItem'), m.items, combos(true, true).map(function (c) { return c[2]; }), 'All items');
+  }
+
+  function run() {
+    var f = { buyer: $('rtBuyer').value, supplier: $('rtSupplier').value, item: $('rtItem').value,
+      category: st.cat, text: $('rtText').value.trim() };
+    if (!f.buyer && !f.supplier && !f.item && !f.text) {
+      $('rtResult').innerHTML = '<div class="card"><p>Choose buyer, supplier or item</p></div>';
+      return;
+    }
+    var my = ++st.seq;
+    $('rtResult').innerHTML = spinner();
+    P.call('searchRates', [P.state.token, f], function (res) {
+      if (my !== st.seq) return; 
+      var s = res.summary;
+      var html = '<div class="card blue"><h3>Summary<span class="sub">' + s.count + ' entr' + (s.count === 1 ? 'y' : 'ies') + '</span></h3>' +
+        '<div class="chips">' +
+        '<div class="chip"><b>' + esc(rupee(s.lastRate)) + '</b>Last rate' + (s.lastDate ? '<br>' + esc(s.lastDate) : '') + '</div>' +
+        '<div class="chip"><b>' + esc(rupee(s.min)) + ' – ' + esc(rupee(s.max)) + '</b>Min – Max</div>' +
+        '<div class="chip"><b>' + esc(num(s.totalPcs)) + '</b>Total pcs</div>' +
+        '<div class="chip"><b>' + esc(num(s.totalQty)) + '</b>Total qty</div>' +
+        '</div></div>';
+      html += res.rows.length ? '<div class="list-card">' + res.rows.map(function (r) {
+        return '<div class="item"><div class="item-main">' +
+          '<div class="item-t">' + esc(r.item) + '</div>' +
+          '<div class="item-s">' + esc(r.date) + ' · ' + esc(r.buyer) + '</div>' +
+          '<div class="item-s">' + esc(r.supplier) + (r.billNo ? ' · Bill ' + esc(r.billNo) : '') + '</div>' +
+          '<div class="item-s">Pcs ' + esc(num(r.pcs)) + ' · Qty ' + esc(num(r.qty)) + '</div></div>' +
+          '<div class="amt" style="font-weight:800;color:var(--blue);font-size:16px;white-space:nowrap">' + esc(rupee(r.rate)) + '</div></div>';
+      }).join('') + '</div>' : '<p class="muted">No entries found.</p>';
+      if (res.total > res.rows.length) html += '<p class="muted">Showing latest ' + res.rows.length + ' of ' + res.total + '. Narrow the search to see more.</p>';
+      $('rtResult').innerHTML = html;
+    }, function (msg) { if (my === st.seq) $('rtResult').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+
+  var tT;
+  $('rtText').addEventListener('input', function () {
+    if (!st.meta) return;
+    refreshLists();
+    clearTimeout(tT); tT = setTimeout(run, 500);
+  });
+  $('rtCat').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-c]'); if (!b || !st.meta) return;
+    st.cat = b.dataset.c;
+    Array.prototype.forEach.call($('rtCat').children, function (x) { x.classList.toggle('active', x === b); });
+    refreshLists(); run();
+  });
+  ['rtBuyer', 'rtSupplier', 'rtItem'].forEach(function (id) {
+    $(id).addEventListener('change', function () { refreshLists(); run(); });
+  });
+  $('rtBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
+    <div id="delegationScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="dlBack">&larr; Back</button>
+    <div class="b">DELEGATION</div>
+    <button class="btn btn-light" id="dlRefresh" style="width:60px">&#8635;</button>
+  </div>
+  <div class="content">
+    <div class="tabs scroll" id="dlTabs">
+      <button class="btn btn-outline" data-t="add">Add Task</button>
+      <button class="btn btn-outline" data-t="followup">Follow Up</button>
+      <button class="btn btn-outline" data-t="pending">All Pending</button>
+      <button class="btn btn-outline" data-t="verify">Verification</button>
+      <button class="btn btn-outline" data-t="cancelled">Cancelled</button>
+    </div>
+
+    <div id="dlAdd" class="hidden">
+      <div class="card">
+        <div class="fld">
+          <label>Doer</label>
+          <select id="dlDoer"></select>
+          <button class="btn btn-outline btn-sm" id="dlNewDoerBtn" style="margin-top:6px">+ New doer</button>
+          <div id="dlNewDoer" class="dl-new hidden">
+            <div class="fld"><label>Doer name</label><input id="dlNdName" type="text" placeholder="e.g. Priya"></div>
+            <div class="fld"><label>Mobile number</label><input id="dlNdNum" type="tel" inputmode="numeric" placeholder="10-digit mobile"></div>
+            <div class="err" id="dlNdErr"></div>
+            <div class="row2"><button class="btn btn-outline" id="dlNdCancel">Cancel</button><button class="btn btn-teal" id="dlNdSave">Add doer</button></div>
+          </div>
+        </div>
+        <div class="fld"><label>Planned date</label><input id="dlDate" type="date"></div>
+        <div class="fld">
+          <label>Urgency</label>
+          <select id="dlUrg"><option>Low</option><option selected>Medium</option><option>High</option></select>
+        </div>
+        <div class="fld"><label>Task</label><textarea id="dlTask" placeholder="Describe the task"></textarea></div>
+        <div class="err" id="dlAddErr"></div>
+        <button class="btn btn-teal btn-full" id="dlSubmit">Add Task</button>
+      </div>
+    </div>
+
+    <div id="dlListWrap" class="hidden">
+      <div class="filters" style="grid-template-columns:1fr"><input id="dlSearch" type="search" placeholder="Search name / number / task"></div>
+      <div id="dlList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var st = { tab: 'followup', today: '', doers: [], items: [], can: { manage: false, edit: false, cancel: false } };
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+
+  P.openDelegation = function () {
+    P.show('delegationScreen');
+    loadInit();
+    setTab(st.tab);
+  };
+
+  function loadInit(after) {
+    P.call('dlInit', [P.state.token], function (d) {
+      st.today = d.today; st.doers = d.doers; st.can = d.can || st.can;
+      $('dlTabs').querySelector('[data-t="add"]').classList.toggle('hidden', !st.can.manage);
+      if (!st.can.manage && st.tab === 'add') setTab('followup');
+      renderDoers();
+      $('dlDate').min = d.today;
+      if (!$('dlDate').value || $('dlDate').value < d.today) $('dlDate').value = d.today;
+      if (after) after();
+    }, function (msg) { $('dlAddErr').textContent = msg; });
+  }
+
+  function renderDoers(pickN10) {
+    var cur = pickN10 || $('dlDoer').value;
+    $('dlDoer').innerHTML = '<option value="">Choose doer</option>' + st.doers.map(function (d) {
+      return '<option value="' + esc(d.n10) + '"' + (d.n10 === cur ? ' selected' : '') + '>' + esc(d.name) + ' - ' + esc(d.number) + '</option>';
+    }).join('');
+  }
+
+  function setTab(t) {
+    st.tab = t;
+    Array.prototype.forEach.call($('dlTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    $('dlAdd').classList.toggle('hidden', t !== 'add');
+    $('dlListWrap').classList.toggle('hidden', t === 'add');
+    if (t !== 'add') loadList();
+  }
+
+  function loadList() {
+    var t = st.tab;
+    $('dlList').innerHTML = spinner();
+    function fail(msg) { $('dlList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; }
+    if (t === 'cancelled') {
+      P.call('dlGetCancelled', [P.state.token], function (list) {
+        if (st.tab !== t) return;
+        st.items = list; render();
+      }, fail);
+      return;
+    }
+    P.call('dlGetList', [P.state.token, t], function (d) {
+      if (st.tab !== t) return;
+      st.today = d.today; st.items = d.items;
+      render();
+    }, fail);
+  }
+
+  function renderCancelled(list) {
+    if (!list.length) { $('dlList').innerHTML = '<p class="muted">No cancelled tasks.</p>'; return; }
+    $('dlList').innerHTML = '<div class="card gold"><h3>Cancelled<span class="count">' + list.length + '</span></h3>' + list.map(function (it) {
+      return '<div class="item"><div class="item-main"><div class="item-t">' + esc(it.task) + '</div>' +
+        '<div class="item-s">' + esc(it.doer) + (it.number ? ' · ' + esc(it.number) : '') + ' · was ' + esc(it.status) +
+        (it.latestFmt ? ' · planned ' + esc(it.latestFmt) : '') + '</div>' +
+        '<div class="item-s">Reason: ' + esc(it.reason) + '</div>' +
+        '<div class="item-s">Cancelled by ' + esc(it.by) + ' · ' + esc(it.at) + '</div>' +
+        '<div class="badges">' + P.urgBadge(it.urgency) + '</div></div>' +
+        (st.can.cancel ? '<button class="btn btn-outline btn-sm" data-restore="' + it.sheetRow + '">Restore</button>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function render() {
+    var words = $('dlSearch').value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
+    var list = st.items.filter(function (it) {
+      var txt = (it.doer + ' ' + it.number + ' ' + it.task).toLowerCase();
+      return words.every(function (w) { return txt.indexOf(w) >= 0; });
+    });
+    if (st.tab === 'cancelled') return renderCancelled(list);
+    var empty = st.tab === 'followup' ? 'No follow-up tasks for today.' : st.tab === 'verify' ? 'Nothing waiting for verification.' : 'No pending tasks.';
+    if (!list.length) { $('dlList').innerHTML = '<p class="muted">' + empty + '</p>'; return; }
+    $('dlList').innerHTML = '<div class="card"><h3>' + ({ followup: 'Follow Up', pending: 'All Pending', verify: 'Pending Verification' })[st.tab] +
+      '<span class="count">' + list.length + '</span></h3>' + list.map(function (it) {
+        var b = [], id = esc(it.id);
+        if (st.tab === 'verify') {
+          if (st.can.manage) {
+            b.push('<button class="btn btn-teal btn-sm" data-ok="' + id + '">Confirm</button>');
+            b.push('<button class="btn btn-danger btn-sm" data-rej="' + id + '">Reject</button>');
+          }
+        } else {
+          if (st.can.manage) b.push('<button class="btn btn-outline btn-sm" data-rev="' + id + '">Revise</button>');
+          if (st.can.edit) b.push('<button class="btn btn-outline btn-sm" data-edit="' + id + '">Edit</button>');
+        }
+        if (st.can.cancel) b.push('<button class="btn btn-danger btn-sm" data-cancel="' + id + '">Cancel</button>');
+        var btns = b.length ? '<div class="dl-btns">' + b.join('') + '</div>' : '';
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(it.task) + '</div>' +
+          '<div class="item-s">' + esc(it.doer) + (it.number ? ' · ' + esc(it.number) : '') + '</div>' +
+          '<div class="item-s"><span class="' + (it.overdue ? 'od' : '') + '">Planned ' + esc(it.latestFmt) + (it.overdue ? ' · overdue' : '') + '</span>' +
+          (it.revs ? ' · revised ' + it.revs + 'x' : '') + '</div>' +
+          '<div class="badges">' + P.urgBadge(it.urgency) + '</div></div>' + btns + '</div>';
+      }).join('') + '</div>';
+  }
+
+  function find(id) { return st.items.filter(function (x) { return x.id === id; })[0]; }
+
+   
+  $('dlSubmit').addEventListener('click', function () {
+    var btn = this, err = $('dlAddErr');
+    var o = { doer: $('dlDoer').value, date: $('dlDate').value, urgency: $('dlUrg').value, task: $('dlTask').value.trim() };
+    err.textContent = '';
+    if (!o.doer) { err.textContent = 'Choose a doer.'; return; }
+    if (!o.date) { err.textContent = 'Choose the planned date.'; return; }
+    if (st.today && o.date < st.today) { err.textContent = 'Planned date cannot be before today.'; return; }
+    if (!o.task) { err.textContent = 'Enter the task.'; return; }
+    btn.disabled = true;
+    P.call('dlAddTask', [P.state.token, o], function (r) {
+      btn.disabled = false;
+      $('dlTask').value = ''; $('dlUrg').value = 'Medium';
+      P.toast('Task added for ' + r.doer);
+    }, function (msg) { btn.disabled = false; err.textContent = msg; });
+  });
+
+   
+  $('dlNewDoerBtn').addEventListener('click', function () { $('dlNewDoer').classList.toggle('hidden'); $('dlNdErr').textContent = ''; });
+  $('dlNdCancel').addEventListener('click', function () { $('dlNewDoer').classList.add('hidden'); });
+  $('dlNdSave').addEventListener('click', function () {
+    var btn = this, name = $('dlNdName').value.trim(), num = $('dlNdNum').value.replace(/\D/g, '');
+    $('dlNdErr').textContent = '';
+    if (!name) { $('dlNdErr').textContent = 'Enter the doer name.'; return; }
+    if (num.length < 10) { $('dlNdErr').textContent = 'Enter a 10-digit mobile number.'; return; }
+    btn.disabled = true;
+    P.call('dlAddDoer', [P.state.token, name, num], function (r) {
+      btn.disabled = false;
+      $('dlNdName').value = ''; $('dlNdNum').value = '';
+      $('dlNewDoer').classList.add('hidden');
+      P.toast('Doer added: ' + r.doer.name);
+      loadInit(function () { renderDoers(r.doer.n10); });
+    }, function (msg) { btn.disabled = false; $('dlNdErr').textContent = msg; });
+  });
+
+   
+  $('dlList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rev],[data-ok],[data-rej],[data-edit],[data-cancel],[data-restore]'); if (!b) return;
+    if (b.dataset.rev) return openRevise(find(b.dataset.rev));
+    if (b.dataset.edit) return openEdit(find(b.dataset.edit));
+    if (b.dataset.cancel) return openCancel(find(b.dataset.cancel));
+    if (b.dataset.restore) return openRestore(st.items.filter(function (x) { return String(x.sheetRow) === b.dataset.restore; })[0]);
+    var ok = !!b.dataset.ok, it = find(b.dataset.ok || b.dataset.rej); if (!it) return;
+    P.modal(ok ? 'Confirm complete' : 'Reject', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + '</p>' +
+      '<p>' + (ok ? 'Confirm this task is actually complete? It will count toward the doer\'s score.'
+        : 'Reject this? The task goes back to Pending. Revise it if a new date is needed.') + '</p>' +
+      '<div class="err" id="dlVErr"></div><div class="row2"><button class="btn btn-outline" id="dlVNo">Cancel</button>' +
+      '<button class="btn ' + (ok ? 'btn-teal' : 'btn-danger') + '" id="dlVYes">' + (ok ? 'Confirm' : 'Reject') + '</button></div>');
+    $('dlVNo').addEventListener('click', P.closeModal);
+    $('dlVYes').addEventListener('click', function () {
+      this.disabled = true;
+      P.call('dlVerify', [P.state.token, it.id, ok], function () {
+        P.closeModal(); P.toast(ok ? 'Marked Completed' : 'Sent back to Pending'); loadList();
+      }, function (msg) { $('dlVErr').textContent = msg; $('dlVYes').disabled = false; });
+    });
+  });
+
+  function openRevise(it) {
+    if (!it) return;
+    P.modal('Revise', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · planned ' + esc(it.latestFmt) +
+      ' · revisions ' + it.revs + '</p>' +
+      '<div class="fld"><label>New planned date</label><input id="dlRevDate" type="date" min="' + esc(st.today) + '" value="' + esc(it.latest) + '"></div>' +
+      '<p class="muted">Moving to another week, or a 3rd revision, closes this task as "Week Shifted" (Red) and creates a new task.</p>' +
+      '<div class="err" id="dlRErr"></div><div class="row2"><button class="btn btn-outline" id="dlRNo">Cancel</button>' +
+      '<button class="btn btn-teal" id="dlRYes">Save</button></div>');
+    $('dlRNo').addEventListener('click', P.closeModal);
+    $('dlRYes').addEventListener('click', function () {
+      var d = $('dlRevDate').value;
+      if (!d) { $('dlRErr').textContent = 'Choose the new date.'; return; }
+      if (st.today && d < st.today) { $('dlRErr').textContent = 'New date cannot be before today.'; return; }
+      this.disabled = true;
+      P.call('dlRevise', [P.state.token, it.id, d], function (r) {
+        P.closeModal(); P.toast(r.shifted ? 'Week shifted: new task created' : 'Revised'); loadList();
+      }, function (msg) { $('dlRErr').textContent = msg; $('dlRYes').disabled = false; });
+    });
+  }
+
+  function openEdit(it) {
+    if (!it) return;
+    P.modal('Edit task', '<p class="muted">' + esc(it.doer) + ' · planned ' + esc(it.latestFmt) + '</p>' +
+      '<div class="fld"><label>Task</label><textarea id="dlETask"></textarea></div>' +
+      '<div class="err" id="dlEErr"></div><div class="row2"><button class="btn btn-outline" id="dlENo">Cancel</button>' +
+      '<button class="btn btn-teal" id="dlEYes">Save</button></div>');
+    $('dlETask').value = it.task;
+    $('dlENo').addEventListener('click', P.closeModal);
+    $('dlEYes').addEventListener('click', function () {
+      var txt = $('dlETask').value.trim();
+      if (!txt) { $('dlEErr').textContent = 'Enter the task.'; return; }
+      this.disabled = true;
+      P.call('dlEditTask', [P.state.token, it.id, txt], function () { P.closeModal(); P.toast('Task updated'); loadList(); },
+        function (msg) { $('dlEErr').textContent = msg; $('dlEYes').disabled = false; });
+    });
+  }
+
+  function openCancel(it) {
+    if (!it) return;
+    P.modal('Cancel task', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · ' + esc(it.status) + '</p>' +
+      '<div class="fld"><label>Reason (required)</label><textarea id="dlCReason" placeholder="Why is this task cancelled?"></textarea></div>' +
+      '<p class="muted">The task is removed from Master and kept in "Cancelled Tasks". It will not count in any list or score. You can restore it later.</p>' +
+      '<div class="err" id="dlCErr"></div><div class="row2"><button class="btn btn-outline" id="dlCNo">Keep task</button>' +
+      '<button class="btn btn-danger" id="dlCYes">Cancel task</button></div>');
+    $('dlCNo').addEventListener('click', P.closeModal);
+    $('dlCYes').addEventListener('click', function () {
+      var reason = $('dlCReason').value.trim();
+      if (!reason) { $('dlCErr').textContent = 'Enter the reason.'; return; }
+      this.disabled = true;
+      P.call('dlCancel', [P.state.token, it.id, reason], function () { P.closeModal(); P.toast('Task cancelled'); loadList(); },
+        function (msg) { $('dlCErr').textContent = msg; $('dlCYes').disabled = false; });
+    });
+  }
+
+  function openRestore(it) {
+    if (!it) return;
+    P.modal('Restore task', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · back to Master as ' + esc(it.status) + '</p>' +
+      '<div class="err" id="dlSErr"></div><div class="row2"><button class="btn btn-outline" id="dlSNo">Cancel</button>' +
+      '<button class="btn btn-teal" id="dlSYes">Restore</button></div>');
+    $('dlSNo').addEventListener('click', P.closeModal);
+    $('dlSYes').addEventListener('click', function () {
+      this.disabled = true;
+      P.call('dlRestore', [P.state.token, it.sheetRow, it.id], function () { P.closeModal(); P.toast('Task restored'); loadList(); },
+        function (msg) { $('dlSErr').textContent = msg; $('dlSYes').disabled = false; });
+    });
+  }
+
+  $('dlTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
+  var tS; $('dlSearch').addEventListener('input', function () { clearTimeout(tS); tS = setTimeout(render, 200); });
+  $('dlRefresh').addEventListener('click', function () { loadInit(); if (st.tab !== 'add') loadList(); });
+  $('dlBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
+  </div>
+  <div id="modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-h"><strong id="modalTitle"></strong><button class="modal-x" id="modalClose">&times;</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script>
+(function () {
+  var LS_TOKEN = 'ja_portal_token', LS_NAME = 'ja_portal_name';
+  var state = { token: null, pin: '', busy: false, home: null };
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.add('hidden'); }, 2800);
+  }
+
+  function show(id) {
+    Array.prototype.forEach.call(document.querySelectorAll('#app > .screen'), function (el) {
+      el.classList.toggle('hidden', el.id !== id);
+    });
+    closeModal();
+    window.scrollTo(0, 0);
+  }
+
+   
+  function call(fn, args, ok, fail) {
+    function onFail(err) {
+      var msg = (err && err.message) || String(err);
+      if (msg.indexOf('SESSION_EXPIRED') >= 0) { sessionExpired(); return; }
+      if (fail) fail(msg); else toast(msg);
+    }
+    try {
+      var runner = google.script.run.withSuccessHandler(ok).withFailureHandler(onFail);
+      if (typeof runner[fn] !== 'function') throw new Error('Server function not available: ' + fn + '. Please reload the page.');
+      runner[fn].apply(runner, args || []);
+    } catch (e) {
+      var m = 'Error: ' + ((e && e.message) || String(e));
+      toast(m);
+      if (fail) fail(m);
+    }
+  }
+
+  function sessionExpired() {
+    state.token = null; lsDel(LS_TOKEN);
+    toast('Session expired. Please log in again.');
+    showLogin();
+  }
+
+   
+  function modal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modal').classList.remove('hidden');
+    return $('modalBody');
+  }
+  function closeModal() { $('modal').classList.add('hidden'); $('modalBody').innerHTML = ''; }
+
+   
+  var items = {};
+  function fmtAmt(n) {
+    if (n === '' || n == null) return '';
+    return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+  function itemHtml(it) {
+    items[it.taskId] = it;
+    var dueCls = it.overdueDays > 0 ? 'od' : (it.isDue ? 'td' : '');
+    var badges = '';
+    if (it.coveringFor) badges += '<span class="badge cov">Covering for ' + esc(it.coveringFor) + '</span>';
+    if (it.proof && it.proof !== 'None') badges += '<span class="badge">' + esc(it.proof) + '</span>';
+    if (it.amount !== '' && it.amount != null) badges += '<span class="badge">' + esc(fmtAmt(it.amount)) + '</span>';
+    return '<div class="item"><div class="item-main">' +
+      '<div class="item-t">' + esc(it.task) + '</div>' +
+      '<div class="item-s">' + esc(it.taskId) + (it.group ? ' · ' + esc(it.group) : '') +
+      ' · <span class="' + dueCls + '">' + esc(it.dueText) + '</span></div>' +
+      (badges ? '<div class="badges">' + badges + '</div>' : '') + '</div>' +
+      (it.canDone ? '<button class="btn btn-teal btn-done" data-done="' + esc(it.taskId) + '">Done</button>' : '') +
+      '</div>';
+  }
+   
+  function bindDone(container, after) {
+    container.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-done]'); if (!b) return;
+      var it = items[b.dataset.done]; if (!it) return;
+      if (P.openDone) P.openDone(it, b, after);
+    });
+  }
+
+   
+  function showLogin() {
+    resetPin(); $('loginErr').textContent = '';
+    show('loginScreen');
+    call('getLoginNames', [], function (names) {
+      var sel = $('loginName'), saved = lsGet(LS_NAME);
+      sel.innerHTML = '<option value="">Select your name</option>' + names.map(function (n) {
+        return '<option' + (n === saved ? ' selected' : '') + '>' + esc(n) + '</option>';
+      }).join('');
+    });
+  }
+
+  function resetPin() { state.pin = ''; renderDots(); }
+  function renderDots() {
+    var dots = $('pinDots').children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < state.pin.length);
+  }
+
+  function onKey(k) {
+    if (state.busy) return;
+    $('loginErr').textContent = '';
+    if (k === 'C') { resetPin(); return; }
+    if (k === 'B') { state.pin = state.pin.slice(0, -1); renderDots(); return; }
+    if (state.pin.length >= 4) return;
+    state.pin += k; renderDots();
+    if (state.pin.length === 4) submitLogin();
+  }
+
+  function submitLogin() {
+    var name = $('loginName').value;
+    if (!name) { $('loginErr').textContent = 'Please select your name'; resetPin(); return; }
+    state.busy = true;
+    call('login', [name, state.pin, navigator.userAgent], function (res) {
+      state.busy = false;
+      if (!res || res.error) { $('loginErr').textContent = (res && res.error) || 'Wrong PIN'; resetPin(); return; }
+      lsSet(LS_NAME, name); lsSet(LS_TOKEN, res.token); state.token = res.token;
+      loadHome();
+    }, function (msg) { state.busy = false; $('loginErr').textContent = msg; resetPin(); });
+  }
+
+   
+  function loadHome() {
+    state.homePanel = null; 
+    show('loading');
+    call('getHome', [state.token], function (h) { state.home = h; renderHome(h); show('homeScreen'); });
+  }
+   
+  function refreshHome() {
+    call('getHome', [state.token], function (h) { state.home = h; renderHome(h); });
+  }
+
+  function renderHome(h) {
+    $('hdrUser').textContent = h.name + ' · ' + h.role;
+    $('prevLogin').innerHTML = h.previousLogin
+      ? 'Previous login: ' + esc(h.previousLogin.when) + ' · ' + esc(h.previousLogin.device) + '. Not you? Tell the owner.'
+      : 'Previous login: first login.';
+
+    $('placeholderCards').innerHTML = renderCards(h);
+
+    $('appTiles').innerHTML = h.apps.map(function (a, i) {
+      return '<div class="tile" data-i="' + i + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>';
+    }).join('') || '<p style="color:var(--muted)">No apps assigned.</p>';
+
+    $('tabAll').classList.toggle('hidden', !(h.role === 'Owner' || h.role === 'EA'));
+    showHomeMain();
+  }
+
+  function renderCards(h) {
+    var c = h.checklist;
+    if (!c) {
+      return '<div class="card"><h3>Checklist</h3><p>' +
+        esc(h.checklistError ? 'Checklist not available: ' + h.checklistError : 'Coming soon') + '</p></div>';
+    }
+    var html = '';
+    var tiles = [];
+
+    
+    if (c.score.team) {
+      var teamPending = c.score.rows.reduce(function (s, r) { return s + (r.pending || 0); }, 0);
+      tiles.push({ key: 'score', title: 'Score Card', value: String(teamPending), sub: 'team pending', n: teamPending });
+    } else {
+      var me = c.score.rows[0] || { gp: 0, yp: 0, rp: 0, total: 0 };
+      tiles.push({ key: 'score', title: 'Score Card', n: me.total,
+        valueHtml: '<span class="g">' + me.gp + '</span>/<span class="y">' + me.yp + '</span>/<span class="r">' + me.rp + '</span>',
+        sub: 'G / Y / R %' });
+    }
+    var dToday = c.dlgToday || [], dAwait = c.dlgAwait || [];
+    var nToday = c.today.length + dToday.length, nCover = c.covering.length;
+    tiles.push({ key: 'today', title: "Today's Work", value: String(nToday), n: nToday, sub: 'due now' });
+    if (h.role !== 'Owner') {
+      tiles.push({ key: 'cover', title: 'Covering Today', value: String(nCover), n: nCover, sub: 'for others' });
+    }
+    if (c.payments) {
+      var total = c.payments.reduce(function (s, p) { return s + (Number(p.amount) || 0); }, 0);
+      tiles.push({ key: 'pay', title: 'Upcoming Payments', gold: true, n: c.payments.length,
+        value: c.payments.length + (c.payments.length ? ' · ' + shortAmt(total) : ''), sub: 'next 5 days' });
+    }
+    var open = state.homePanel;
+    html += '<div class="htiles">' + tiles.map(function (t) {
+      var cls = 'htile' + (t.n > 0 ? (t.gold ? ' gold' : ' on') : ' zero') + (open === t.key ? ' open' : '');
+      return '<div class="' + cls + '" data-tile="' + t.key + '"><div class="ht-t">' + esc(t.title) + '</div>' +
+        '<div class="ht-v">' + (t.valueHtml || esc(t.value)) + '</div><div class="ht-s">' + esc(t.sub || '') + '</div></div>';
+    }).join('') + '</div>';
+
+    function panel(key, inner) {
+      return '<div class="hpanel' + (open === key ? '' : ' hidden') + '" data-panel="' + key + '">' + inner + '</div>';
+    }
+
+    
+    html += '<div class="hpanel' + (open === 'score' ? '' : ' hidden') + '" data-panel="score">';
+    html += '<div class="card blue"><h3>Score Card<span class="sub">' + esc(c.score.week) + '</span></h3>';
+    if (c.score.team) {
+      html += '<div class="tbl-wrap"><table class="tbl"><tr><th>Name</th><th class="num">Green</th><th class="num">Yellow</th>' +
+        '<th class="num">Red</th><th class="num">Pending</th></tr>' +
+        c.score.rows.map(function (r) {
+          return '<tr class="link" data-person="' + esc(r.name) + '"><td>' + esc(r.name) + '</td>' +
+            '<td class="num g">' + r.gp + '%</td><td class="num y">' + r.yp + '%</td><td class="num r">' + r.rp + '%</td>' +
+            '<td class="num">' + r.pending + '</td></tr>';
+        }).join('') + '</table></div>';
+      if (!c.score.rows.length) html += '<p>No employees.</p>';
+    } else {
+      var r = c.score.rows[0];
+      html += '<div class="chips">' +
+        '<div class="chip"><b class="g">' + r.gp + '%</b>Green (' + r.g + ')</div>' +
+        '<div class="chip"><b class="y">' + r.yp + '%</b>Yellow (' + r.y + ')</div>' +
+        '<div class="chip"><b class="r">' + r.rp + '%</b>Red (' + r.r + ')</div>' +
+        '<div class="chip"><b>' + r.pending + '</b>Pending</div></div>' + srcTableHtml(r);
+    }
+    html += '</div></div>';
+
+    
+    html += panel('today', '<div class="card" id="cardToday"><h3>Today\'s Work<span class="count">' + nToday + '</span></h3>' +
+      (nToday ? c.today.map(itemHtml).join('') + dToday.map(function (it) { return dlgItemHtml(it, true); }).join('')
+        : '<p>All done for today.</p>') +
+      (c.dlgError ? '<p class="err">' + esc(c.dlgError) + '</p>' : '') +
+      (dAwait.length ? '<div class="section-title" style="margin:14px 0 4px">AWAITING VERIFICATION (' + dAwait.length + ')</div>' +
+        dAwait.map(function (it) { return dlgItemHtml(it, false); }).join('') : '') + '</div>');
+
+    
+    if (h.role !== 'Owner') {
+      html += panel('cover', '<div class="card gold" id="cardCover"><h3>Covering Today<span class="count">' + nCover + '</span></h3>' +
+        (nCover ? c.covering.map(itemHtml).join('') : '<p>Nothing today</p>') + '</div>');
+    }
+
+    
+    if (c.payments) {
+      html += '<div class="hpanel' + (open === 'pay' ? '' : ' hidden') + '" data-panel="pay">';
+      html += '<div class="card gold"><h3>Upcoming Payments<span class="count">' + c.payments.length + '</span></h3>' +
+        (c.payments.length ? c.payments.map(function (p) {
+          return '<div class="pay"><div><div class="item-t">' + esc(p.task) + '</div>' +
+            '<div class="item-s">' + esc(p.taskId) + ' · ' + esc(p.doer) + ' · <span class="' + (p.overdue ? 'od' : '') + '">' +
+            (p.overdue ? 'Overdue ' : 'Due ') + esc(p.dueFmt) + '</span></div></div>' +
+            '<div class="amt">' + esc(fmtAmt(p.amount)) + '</div></div>';
+        }).join('') : '<p>No payments in the next 5 days.</p>') + '</div>';
+      html += '</div>';
+    }
+    return html;
+  }
+
+   
+  var dlgItems = {};
+  function urgBadge(u) { u = u || 'Medium'; return '<span class="badge u' + esc(u.charAt(0)) + '">' + esc(u) + '</span>'; }
+  function dlgItemHtml(it, canDone) {
+    dlgItems[it.id] = it;
+    var when = canDone
+      ? '<span class="' + (it.overdue ? 'od' : 'td') + '">' + (it.overdue ? 'Overdue · planned ' : 'Due ') + esc(it.latestFmt) + '</span>'
+      : 'Planned ' + esc(it.latestFmt) + ' · waiting for EA to verify';
+    return '<div class="item"><div class="item-main"><div class="item-t">' + esc(it.task) + '</div>' +
+      '<div class="item-s">' + when + '</div>' +
+      '<div class="badges"><span class="badge">Delegation</span>' + urgBadge(it.urgency) +
+      (it.revs ? '<span class="badge off">Revised ' + it.revs + 'x</span>' : '') + '</div></div>' +
+      (canDone ? '<button class="btn btn-teal btn-done" data-dlg="' + esc(it.id) + '">Done</button>' : '') + '</div>';
+  }
+  function onDlgClick(e) {
+    var b = e.target.closest('[data-dlg]'); if (!b) return;
+    var it = dlgItems[b.dataset.dlg]; if (!it) return;
+    modal('Done?', '<p><b>' + esc(it.task) + '</b></p><p class="muted">Your EA will verify it before it counts as complete.</p>' +
+      '<div class="err" id="dgErr"></div><div class="row2"><button class="btn btn-outline" id="dgCancel">Cancel</button>' +
+      '<button class="btn btn-teal" id="dgOk">Done</button></div>');
+    $('dgCancel').addEventListener('click', closeModal);
+    $('dgOk').addEventListener('click', function () {
+      this.disabled = true;
+      call('dlDoerDone', [state.token, it.id], function () { closeModal(); toast('Sent for verification'); refreshHome(); },
+        function (msg) { $('dgErr').textContent = msg; $('dgOk').disabled = false; });
+    });
+  }
+
+   
+  function srcTableHtml(r) {
+    if (!r || !r.src) return '';
+    return '<div class="tbl-wrap"><table class="tbl"><tr><th>Source</th><th class="num">G</th><th class="num">Y</th><th class="num">R</th>' +
+      '<th class="num">Open</th><th class="num">Pending</th></tr>' +
+      r.src.map(function (s) {
+        return '<tr><td>' + esc(s.label) + '</td><td class="num g">' + s.g + '</td><td class="num y">' + s.y + '</td>' +
+          '<td class="num r">' + s.r + '</td><td class="num">' + s.x + '</td><td class="num">' + s.pending + '</td></tr>';
+      }).join('') + '</table></div>' +
+      '<p class="muted" style="margin-top:6px">Open = delegation tasks of this week not completed yet (counted in total, no colour).</p>';
+  }
+
+   
+  function shortAmt(n) {
+    n = Number(n) || 0;
+    function r2(x) { return String(Math.round(x * 100) / 100); }
+    if (n >= 1e7) return '₹' + r2(n / 1e7) + 'Cr';
+    if (n >= 1e5) return '₹' + r2(n / 1e5) + 'L';
+    return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  }
+
+   
+  function toggleHomePanel(key) {
+    state.homePanel = state.homePanel === key ? null : key;
+    Array.prototype.forEach.call(document.querySelectorAll('#placeholderCards [data-tile]'), function (t) {
+      t.classList.toggle('open', t.dataset.tile === state.homePanel);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#placeholderCards [data-panel]'), function (p) {
+      p.classList.toggle('hidden', p.dataset.panel !== state.homePanel);
+    });
+  }
+
+  function openPerson(name) {
+    var rows = (state.home && state.home.checklist && state.home.checklist.score.rows) || [];
+    var r = rows.filter(function (x) { return x.name === name; })[0];
+    var head = r ? '<div class="chips">' +
+      '<div class="chip"><b class="g">' + r.gp + '%</b>Green (' + r.g + ')</div>' +
+      '<div class="chip"><b class="y">' + r.yp + '%</b>Yellow (' + r.y + ')</div>' +
+      '<div class="chip"><b class="r">' + r.rp + '%</b>Red (' + r.r + ')</div></div>' + srcTableHtml(r) : '';
+    var body = modal(name + ' · Score', head +
+      '<div class="section-title">CHECKLIST PENDING</div><div id="personPending"><div class="center" style="padding:30px"><div class="spinner"></div></div></div>');
+    call('getPendingFor', [state.token, name], function (list) {
+      var el = $('personPending'); if (!el) return;
+      el.innerHTML = list.length ? list.map(itemHtml).join('') : '<p class="muted">Nothing pending.</p>';
+    }, function (msg) { var el = $('personPending'); if (el) el.innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+    return body;
+  }
+
+  function showHomeMain() { $('homeMain').classList.remove('hidden'); $('logsView').classList.add('hidden'); }
+
+  function openApp(a) {
+    var key = String(a.key).toLowerCase();
+    if (key === 'checklist' && P.openChecklist) { P.openChecklist(); return; }
+    if (key === 'inward' && P.openInward) { P.openInward(); return; }
+    if (key === 'sample' && P.openSample) { P.openSample(null); return; }
+    if (key === 'rate' && P.openRate) { P.openRate(); return; }
+    if (key === 'delegation' && P.openDelegation) { P.openDelegation(); return; }
+    $('csIcon').textContent = a.icon; $('csTitle').textContent = a.name;
+    show('comingSoonScreen');
+  }
+
+   
+  function openLogs() {
+    $('homeMain').classList.add('hidden'); $('logsView').classList.remove('hidden');
+    loadLogs('mine');
+  }
+  function loadLogs(which) {
+    Array.prototype.forEach.call($('logTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === which); });
+    $('logList').innerHTML = '<div class="center" style="padding:30px"><div class="spinner"></div></div>';
+    call(which === 'all' ? 'getAllLogins' : 'getMyLogins', [state.token], function (rows) {
+      $('logList').innerHTML = rows.length ? rows.map(function (r) {
+        return '<div class="log"><div class="t">' + esc(r.when) + '</div>' +
+          (which === 'all' ? '<div>' + esc(r.name) + ' (' + esc(r.role) + ')</div>' : '') +
+          '<div>' + esc(r.device) + ' · <span class="' + (r.result === 'OK' ? 'ok' : 'fail') + '">' + esc(r.result) + '</span></div></div>';
+      }).join('') : '<p style="color:var(--muted)">No logins yet.</p>';
+    });
+  }
+
+  function doLogout() {
+    var t = state.token; state.token = null; lsDel(LS_TOKEN);
+    if (t) call('logout', [t], function () {});
+    showLogin();
+  }
+
+   
+
+   
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1280, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+        var cx = cv.getContext('2d');
+        cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(img, 0, 0, cv.width, cv.height);
+        cb(cv.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { cb(null); };
+    reader.readAsDataURL(file);
+  }
+
+  
+
+  function readAttachment(file, cb) {
+    var isImg = /^image\//.test(file.type);
+    if (isImg) {
+      compressImage(file, function (data) {
+        if (!data) { cb(null, 'Could not read image ' + file.name); return; }
+        cb({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', data: data, isImage: true });
+      });
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) { cb(null, file.name + ' is larger than 15 MB'); return; }
+    var r = new FileReader();
+    r.onload = function () { cb({ name: file.name, data: r.result, isImage: false }); };
+    r.onerror = function () { cb(null, 'Could not read ' + file.name); };
+    r.readAsDataURL(file);
+  }
+
+  
+
+  function picker(input, getItems, onPick, onType) {
+    var wrap = document.createElement('div');
+    wrap.className = 'picker-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    var list = document.createElement('div');
+    list.className = 'picker-list hidden';
+    wrap.appendChild(list);
+    var shown = [];
+
+    function render() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
+      var all = getItems();
+      
+      shown = !words.length ? all.slice(0, 50) : all.filter(function (it) {
+        var txt = (it.label + ' ' + (it.sub || '')).toLowerCase();
+        return words.every(function (w) { return txt.indexOf(w) >= 0; });
+      });
+      list.innerHTML = shown.map(function (it, i) {
+        return '<div class="picker-opt" data-i="' + i + '"><span>' + esc(it.label) + '</span>' +
+          (it.sub ? '<span class="badge">' + esc(it.sub) + '</span>' : '') + '</div>';
+      }).join('') || '<div class="picker-empty">No match. Your typed text will be used.</div>';
+      list.classList.remove('hidden');
+    }
+    input.setAttribute('autocomplete', 'off');
+    input.addEventListener('focus', render);
+    input.addEventListener('input', function () { render(); if (onType) onType(input.value); });
+    input.addEventListener('blur', function () { setTimeout(function () { list.classList.add('hidden'); }, 200); });
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) {
+      var o = e.target.closest('.picker-opt'); if (!o) return;
+      var it = shown[+o.dataset.i];
+      input.value = it.label;
+      list.classList.add('hidden');
+      onPick(it);
+    });
+  }
+
+  
+
+  function uploadQueue(serverFn, jobs, progress, done) {
+    var i = 0, errors = [];
+    function next() {
+      if (i >= jobs.length) { done(errors); return; }
+      progress(i, jobs.length);
+      var j = jobs[i++];
+      call(serverFn, [state.token, j.id, { name: j.file.name, data: j.file.data }], next, function (msg) {
+        errors.push(j.file.name + ': ' + msg); next();
+      });
+    }
+    next();
+  }
+
+   
+  var P = window.Portal = {
+    state: state, $: $, esc: esc, toast: toast, show: show, call: call,
+    modal: modal, closeModal: closeModal, itemHtml: itemHtml, bindDone: bindDone, fmtAmt: fmtAmt, urgBadge: urgBadge,
+    loadHome: loadHome, refreshHome: refreshHome,
+    compressImage: compressImage, readAttachment: readAttachment, picker: picker, uploadQueue: uploadQueue
+  };
+
+   
+  $('keypad').addEventListener('click', function (e) {
+    var k = e.target.closest('.key'); if (k) onKey(k.dataset.k);
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('loginScreen').classList.contains('hidden')) return;
+    if (/^[0-9]$/.test(e.key)) onKey(e.key);
+    else if (e.key === 'Backspace') onKey('B');
+  });
+  $('loginName').addEventListener('change', function () { lsSet(LS_NAME, this.value); resetPin(); });
+  $('btnLogout').addEventListener('click', doLogout);
+  $('btnLogs').addEventListener('click', openLogs);
+  $('btnLogsBack').addEventListener('click', showHomeMain);
+  $('logTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.btn'); if (b) loadLogs(b.dataset.t);
+  });
+  $('appTiles').addEventListener('click', function (e) {
+    var t = e.target.closest('.tile'); if (t) openApp(state.home.apps[+t.dataset.i]);
+  });
+  $('btnCsBack').addEventListener('click', function () { show('homeScreen'); });
+  $('placeholderCards').addEventListener('click', function (e) {
+    var tile = e.target.closest('[data-tile]'); if (tile) { toggleHomePanel(tile.dataset.tile); return; }
+    var tr = e.target.closest('[data-person]'); if (tr) openPerson(tr.dataset.person);
+  });
+  bindDone($('placeholderCards'), refreshHome);
+  $('placeholderCards').addEventListener('click', onDlgClick);
+  bindDone($('modalBody'), refreshHome);
+  $('modalClose').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+
+   
+  (window.PortalModules || []).forEach(function (init) { init(P); });
+
+   
+  var saved = lsGet(LS_TOKEN);
+  if (saved) { state.token = saved; loadHome(); } else { showLogin(); }
+})();
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>

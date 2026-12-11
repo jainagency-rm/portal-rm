@@ -1,0 +1,9 @@
+{
+  "name": "JAIN AGENCY Portal",
+  "short_name": "Portal",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1B3A5C"
+}
