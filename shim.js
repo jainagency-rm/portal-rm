@@ -89,7 +89,7 @@
     remember(fn, args);
     if (saved) {
       var age = Date.now() - saved.t;
-      if (!inflight[key] && age < FRESH_MS && saved.t > dirtyAt) {
+      if (!inflight[key] && saved.t > dirtyAt) {
         if (age > REFRESH_MS) fetchRead(fn, args, key).catch(function () {});
         return Promise.resolve(saved.d);
       }
@@ -111,7 +111,7 @@
     return post(fn, args).then(function (res) {
       if (!res.ok) throw new Error(res.error);
       dirtyAt = Date.now();            // a save changed data: next reads go to the server first
-      if (fn === 'login') setTimeout(preloadAll, 300);
+      if (fn === 'login' || fn === 'loginMobile') setTimeout(preloadAll, 300);
       return res.data;
     }, function () { throw new Error(OFFLINE_MSG); });
   }
