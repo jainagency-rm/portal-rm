@@ -1,3 +1,6 @@
+
+index.html
+100%
 ﻿<!DOCTYPE html>
 <html>
 <head>
@@ -212,17 +215,18 @@
   <div class="login-wrap">
     <div class="brand">JAIN AGENCY</div>
     <div class="brand-line"></div>
-    <select id="loginName"><option value="">Select your name</option></select>
-    <div class="dots" id="pinDots">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div style="text-align:left">
+      <div class="fld"><label for="loginMobile">Mobile number</label>
+        <input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile" autocomplete="username"></div>
+      <div class="fld"><label for="loginPass" id="loginPassLbl">Password</label>
+        <div style="position:relative">
+          <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" style="padding-right:44px">
+          <button type="button" id="loginEye" aria-label="Password dikhayein" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:18px;padding:6px;cursor:pointer">&#128065;</button>
+        </div></div>
     </div>
     <div class="err" id="loginErr"></div>
-    <div class="keypad" id="keypad">
-      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
-      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
-      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
-      <button class="key ghost" data-k="C">Clear</button><button class="key" data-k="0">0</button><button class="key ghost" data-k="B">&#9003;</button>
-    </div>
+    <button class="btn btn-teal" id="loginBtn" style="width:100%;padding:12px;font-size:16px;margin-top:6px">Login</button>
+    <p class="muted" id="loginHint" style="margin-top:14px">Password bhool gaye? Owner se reset karwayein.</p>
   </div>
 </div>
     <div id="homeScreen" class="screen hidden">
@@ -1799,43 +1803,42 @@
   }
 
    
+  var LS_MOBILE = 'ja_portal_mobile';
   function showLogin() {
-    resetPin(); $('loginErr').textContent = '';
-    show('loginScreen');
-    call('getLoginNames', [], function (names) {
-      var sel = $('loginName'), saved = lsGet(LS_NAME);
-      sel.innerHTML = '<option value="">Select your name</option>' + names.map(function (n) {
-        return '<option' + (n === saved ? ' selected' : '') + '>' + esc(n) + '</option>';
-      }).join('');
-    });
-  }
-
-  function resetPin() { state.pin = ''; renderDots(); }
-  function renderDots() {
-    var dots = $('pinDots').children;
-    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < state.pin.length);
-  }
-
-  function onKey(k) {
-    if (state.busy) return;
+    state.busy = false; state.setMode = false;
     $('loginErr').textContent = '';
-    if (k === 'C') { resetPin(); return; }
-    if (k === 'B') { state.pin = state.pin.slice(0, -1); renderDots(); return; }
-    if (state.pin.length >= 4) return;
-    state.pin += k; renderDots();
-    if (state.pin.length === 4) submitLogin();
+    $('loginMobile').value = lsGet(LS_MOBILE) || '';
+    $('loginPass').value = ''; $('loginPass').type = 'password';
+    $('loginPassLbl').textContent = 'Password';
+    $('loginBtn').textContent = 'Login';
+    show('loginScreen');
   }
 
   function submitLogin() {
-    var name = $('loginName').value;
-    if (!name) { $('loginErr').textContent = 'Please select your name'; resetPin(); return; }
-    state.busy = true;
-    call('login', [name, state.pin, navigator.userAgent], function (res) {
-      state.busy = false;
-      if (!res || res.error) { $('loginErr').textContent = (res && res.error) || 'Wrong PIN'; resetPin(); return; }
-      lsSet(LS_NAME, name); lsSet(LS_TOKEN, res.token); state.token = res.token;
+    if (state.busy) return;
+    var mobile = $('loginMobile').value.replace(/\D/g, '');
+    var pass = $('loginPass').value;
+    $('loginErr').textContent = '';
+    if (mobile.length !== 10) { $('loginErr').textContent = '10 digit mobile number daalein.'; return; }
+    if (state.setMode) {
+      if (pass.length < 6) { $('loginErr').textContent = 'Password kam se kam 6 akshar ka rakhein.'; return; }
+    }
+    state.busy = true; $('loginBtn').disabled = true;
+    call('loginMobile', [mobile, pass, state.setMode ? pass : '', navigator.userAgent], function (res) {
+      state.busy = false; $('loginBtn').disabled = false;
+      if (res && res.needSet) {
+        state.setMode = true;
+        $('loginPassLbl').textContent = 'Naya password banayein (kam se kam 6 akshar)';
+        $('loginBtn').textContent = 'Password set karke Login';
+        $('loginErr').textContent = 'Namaste ' + res.name + '! Pehli baar: apna password banayein.';
+        $('loginPass').value = ''; $('loginPass').focus();
+        return;
+      }
+      if (!res || res.error) { $('loginErr').textContent = (res && res.error) || 'Login nahi hua.'; $('loginPass').value = ''; return; }
+      lsSet(LS_MOBILE, mobile); lsSet(LS_NAME, res.name); lsSet(LS_TOKEN, res.token); state.token = res.token;
+      state.setMode = false;
       loadHome();
-    }, function (msg) { state.busy = false; $('loginErr').textContent = msg; resetPin(); });
+    }, function (msg) { state.busy = false; $('loginBtn').disabled = false; $('loginErr').textContent = msg; });
   }
 
    
@@ -2174,15 +2177,13 @@
   };
 
    
-  $('keypad').addEventListener('click', function (e) {
-    var k = e.target.closest('.key'); if (k) onKey(k.dataset.k);
+  $('loginBtn').addEventListener('click', submitLogin);
+  $('loginEye').addEventListener('click', function () {
+    var p = $('loginPass'); p.type = p.type === 'password' ? 'text' : 'password'; p.focus();
   });
-  document.addEventListener('keydown', function (e) {
-    if ($('loginScreen').classList.contains('hidden')) return;
-    if (/^[0-9]$/.test(e.key)) onKey(e.key);
-    else if (e.key === 'Backspace') onKey('B');
+  ['loginMobile', 'loginPass'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') submitLogin(); });
   });
-  $('loginName').addEventListener('change', function () { lsSet(LS_NAME, this.value); resetPin(); });
   $('btnLogout').addEventListener('click', doLogout);
   $('btnLogs').addEventListener('click', openLogs);
   $('btnLogsBack').addEventListener('click', showHomeMain);
@@ -2214,3 +2215,4 @@
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
+Displaying index.html.
