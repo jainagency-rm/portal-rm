@@ -1,5 +1,5 @@
 /* sw.js - keeps the portal page on the phone so it opens without network. */
-var CACHE = 'portal-v1';
+var CACHE = 'portal-v2';
 var FILES = ['./', './index.html', './shim.js', './manifest.json'];
 
 self.addEventListener('install', function (e) {
@@ -13,7 +13,8 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
-/* Own files: try network (max 3 s) for the newest copy, else the saved copy. Apps Script calls are not touched. */
+/* Own files: saved copy at once (fast open), newest copy fetched in the background for next time.
+   Apps Script calls are not touched. */
 self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
@@ -21,11 +22,8 @@ self.addEventListener('fetch', function (e) {
     if (r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
     return r;
   });
-  var slow = new Promise(function (_, rej) { setTimeout(rej, 3000); });
-  e.respondWith(Promise.race([net, slow]).catch(function () {
-    return caches.match(e.request, { ignoreSearch: true }).then(function (r) {
-      if (r) return r;
-      return caches.match('./index.html').then(function (i) { return i || net; });
-    });
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+    if (hit) { net.catch(function () {}); return hit; }
+    return net.catch(function () { return caches.match('./index.html'); });
   }));
 });
