@@ -1751,6 +1751,7 @@ index.html
       <button class="btn btn-outline" data-t="apps">Apps</button>
       <button class="btn btn-outline" data-t="checklist">Checklist</button>
       <button class="btn btn-outline" data-t="masters">Masters</button>
+      <button class="btn btn-outline" data-t="system">System</button>
       <button class="btn btn-outline" data-t="logs">Logs</button>
     </div>
     <div id="stBody"></div>
@@ -1769,7 +1770,7 @@ index.html
     st.tab = t;
     Array.prototype.forEach.call($('stTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
     if (t === 'staff') loadStaff(); else if (t === 'apps') loadApps();
-    else if (t === 'checklist') renderChecklistTab(); else if (t === 'masters') loadMasters(); else loadLogs('');
+    else if (t === 'checklist') renderChecklistTab(); else if (t === 'masters') loadMasters(); else if (t === 'system') loadSystem(); else loadLogs('');
   }
 
    
@@ -1917,6 +1918,49 @@ index.html
   }
 
    
+  function loadSystem() {
+    $('stBody').innerHTML = spin();
+    P.call('stGetSystem', [P.state.token], function (d) { st.sys = d; renderSystem(); }, err);
+  }
+  function renderSystem() {
+    var d = st.sys;
+    $('stBody').innerHTML =
+      '<div class="card"><h3>Holidays</h3><p class="muted">Sunday is always off. This list is shared with the FMS sheet.</p>' +
+      '<div class="row2"><div class="fld"><label>Date</label><input id="hdDate" type="date"></div>' +
+      '<div class="fld"><label>Name</label><input id="hdName" placeholder="Diwali"></div></div>' +
+      '<div class="err" id="hdErr"></div><button class="btn btn-teal btn-full" id="hdAdd">Add holiday</button>' +
+      '<div class="list-card" style="margin-top:10px">' + (d.holidays.map(function (h, i) {
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(h.name) + '</div><div class="item-s">' + esc(h.ymd) + '</div></div>' +
+          '<button class="btn btn-danger btn-sm" data-hdel="' + i + '">Delete</button></div>';
+      }).join('') || '<p class="muted">No upcoming holidays.</p>') + '</div></div>' +
+      '<div class="card"><h3>Login lock</h3>' +
+      '<div class="row2"><div class="fld"><label>Wrong tries (3-10)</label><input id="lkTries" type="number" value="' + d.lockTries + '"></div>' +
+      '<div class="fld"><label>Blocked minutes (5-120)</label><input id="lkMin" type="number" value="' + d.lockMin + '"></div></div>' +
+      '<div class="err" id="lkErr"></div><button class="btn btn-teal btn-full" id="lkSave">Save</button></div>' +
+      '<div class="card"><h3>Backup</h3><p class="muted">Auto backup every Sunday night. Last 4 auto and last 4 manual backups are kept.</p>' +
+      '<div class="err" id="bkErr"></div><button class="btn btn-teal btn-full" id="bkNow">Backup now</button>' +
+      '<div class="list-card" style="margin-top:10px">' + (d.backups.map(function (b) {
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(b.name) + '</div></div>' +
+          '<a class="btn btn-outline btn-sm" href="' + esc(b.url) + '" target="_blank" rel="noopener">Open</a></div>';
+      }).join('') || '<p class="muted">No backups yet.</p>') + '</div></div>';
+    $('hdAdd').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('stAddHoliday', [P.state.token, $('hdDate').value, $('hdName').value], function () { P.toast('Holiday added'); loadSystem(); },
+        function (m) { b.disabled = false; $('hdErr').textContent = m; });
+    });
+    $('lkSave').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('stSaveLock', [P.state.token, $('lkTries').value, $('lkMin').value], function () { b.disabled = false; P.toast('Saved'); },
+        function (m) { b.disabled = false; $('lkErr').textContent = m; });
+    });
+    $('bkNow').addEventListener('click', function () {
+      var b = this; b.disabled = true; b.textContent = 'Backing up... (about 30 sec)';
+      P.call('stBackupNow', [P.state.token], function (r) { P.toast('Backup done: ' + r.name); loadSystem(); },
+        function (m) { b.disabled = false; b.textContent = 'Backup now'; $('bkErr').textContent = m; });
+    });
+  }
+
+   
   $('stTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
   $('stBack').addEventListener('click', function () { P.loadHome(); });
   $('stBody').addEventListener('click', function (e) {
@@ -1928,6 +1972,19 @@ index.html
       if (b.dataset.a === 'active') return confirmDo(p.active ? 'Turn off' : 'Turn on', esc(p.name) + (p.active ? ' will not be able to log in and is logged out now.' : ' can log in again.'), 'stSetActive', [p.empId, !p.active], 'Saved');
       if (b.dataset.a === 'reset') return confirmDo('Reset password', esc(p.name) + ' will be logged out and must create a new password at next login.', 'stResetPassword', [p.empId], 'Password reset');
       if (b.dataset.a === 'logout') return confirmDo('Log out', 'Log ' + esc(p.name) + ' out of every phone now?', 'stLogoutUser', [p.empId], 'Logged out');
+    }
+    if (st.tab === 'system') {
+      var hd = e.target.closest('[data-hdel]'); if (!hd) return;
+      var h = st.sys.holidays[+hd.dataset.hdel];
+      P.modal('Delete holiday', '<p>Delete ' + esc(h.name) + ' (' + esc(h.ymd) + ')? It will be a working day again.</p>' +
+        '<div class="err" id="hxErr"></div><div class="row2"><button class="btn btn-outline" id="hxNo">Cancel</button><button class="btn btn-danger" id="hxYes">Delete</button></div>');
+      $('hxNo').addEventListener('click', P.closeModal);
+      $('hxYes').addEventListener('click', function () {
+        var b = this; b.disabled = true;
+        P.call('stDeleteHoliday', [P.state.token, h.ymd], function () { P.closeModal(); P.toast('Deleted'); loadSystem(); },
+          function (m) { b.disabled = false; $('hxErr').textContent = m; });
+      });
+      return;
     }
     if (st.tab === 'masters') {
       var ma = e.target.closest('[data-madd]'); if (ma) return masterForm(ma.dataset.madd, null);
