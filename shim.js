@@ -140,6 +140,14 @@
     Promise.all([next(), next(), next(), next()]).then(function () { preloading = false; });
   }
   window.addEventListener('load', function () { setTimeout(preloadAll, 1500); });
+  // A new version of the page reached the phone: reload once so it shows now, not on the next open.
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data === 'portal-updated' && !sessionStorage.getItem('ja_reloaded')) {
+      try { sessionStorage.setItem('ja_reloaded', '1'); } catch (x) {}
+      for (var k in localStorage) if (k.indexOf('ja_cache_') === 0 && k.indexOf('|getHome|') > 0) localStorage.removeItem(k);
+      location.reload();
+    }
+  });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(preloadAll, 500); });
 
   /* ---------------- google.script.run replacement ---------------- */
