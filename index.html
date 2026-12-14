@@ -302,7 +302,7 @@ index.html
     $('clList').innerHTML = spinner();
     P.call('getMyChecklist', [P.state.token], function (d) {
       cl.data = d;
-      $('clManage').style.visibility = d.canManage ? 'visible' : 'hidden';
+      $('clManage').style.visibility = 'hidden'; 
       if (!d.tabs.some(function (t) { return t.key === cl.tab; })) cl.tab = 'due';
       render();
     }, function (msg) { $('clList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
@@ -503,8 +503,10 @@ index.html
   }
   function shortDate(s) { return String(s || '').slice(0, 6); } 
 
-  P.openAdmin = function () {
+  P.openAdmin = function (fromSettings, tab) {
+    ad.fromSettings = !!fromSettings;
     P.show('adminScreen');
+    if (tab) { switchTab(tab); return; }
     switchTab('tasks');
   };
 
@@ -571,7 +573,9 @@ index.html
           (d.canForm ? '<div style="display:flex;flex-direction:column;gap:6px">' +
             '<button class="btn btn-outline btn-sm" data-edit="' + esc(t.taskId) + '">Edit</button>' +
             (d.canEdit ? '<button class="btn btn-sm ' + (t.active ? 'btn-danger' : 'btn-teal') + '" data-act="' + esc(t.taskId) + '">' +
-            (t.active ? 'Deactivate' : 'Activate') + '</button>' : '') + '</div>' : '') +
+            (t.active ? 'Deactivate' : 'Activate') + '</button>' : '') +
+            (d.canEdit && (d.doneIds || []).indexOf(t.taskId) < 0 ? '<button class="btn btn-danger btn-sm" data-del="' + esc(t.taskId) + '">Delete</button>' : '') +
+            '</div>' : '') +
           '</div>';
       }).join('') || '<p class="muted">No tasks match.</p>');
   }
@@ -583,6 +587,13 @@ index.html
   $('adTaskList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-edit]');
     if (b) { openForm(ad.tasksById[b.dataset.edit]); return; }
+    b = e.target.closest('[data-del]');
+    if (b) {
+      var td = ad.tasksById[b.dataset.del];
+      confirmAction('Delete task', 'Delete ' + td.taskId + ' - ' + td.task + ' (' + td.doer + ')? This cannot be undone.', 'Delete',
+        'deleteTask', [P.state.token, td.taskId], function () { return td.taskId + ' deleted'; }, loadTasks);
+      return;
+    }
     b = e.target.closest('[data-act]');
     if (b) {
       var t = ad.tasksById[b.dataset.act];
@@ -700,7 +711,8 @@ index.html
       return '<div class="item"><div class="item-main"><div class="item-t">' + esc(a.doer) + ' &rarr; ' + esc(a.buddy) + '</div>' +
         '<div class="item-s">' + esc(a.from) + ' to ' + esc(a.to) + ' · ' + esc(a.id) + ' · by ' + esc(a.by) + '</div>' +
         '<div class="badges"><span class="badge' + (a.status === 'Past' ? ' off' : a.status === 'Current' ? ' cov' : '') + '">' + esc(a.status) + '</span></div></div>' +
-        (d.canEdit && a.status !== 'Past' ? '<button class="btn btn-danger btn-sm" data-cab="' + esc(a.id) + '">Cancel</button>' : '') + '</div>';
+        (d.canEdit && a.status !== 'Past' ? '<div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-outline btn-sm" data-eab="' + esc(a.id) + '">Edit</button>' +
+          '<button class="btn btn-danger btn-sm" data-cab="' + esc(a.id) + '">Cancel</button></div>' : '') + '</div>';
     }).join('') : '<p class="muted">No absences.</p>';
 
     if (d.canEdit) $('abSave').addEventListener('click', function () {
@@ -711,6 +723,8 @@ index.html
     });
   }
   $('adAbsList').addEventListener('click', function (e) {
+    var eb = e.target.closest('[data-eab]');
+    if (eb) { editAbsenceForm((ad.buddy.absences || []).filter(function (x) { return x.id === eb.dataset.eab; })[0]); return; }
     var b = e.target.closest('[data-cab]'); if (!b) return;
     var a = (ad.buddy.absences || []).filter(function (x) { return x.id === b.dataset.cab; })[0];
     if (!a) return;
@@ -718,6 +732,25 @@ index.html
       ' (' + shortDate(a.from) + ' to ' + shortDate(a.to) + ')?', 'Cancel absence',
       'cancelAbsence', [P.state.token, a.id], function () { return 'Absence ' + a.id + ' cancelled'; }, loadBuddy);
   });
+
+  function editAbsenceForm(a) {
+    if (!a) return;
+    var d = ad.buddy;
+    P.modal('Edit absence',
+      '<div class="fld"><label>Doer (absent)</label><select id="eaDoer">' + opts(d.doers, a.doer, '') + '</select></div>' +
+      '<div class="fld"><label>Buddy</label><select id="eaBuddy">' + opts(d.doers, a.buddy, '') + '</select></div>' +
+      '<div class="row2"><div class="fld"><label>From</label><input id="eaFrom" type="date" value="' + esc(a.fromYmd || '') + '"></div>' +
+      '<div class="fld"><label>To</label><input id="eaTo" type="date" value="' + esc(a.toYmd || '') + '"></div></div>' +
+      '<div class="err" id="eaErr"></div><div class="row2"><button class="btn btn-outline btn-full" id="eaNo">Cancel</button>' +
+      '<button class="btn btn-teal btn-full" id="eaYes">Save</button></div>');
+    $('eaNo').addEventListener('click', P.closeModal);
+    $('eaYes').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('editAbsence', [P.state.token, a.id, $('eaDoer').value, $('eaBuddy').value, $('eaFrom').value, $('eaTo').value],
+        function () { P.closeModal(); P.toast('Absence updated'); loadBuddy(); },
+        function (m) { b.disabled = false; $('eaErr').textContent = m; });
+    });
+  }
 
   function renderReassign() {
     var d = ad.buddy;
@@ -786,7 +819,7 @@ index.html
   $('adTabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t);
   });
-  $('adBack').addEventListener('click', function () { P.openChecklist(); });
+  $('adBack').addEventListener('click', function () { if (ad.fromSettings && P.openSettings) P.openSettings(); else P.openChecklist(); });
 });
 </script>
     <div id="inwardScreen" class="screen hidden">
@@ -1716,6 +1749,8 @@ index.html
     <div class="tabs" id="stTabs">
       <button class="btn btn-outline active" data-t="staff">Staff</button>
       <button class="btn btn-outline" data-t="apps">Apps</button>
+      <button class="btn btn-outline" data-t="checklist">Checklist</button>
+      <button class="btn btn-outline" data-t="masters">Masters</button>
       <button class="btn btn-outline" data-t="logs">Logs</button>
     </div>
     <div id="stBody"></div>
@@ -1733,7 +1768,8 @@ index.html
   function setTab(t) {
     st.tab = t;
     Array.prototype.forEach.call($('stTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
-    if (t === 'staff') loadStaff(); else if (t === 'apps') loadApps(); else loadLogs('');
+    if (t === 'staff') loadStaff(); else if (t === 'apps') loadApps();
+    else if (t === 'checklist') renderChecklistTab(); else if (t === 'masters') loadMasters(); else loadLogs('');
   }
 
    
@@ -1837,6 +1873,50 @@ index.html
   }
 
    
+  function renderChecklistTab() {
+    $('stBody').innerHTML = '<div class="card"><h3>Checklist</h3><p class="muted">Add, edit, turn off or delete tasks, and set buddies for absence.</p>' +
+      '<div class="row2"><button class="btn btn-teal" id="stClTasks">Tasks</button><button class="btn btn-teal" id="stClAbs">Buddy / Absence</button></div></div>';
+    $('stClTasks').addEventListener('click', function () { P.openAdmin(true, 'tasks'); });
+    $('stClAbs').addEventListener('click', function () { P.openAdmin(true, 'absence'); });
+  }
+
+   
+  var MASTER_TITLES = { city: 'City codes', couriers: 'Couriers', categories: 'Sample categories' };
+  function loadMasters() {
+    $('stBody').innerHTML = spin();
+    P.call('stGetMasters', [P.state.token], function (d) { st.masters = d; renderMasters(); }, err);
+  }
+  function renderMasters() {
+    var d = st.masters;
+    $('stBody').innerHTML = Object.keys(MASTER_TITLES).map(function (k) {
+      var m = d[k];
+      return '<h3 style="margin-top:12px">' + esc(MASTER_TITLES[k]) + ' (' + m.items.length + ')' +
+        ' <button class="btn btn-teal btn-sm" data-madd="' + k + '">+ Add</button></h3><div class="list-card">' +
+        (m.items.map(function (it, i) {
+          return '<div class="item"><div class="item-main"><div class="item-t">' + esc(it.values.join(' · ')) + '</div></div>' +
+            '<div style="display:flex;gap:6px"><button class="btn btn-outline btn-sm" data-medit="' + k + ':' + i + '">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" data-mdel="' + k + ':' + i + '">Delete</button></div></div>';
+        }).join('') || '<p class="muted">Empty.</p>') + '</div>';
+    }).join('');
+  }
+  function masterForm(k, it) {
+    var cols = st.masters[k].cols;
+    P.modal((it ? 'Edit ' : 'Add ') + MASTER_TITLES[k].toLowerCase(),
+      cols.map(function (c, i) { return '<div class="fld"><label>' + esc(c) + '</label><input id="mf' + i + '"></div>'; }).join('') +
+      '<div class="err" id="mfErr"></div><div class="row2"><button class="btn btn-outline" id="mfNo">Cancel</button>' +
+      '<button class="btn btn-teal" id="mfYes">Save</button></div>');
+    cols.forEach(function (c, i) { $('mf' + i).value = it ? it.values[i] : ''; });
+    $('mfNo').addEventListener('click', P.closeModal);
+    $('mfYes').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      var vals = cols.map(function (c, i) { return $('mf' + i).value; });
+      P.call('stSaveMaster', [P.state.token, k, it ? it.row : 0, vals, it ? it.values : []],
+        function () { P.closeModal(); P.toast('Saved'); loadMasters(); },
+        function (m) { b.disabled = false; $('mfErr').textContent = m; });
+    });
+  }
+
+   
   $('stTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
   $('stBack').addEventListener('click', function () { P.loadHome(); });
   $('stBody').addEventListener('click', function (e) {
@@ -1848,6 +1928,21 @@ index.html
       if (b.dataset.a === 'active') return confirmDo(p.active ? 'Turn off' : 'Turn on', esc(p.name) + (p.active ? ' will not be able to log in and is logged out now.' : ' can log in again.'), 'stSetActive', [p.empId, !p.active], 'Saved');
       if (b.dataset.a === 'reset') return confirmDo('Reset password', esc(p.name) + ' will be logged out and must create a new password at next login.', 'stResetPassword', [p.empId], 'Password reset');
       if (b.dataset.a === 'logout') return confirmDo('Log out', 'Log ' + esc(p.name) + ' out of every phone now?', 'stLogoutUser', [p.empId], 'Logged out');
+    }
+    if (st.tab === 'masters') {
+      var ma = e.target.closest('[data-madd]'); if (ma) return masterForm(ma.dataset.madd, null);
+      var me = e.target.closest('[data-medit],[data-mdel]'); if (!me) return;
+      var kv = (me.dataset.medit || me.dataset.mdel).split(':'), it = st.masters[kv[0]].items[+kv[1]];
+      if (me.dataset.medit) return masterForm(kv[0], it);
+      P.modal('Delete', '<p>Delete "' + esc(it.values.join(' · ')) + '" from ' + esc(MASTER_TITLES[kv[0]]) + '? Old entries keep their text.</p>' +
+        '<div class="err" id="mdErr"></div><div class="row2"><button class="btn btn-outline" id="mdNo">Cancel</button><button class="btn btn-danger" id="mdYes">Delete</button></div>');
+      $('mdNo').addEventListener('click', P.closeModal);
+      $('mdYes').addEventListener('click', function () {
+        var b = this; b.disabled = true;
+        P.call('stDeleteMaster', [P.state.token, kv[0], it.row, it.values], function () { P.closeModal(); P.toast('Deleted'); loadMasters(); },
+          function (m) { b.disabled = false; $('mdErr').textContent = m; });
+      });
+      return;
     }
     if (st.tab === 'apps') {
       var u = e.target.closest('[data-up],[data-down],[data-onoff]'); if (!u) return;
