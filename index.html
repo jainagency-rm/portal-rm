@@ -221,12 +221,12 @@ index.html
       <div class="fld"><label for="loginPass" id="loginPassLbl">Password</label>
         <div style="position:relative">
           <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" style="padding-right:44px">
-          <button type="button" id="loginEye" aria-label="Password dikhayein" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:18px;padding:6px;cursor:pointer">&#128065;</button>
+          <button type="button" id="loginEye" aria-label="Show password" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:18px;padding:6px;cursor:pointer">&#128065;</button>
         </div></div>
     </div>
     <div class="err" id="loginErr"></div>
     <button class="btn btn-teal" id="loginBtn" style="width:100%;padding:12px;font-size:16px;margin-top:6px">Login</button>
-    <p class="muted" id="loginHint" style="margin-top:14px">Password bhool gaye? Owner se reset karwayein.</p>
+    <p class="muted" id="loginHint" style="margin-top:14px">Forgot password? Ask the Owner to reset it.</p>
   </div>
 </div>
     <div id="homeScreen" class="screen hidden">
@@ -1706,6 +1706,164 @@ index.html
   $('dlBack').addEventListener('click', function () { P.loadHome(); });
 });
 </script>
+    <div id="settingsScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="stBack">&larr; Back</button>
+    <div class="b">SETTINGS</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs" id="stTabs">
+      <button class="btn btn-outline active" data-t="staff">Staff</button>
+      <button class="btn btn-outline" data-t="apps">Apps</button>
+      <button class="btn btn-outline" data-t="logs">Logs</button>
+    </div>
+    <div id="stBody"></div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc, st = { tab: 'staff', staff: null, apps: null };
+  function spin() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function err(m) { $('stBody').innerHTML = '<p class="err">' + esc(m) + '</p>'; }
+
+  P.openSettings = function () { P.show('settingsScreen'); setTab(st.tab); };
+
+  function setTab(t) {
+    st.tab = t;
+    Array.prototype.forEach.call($('stTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    if (t === 'staff') loadStaff(); else if (t === 'apps') loadApps(); else loadLogs('');
+  }
+
+   
+  function loadStaff() {
+    $('stBody').innerHTML = spin();
+    P.call('stGetStaff', [P.state.token], function (d) { st.staff = d; renderStaff(); }, err);
+  }
+  function renderStaff() {
+    var d = st.staff;
+    $('stBody').innerHTML = '<div class="row2" style="margin-bottom:10px"><button class="btn btn-teal" id="stAdd">+ Add staff</button></div>' +
+      '<div class="list-card">' + d.staff.map(function (p, i) {
+        var lock = d.myRole === 'MIS' && p.role === 'Owner';
+        return '<div class="item"><div class="item-main">' +
+          '<div class="item-t">' + esc(p.name) + ' <span class="badge">' + esc(p.role) + '</span>' +
+          (p.active ? '' : ' <span class="badge">Off</span>') + (p.hasPass ? '' : ' <span class="badge">No password</span>') + '</div>' +
+          '<div class="item-s">' + esc(p.empId) + ' · ' + esc(p.mobile || 'no mobile') + (p.lastLogin ? ' · last login ' + esc(p.lastLogin) : '') + '</div>' +
+          (p.devices.length ? '<div class="item-s">' + esc(p.devices.join(', ')) + '</div>' : '') +
+          (lock ? '' : '<div class="badges" style="margin-top:6px">' +
+            '<button class="btn btn-outline" data-a="edit" data-i="' + i + '">Edit</button>' +
+            (p.empId === d.me ? '' : '<button class="btn btn-outline" data-a="active" data-i="' + i + '">' + (p.active ? 'Turn off' : 'Turn on') + '</button>') +
+            '<button class="btn btn-outline" data-a="reset" data-i="' + i + '">Reset password</button>' +
+            (p.empId === d.me ? '' : '<button class="btn btn-outline" data-a="logout" data-i="' + i + '">Log out</button>') +
+          '</div>') +
+          '</div></div>';
+      }).join('') + '</div>';
+  }
+  function staffForm(p) {
+    var d = st.staff, roles = d.roles.filter(function (r) { return d.myRole === 'Owner' || r !== 'Owner'; });
+    P.modal(p ? 'Edit staff' : 'Add staff',
+      '<div class="fld"><label>Name</label><input id="stfName"></div>' +
+      '<div class="fld"><label>Role</label><select id="stfRole">' + roles.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="fld"><label>Mobile (10 digits)</label><input id="stfMob" type="tel" inputmode="numeric" maxlength="10"></div>' +
+      '<div class="err" id="stfErr"></div><div class="row2"><button class="btn btn-outline" id="stfNo">Cancel</button>' +
+      '<button class="btn btn-teal" id="stfYes">Save</button></div>');
+    $('stfName').value = p ? p.name : ''; $('stfRole').value = p ? p.role : 'Doer'; $('stfMob').value = p ? p.mobile : '';
+    $('stfNo').addEventListener('click', P.closeModal);
+    $('stfYes').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('stSaveStaff', [P.state.token, { empId: p ? p.empId : '', name: $('stfName').value, role: $('stfRole').value, mobile: $('stfMob').value }],
+        function () { P.closeModal(); P.toast(p ? 'Saved' : 'Staff added'); loadStaff(); },
+        function (m) { b.disabled = false; $('stfErr').textContent = m; });
+    });
+  }
+  function confirmDo(title, text, fn, args, done) {
+    P.modal(title, '<p>' + text + '</p><div class="err" id="stcErr"></div><div class="row2">' +
+      '<button class="btn btn-outline" id="stcNo">Cancel</button><button class="btn btn-teal" id="stcYes">Yes</button></div>');
+    $('stcNo').addEventListener('click', P.closeModal);
+    $('stcYes').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call(fn, [P.state.token].concat(args), function () { P.closeModal(); P.toast(done); loadStaff(); },
+        function (m) { b.disabled = false; $('stcErr').textContent = m; });
+    });
+  }
+
+   
+  function loadApps() {
+    $('stBody').innerHTML = spin();
+    P.call('stGetApps', [P.state.token], function (d) { st.apps = d; renderApps(); }, err);
+  }
+  function renderApps() {
+    var d = st.apps;
+    $('stBody').innerHTML = '<div class="list-card">' + d.apps.map(function (a, i) {
+      var fixed = a.key.toLowerCase() === 'settings';
+      return '<div class="item"><div class="item-main">' +
+        '<div class="item-t">' + esc(a.icon + ' ' + a.name) + (a.active ? '' : ' <span class="badge">Off</span>') + '</div>' +
+        '<div class="badges" style="margin-top:6px">' + d.roles.map(function (r) {
+          var on = a.roles.indexOf(r) >= 0, lockR = fixed && (r === 'Owner' || r === 'MIS');
+          return '<label class="badge" style="cursor:pointer"><input type="checkbox" data-role="' + esc(r) + '" data-i="' + i + '"' +
+            (on ? ' checked' : '') + (lockR ? ' disabled' : '') + '> ' + esc(r) + '</label>';
+        }).join('') + '</div>' +
+        '<div class="badges" style="margin-top:6px">' +
+        '<button class="btn btn-outline" data-up="' + i + '">&uarr;</button><button class="btn btn-outline" data-down="' + i + '">&darr;</button>' +
+        (fixed ? '' : '<button class="btn btn-outline" data-onoff="' + i + '">' + (a.active ? 'Turn off' : 'Turn on') + '</button>') +
+        '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  function saveApp(a) {
+    P.call('stSaveApp', [P.state.token, { key: a.key, roles: a.roles, active: a.active }],
+      function () { P.toast('Saved'); loadApps(); }, function (m) { P.toast(m); loadApps(); });
+  }
+
+   
+  function loadLogs(q) {
+    $('stBody').innerHTML = '<div class="fld"><input id="stLogQ" type="search" placeholder="Filter by name"></div><div id="stLogList">' + spin() + '</div>';
+    $('stLogQ').value = q;
+    var t; $('stLogQ').addEventListener('input', function () { var v = this.value; clearTimeout(t); t = setTimeout(function () { fetchLogs(v); }, 400); });
+    fetchLogs(q);
+  }
+  function fetchLogs(q) {
+    P.call('stGetLogs', [P.state.token, q], function (d) {
+      $('stLogList').innerHTML = '<h3>Login history (last 20)</h3><div class="list-card">' + (d.logins.length ? d.logins.map(function (l) {
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(l.name) +
+          ' <span class="badge">' + esc(l.result) + '</span></div><div class="item-s">' + esc(l.when) + ' · ' + esc(l.device) + '</div></div></div>';
+      }).join('') : '<p class="muted">No logins.</p>') + '</div>' +
+      '<h3 style="margin-top:16px">Rate History imports</h3><div class="list-card">' + (d.imports.length ? d.imports.map(function (x) {
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(x.file) + (x.fy ? ' · ' + esc(x.fy) : '') + '</div>' +
+          '<div class="item-s">' + esc(x.when) + (x.when ? ' · added ' + esc(x.added) + ', updated ' + esc(x.updated) + ', deleted ' + esc(x.deleted) : '') + '</div>' +
+          (x.note && x.note !== 'OK' ? '<div class="item-s">' + esc(x.note) + '</div>' : '') + '</div></div>';
+      }).join('') : '<p class="muted">No imports.</p>') + '</div>';
+    }, function (m) { $('stLogList').innerHTML = '<p class="err">' + esc(m) + '</p>'; });
+  }
+
+   
+  $('stTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
+  $('stBack').addEventListener('click', function () { P.loadHome(); });
+  $('stBody').addEventListener('click', function (e) {
+    if (e.target.id === 'stAdd') return staffForm(null);
+    var b = e.target.closest('[data-a]');
+    if (b && st.tab === 'staff') {
+      var p = st.staff.staff[+b.dataset.i];
+      if (b.dataset.a === 'edit') return staffForm(p);
+      if (b.dataset.a === 'active') return confirmDo(p.active ? 'Turn off' : 'Turn on', esc(p.name) + (p.active ? ' will not be able to log in and is logged out now.' : ' can log in again.'), 'stSetActive', [p.empId, !p.active], 'Saved');
+      if (b.dataset.a === 'reset') return confirmDo('Reset password', esc(p.name) + ' will be logged out and must create a new password at next login.', 'stResetPassword', [p.empId], 'Password reset');
+      if (b.dataset.a === 'logout') return confirmDo('Log out', 'Log ' + esc(p.name) + ' out of every phone now?', 'stLogoutUser', [p.empId], 'Logged out');
+    }
+    if (st.tab === 'apps') {
+      var u = e.target.closest('[data-up],[data-down],[data-onoff]'); if (!u) return;
+      if (u.dataset.onoff) { var a = st.apps.apps[+u.dataset.onoff]; a.active = !a.active; return saveApp(a); }
+      var i = +(u.dataset.up || u.dataset.down), key = st.apps.apps[i].key;
+      P.call('stMoveApp', [P.state.token, key, u.dataset.up ? -1 : 1], function () { loadApps(); }, function (m) { P.toast(m); });
+    }
+  });
+  $('stBody').addEventListener('change', function (e) {
+    var c = e.target; if (st.tab !== 'apps' || !c.dataset.role) return;
+    var a = st.apps.apps[+c.dataset.i], r = c.dataset.role;
+    a.roles = a.roles.filter(function (x) { return x !== r; }); if (c.checked) a.roles.push(r);
+    saveApp(a);
+  });
+});
+</script>
   </div>
   <div id="modal" class="modal-bg hidden">
     <div class="modal">
@@ -1819,22 +1977,22 @@ index.html
     var mobile = $('loginMobile').value.replace(/\D/g, '');
     var pass = $('loginPass').value;
     $('loginErr').textContent = '';
-    if (mobile.length !== 10) { $('loginErr').textContent = '10 digit mobile number daalein.'; return; }
+    if (mobile.length !== 10) { $('loginErr').textContent = 'Enter your 10-digit mobile number.'; return; }
     if (state.setMode) {
-      if (pass.length < 6) { $('loginErr').textContent = 'Password kam se kam 6 akshar ka rakhein.'; return; }
+      if (pass.length < 6) { $('loginErr').textContent = 'Password must be at least 6 characters.'; return; }
     }
     state.busy = true; $('loginBtn').disabled = true;
     call('loginMobile', [mobile, pass, state.setMode ? pass : '', navigator.userAgent], function (res) {
       state.busy = false; $('loginBtn').disabled = false;
       if (res && res.needSet) {
         state.setMode = true;
-        $('loginPassLbl').textContent = 'Naya password banayein (kam se kam 6 akshar)';
-        $('loginBtn').textContent = 'Password set karke Login';
-        $('loginErr').textContent = 'Namaste ' + res.name + '! Pehli baar: apna password banayein.';
+        $('loginPassLbl').textContent = 'Create a new password (min 6 characters)';
+        $('loginBtn').textContent = 'Set password & Login';
+        $('loginErr').textContent = 'Welcome ' + res.name + '! First time: please create your password.';
         $('loginPass').value = ''; $('loginPass').focus();
         return;
       }
-      if (!res || res.error) { $('loginErr').textContent = (res && res.error) || 'Login nahi hua.'; $('loginPass').value = ''; return; }
+      if (!res || res.error) { $('loginErr').textContent = (res && res.error) || 'Login failed.'; $('loginPass').value = ''; return; }
       lsSet(LS_MOBILE, mobile); lsSet(LS_NAME, res.name); lsSet(LS_TOKEN, res.token); state.token = res.token;
       state.setMode = false;
       loadHome();
@@ -2045,6 +2203,7 @@ index.html
     if (key === 'sample' && P.openSample) { P.openSample(null); return; }
     if (key === 'rate' && P.openRate) { P.openRate(); return; }
     if (key === 'delegation' && P.openDelegation) { P.openDelegation(); return; }
+    if (key === 'settings' && P.openSettings) { P.openSettings(); return; }
     $('csIcon').textContent = a.icon; $('csTitle').textContent = a.name;
     show('comingSoonScreen');
   }
