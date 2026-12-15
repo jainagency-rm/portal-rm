@@ -883,6 +883,42 @@ index.html
   var st = { m: { parties: [], cities: [], couriers: [], categories: [] }, partyType: '', files: [], list: [] };
   P.inwardMasters = function () { return st.m; };
 
+   
+  P.makeThumb = function (dataUrl, cb) {
+    var img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, 160 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = function () { cb(''); };
+    img.src = dataUrl;
+  };
+   
+  P.sendThumb = function (kind, id, files) {
+    var f = (files || []).filter(function (x) { return x && x.data && (x.isImage !== false) && /^data:image\//.test(x.data); })[0];
+    if (!f) return;
+    P.makeThumb(f.data, function (t) { if (t) P.call('saveThumb', [P.state.token, kind, id, t], function () {}, function () {}); });
+  };
+  P.thumbHtml = function (thumb, total) {
+    if (!thumb) return '';
+    return '<div style="position:relative;flex:none;width:56px;height:56px">' +
+      '<img src="' + thumb + '" style="width:56px;height:56px;object-fit:cover;border-radius:8px;display:block">' +
+      (total > 1 ? '<span style="position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;border-radius:6px;padding:0 4px">+' + (total - 1) + '</span>' : '') +
+      '</div>';
+  };
+   
+  P.showPhoto = function (url, title) {
+    P.modal(title || 'Photo', '<div id="phBox" class="center" style="padding:30px"><div class="spinner"></div></div>');
+    P.call('photoView', [P.state.token, url], function (r) {
+      if (r.open) { P.closeModal(); window.open(r.open, '_blank', 'noopener'); return; }
+      var box = document.getElementById('phBox');
+      if (box) box.outerHTML = '<img src="' + r.data + '" style="width:100%;border-radius:8px;display:block">';
+    }, function (m) { var box = document.getElementById('phBox'); if (box) box.innerHTML = '<p class="err">' + esc(m) + '</p>'; });
+  };
+
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function cityFor(code) {
     code = String(code || '').toUpperCase();
@@ -1010,6 +1046,7 @@ index.html
       P.uploadQueue('uploadInwardFile', jobs, function (i, n) { b.textContent = 'Uploading file ' + (i + 1) + ' of ' + n + '...'; },
         function (errors) {
           if (errors.length) P.toast('Saved ' + res.postId + ', but ' + errors.length + ' file(s) failed: ' + errors[0]);
+          if (jobs.length > errors.length) P.sendThumb('inward', res.postId, jobs.map(function (j) { return j.file; }));
           if (res.sample && P.openSample) {
             P.toast('Saved ' + res.postId + '. Now register the samples.');
             P.openSample(res.prefill);
@@ -1036,7 +1073,7 @@ index.html
     P.call('listInward', [P.state.token, $('inSearch').value], function (rows) {
       st.list = rows;
       $('inList').innerHTML = rows.length ? rows.map(function (r, i) {
-        return '<div class="item click" data-i="' + i + '"><div class="item-main">' +
+        return '<div class="item click" data-i="' + i + '">' + P.thumbHtml(r.thumb, r.files.length) + '<div class="item-main">' +
           '<div class="item-t">' + esc(r.party) + (r.partyType ? ' <span class="badge">' + esc(r.partyType) + '</span>' : '') + '</div>' +
           '<div class="item-s">' + esc(r.postId) + ' · ' + esc(r.postDate) + (r.city ? ' · ' + esc(r.city) : '') + '</div>' +
           '<div class="item-s">' + esc(r.items.join(', ')) + (r.files.length ? ' · ' + r.files.length + ' file(s)' : '') + '</div>' +
@@ -1048,15 +1085,22 @@ index.html
   $('inSearch').addEventListener('input', function () { clearTimeout(sT); sT = setTimeout(loadList, 400); });
   $('inList').addEventListener('click', function (e) {
     var el = e.target.closest('[data-i]'); if (!el) return;
-    var r = st.list[+el.dataset.i];
+    var r = st.list[+el.dataset.i]; st.open = r;
     function line(k, v) { return v ? '<div><b>' + esc(k) + '</b> ' + esc(v) + '</div>' : ''; }
     P.modal(r.postId, '<div class="head-box">' +
       line('Date', r.postDate) + line('Party', r.party + (r.partyType ? ' (' + r.partyType + ')' : '')) + line('City', r.city) +
       line('Courier', r.courier) + line('Receipt', r.receiptNo) + line('Items', r.items.join(', ')) +
       line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) + '</div>' +
       (r.files.length ? '<div class="badges">' + r.files.map(function (u, i) {
-        return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">File ' + (i + 1) + '</a>';
+        return '<a class="badge" href="#" data-ph="' + i + '">File ' + (i + 1) + '</a>';
       }).join('') + '</div>' : '<p class="muted">No files.</p>'));
+  });
+
+  
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-ph]'); if (!a || !st.open) return;
+    e.preventDefault();
+    var u = st.open.files[+a.dataset.ph]; if (u) P.showPhoto(u, st.open.postId + ' · File ' + (+a.dataset.ph + 1));
   });
 
   $('inTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
@@ -1284,6 +1328,7 @@ index.html
       P.uploadQueue('uploadSamplePhoto', jobs, function (i, n) { b.textContent = 'Uploading photo ' + (i + 1) + ' of ' + n + '...'; },
         function (errors) {
           if (errors.length) P.toast(errors.length + ' photo(s) failed: ' + errors[0]);
+          if (P.sendThumb) res.srNos.forEach(function (sr, i) { if (photosByCard[i].length) P.sendThumb('sample', sr, photosByCard[i]); });
           $('smForm').classList.add('hidden'); $('smDone').classList.remove('hidden');
           var ids = res.srNos;
           $('smDoneId').textContent = 'Saved ' + (ids.length > 1 ? ids[0] + ' to ' + ids[ids.length - 1] : ids[0]);
@@ -1310,11 +1355,13 @@ index.html
     $('smList').innerHTML = spinner();
     var f = { party: $('sfParty').value, category: $('sfCat').value, date: $('sfDate').value };
     P.call('listSamples', [P.state.token, f], function (rows) {
-      $('smList').innerHTML = rows.length ? rows.map(function (r) {
+      st.list = rows;
+      $('smList').innerHTML = rows.length ? rows.map(function (r, ri) {
         var photos = r.photos.map(function (u, i) {
-          return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">Photo ' + (i + 1) + '</a>';
+          return '<a class="badge" href="#" data-sph="' + ri + ':' + i + '">Photo ' + (i + 1) + '</a>';
         }).join('');
-        return '<div class="item"><div class="item-main">' +
+        return '<div class="item">' + (r.thumb ? '<div data-sph="' + ri + ':0" style="cursor:pointer">' + P.thumbHtml(r.thumb, r.photos.length) + '</div>' : '') +
+          '<div class="item-main">' +
           '<div class="item-t">' + esc(r.item) + (r.category ? ' <span class="badge">' + esc(r.category) + '</span>' : '') + '</div>' +
           '<div class="item-s">' + esc(r.srNo) + ' · ' + esc(r.date) + ' · ' + esc(r.source) + (r.batchId ? ' ' + esc(r.batchId) : '') + '</div>' +
           '<div class="item-s">' + esc(r.party || 'No party') + (r.city ? ' · ' + esc(r.city) : '') + ' · by ' + esc(r.enteredBy) + '</div>' +
@@ -1323,6 +1370,12 @@ index.html
       }).join('') : '<p class="muted">No samples.</p>';
     }, function (msg) { $('smList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
+  $('smList').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-sph]'); if (!a) return;
+    e.preventDefault();
+    var p = a.dataset.sph.split(':'), r = st.list[+p[0]];
+    if (r && r.photos[+p[1]]) P.showPhoto(r.photos[+p[1]], r.srNo + ' · Photo ' + (+p[1] + 1));
+  });
   var fT;
   $('sfParty').addEventListener('input', function () { clearTimeout(fT); fT = setTimeout(loadList, 400); });
   $('sfCat').addEventListener('change', loadList);
