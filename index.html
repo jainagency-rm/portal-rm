@@ -1107,6 +1107,237 @@ index.html
   $('inBack').addEventListener('click', function () { P.loadHome(); });
 });
 </script>
+    <div id="outwardScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="ouBack">&larr; Back</button>
+    <div class="b">OUTWARD POST</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs" id="ouTabs">
+      <button class="btn btn-outline active" data-t="new">New entry</button>
+      <button class="btn btn-outline" data-t="list">List</button>
+    </div>
+
+    <div id="ouNewView">
+      <div id="ouForm">
+        <div class="fld"><label>Post date</label><input id="ouDate" type="date"></div>
+        <div class="fld"><label>Sent to</label><input id="ouParty" placeholder="Search or type a new name"><div class="hint" id="ouPartyHint"></div></div>
+        <div class="fld"><label>City</label><input id="ouCity" placeholder="City"><div class="hint" id="ouCityHint"></div></div>
+        <div class="fld"><label>Courier</label><input id="ouCourier" placeholder="Search or type a courier"><div class="hint" id="ouCourierHint"></div></div>
+        <div class="fld"><label>LR No</label><input id="ouLR"></div>
+
+        <div class="fld"><label>Items (tick and enter quantity)</label><div id="ouItems"></div>
+          <input id="ouOtherName" class="hidden" style="margin-top:8px" placeholder="Name of other item (required)"></div>
+
+        <div class="fld"><label>Attachments (photos / PDF)</label>
+          <div class="row2">
+            <span class="btn btn-outline file-btn">Camera<input id="ouCam" type="file" accept="image/*" capture="environment"></span>
+            <span class="btn btn-outline file-btn">Choose files<input id="ouPick" type="file" accept="image/*,application/pdf" multiple></span>
+          </div>
+          <div class="file-list" id="ouFiles"></div>
+        </div>
+
+        <div class="fld"><label>Remarks</label><textarea id="ouRemarks"></textarea></div>
+        <div class="err" id="ouErr"></div>
+        <button class="btn btn-teal btn-full" id="ouSave">Save</button>
+      </div>
+
+      <div id="ouDone" class="done-box hidden">
+        <div style="font-size:44px">&#10003;</div>
+        <div class="big" id="ouDoneId"></div>
+        <div class="muted" id="ouDoneNote"></div>
+        <button class="btn btn-teal btn-full" id="ouNew" style="margin-top:20px">New entry</button>
+      </div>
+    </div>
+
+    <div id="ouListView" class="hidden">
+      <div class="filters" style="grid-template-columns:1fr"><input id="ouSearch" type="search" placeholder="Search party or PostID"></div>
+      <div id="ouList" class="list-card"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var ITEMS = [{ key: 'BillLR', label: 'Bill & LR' }, { key: 'Other', label: 'Other' }];
+  var st = { m: { parties: [], cities: [], couriers: [] }, partyType: '', files: [], list: [] };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function cityFor(code) {
+    code = String(code || '').toUpperCase();
+    for (var i = 0; i < st.m.cities.length; i++) if (st.m.cities[i].code === code) return st.m.cities[i].city;
+    return '';
+  }
+  function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
+
+   
+  $('ouItems').innerHTML = ITEMS.map(function (it) {
+    return '<div class="chk-row"><label><input type="checkbox" id="ouChk_' + it.key + '" data-k="' + it.key + '">' + esc(it.label) + '</label>' +
+      '<input type="number" min="1" id="ouQty_' + it.key + '" value="1" disabled></div>';
+  }).join('');
+  $('ouItems').addEventListener('change', function (e) {
+    var k = e.target.dataset.k; if (!k) return;
+    $('ouQty_' + k).disabled = !e.target.checked;
+    if (k === 'Other') $('ouOtherName').classList.toggle('hidden', !e.target.checked);
+  });
+
+   
+  P.picker($('ouParty'), function () {
+    return st.m.parties.map(function (p) { return { label: p.name, sub: p.type === 'S' ? 'S' : 'B', p: p }; });
+  }, function (it) {
+    st.partyType = it.p.type;
+    $('ouCity').value = it.p.city || cityFor(it.p.code);
+    updatePartyHints();
+  }, function () {
+    st.partyType = '';
+    var c = cityFor(codeOf($('ouParty').value));
+    if (c) $('ouCity').value = c;
+    updatePartyHints();
+  });
+  P.picker($('ouCourier'), function () {
+    return st.m.couriers.map(function (c) { return { label: c }; });
+  }, function () { updateCourierHint(); }, function () { updateCourierHint(); });
+  $('ouCity').addEventListener('input', updatePartyHints);
+
+  function updatePartyHints() {
+    var name = $('ouParty').value.trim(), code = codeOf(name);
+    var known = st.m.parties.filter(function (p) { return p.name === name; })[0];
+    if (known) st.partyType = known.type;
+    $('ouPartyHint').textContent = !name ? '' : known ? (known.type === 'S' ? 'Supplier' : 'Buyer') : 'New party (not in FMS)';
+    var city = $('ouCity').value.trim();
+    $('ouCityHint').textContent = !code ? '' : cityFor(code) ? 'Code ' + code
+      : (city ? 'New code ' + code + ' will be saved as ' + city : 'Unknown code ' + code + '. Type the city to save it.');
+  }
+  function updateCourierHint() {
+    var v = $('ouCourier').value.trim();
+    var known = st.m.couriers.some(function (c) { return c.toLowerCase() === v.toLowerCase(); });
+    $('ouCourierHint').textContent = v && !known ? 'New courier will be saved' : '';
+  }
+
+   
+  function renderFiles() {
+    $('ouFiles').innerHTML = st.files.map(function (f, i) {
+      return '<div class="file-row">' + (f.isImage ? '<img src="' + f.data + '">' : '<div class="pdf">PDF</div>') +
+        '<span>' + esc(f.name) + '</span><button class="btn btn-danger btn-sm" data-rmf="' + i + '">Remove</button></div>';
+    }).join('');
+  }
+  function addFiles(list) {
+    Array.prototype.forEach.call(list || [], function (file) {
+      if (st.files.length >= 15) { P.toast('Maximum 15 files'); return; }
+      P.readAttachment(file, function (f, err) {
+        if (!f) { P.toast(err); return; }
+        st.files.push(f); renderFiles();
+      });
+    });
+  }
+  $('ouCam').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  $('ouPick').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  $('ouFiles').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rmf]'); if (!b) return;
+    st.files.splice(+b.dataset.rmf, 1); renderFiles();
+  });
+
+   
+  P.openOutward = function () {
+    P.show('outwardScreen');
+    switchTab('new');
+    resetForm();
+    loadMasters();
+  };
+  function loadMasters() {
+    P.call('getInwardMasters', [P.state.token], function (m) {
+      st.m = m;
+      $('ouDate').value = m.today;
+      if (m.partyError) P.toast(m.partyError);
+    });
+  }
+  function resetForm() {
+    $('ouForm').classList.remove('hidden'); $('ouDone').classList.add('hidden');
+    $('ouDate').value = st.m.today || new Date().toISOString().slice(0, 10);
+    ['ouParty', 'ouCity', 'ouCourier', 'ouLR', 'ouRemarks', 'ouOtherName'].forEach(function (id) { $(id).value = ''; });
+    ['ouPartyHint', 'ouCityHint', 'ouCourierHint', 'ouErr'].forEach(function (id) { $(id).textContent = ''; });
+    ITEMS.forEach(function (it) { $('ouChk_' + it.key).checked = false; $('ouQty_' + it.key).value = 1; $('ouQty_' + it.key).disabled = true; });
+    $('ouOtherName').classList.add('hidden');
+    st.partyType = ''; st.files = []; renderFiles();
+    $('ouSave').disabled = false; $('ouSave').textContent = 'Save';
+  }
+
+   
+  $('ouSave').addEventListener('click', function () {
+    var err = $('ouErr'); err.textContent = '';
+    var items = {}, any = false;
+    ITEMS.forEach(function (it) {
+      if ($('ouChk_' + it.key).checked) { items[it.key] = Math.max(1, parseInt($('ouQty_' + it.key).value, 10) || 1); any = true; }
+    });
+    var data = {
+      postDate: $('ouDate').value, party: $('ouParty').value.trim(), partyType: st.partyType,
+      city: $('ouCity').value.trim(), courier: $('ouCourier').value.trim(), lrNo: $('ouLR').value.trim(),
+      items: items, otherName: $('ouOtherName').value.trim(), remarks: $('ouRemarks').value.trim()
+    };
+    if (!data.party) { err.textContent = 'Sent to is required.'; return; }
+    if (!any) { err.textContent = 'Tick at least one item.'; return; }
+    if (items.Other && !data.otherName) { err.textContent = 'Enter the name for Other.'; return; }
+
+    var b = this; b.disabled = true; b.textContent = 'Saving...';
+    P.call('saveOutward', [P.state.token, data], function (res) {
+      if (data.courier && st.m.couriers.indexOf(data.courier) < 0) st.m.couriers.push(data.courier);
+      var code = codeOf(data.party);
+      if (code && data.city && !cityFor(code)) st.m.cities.push({ code: code, city: data.city });
+
+      var jobs = st.files.map(function (f) { return { id: res.postId, file: f }; });
+      P.uploadQueue('uploadOutwardFile', jobs, function (i, n) { b.textContent = 'Uploading file ' + (i + 1) + ' of ' + n + '...'; },
+        function (errors) {
+          if (errors.length) P.toast('Saved ' + res.postId + ', but ' + errors.length + ' file(s) failed: ' + errors[0]);
+          $('ouForm').classList.add('hidden'); $('ouDone').classList.remove('hidden');
+          $('ouDoneId').textContent = 'Saved ' + res.postId;
+          $('ouDoneNote').textContent = jobs.length ? (jobs.length - errors.length) + ' file(s) uploaded' : '';
+          window.scrollTo(0, 0);
+        });
+    }, function (msg) { b.disabled = false; b.textContent = 'Save'; err.textContent = msg; });
+  });
+  $('ouNew').addEventListener('click', resetForm);
+
+   
+  function switchTab(t) {
+    Array.prototype.forEach.call($('ouTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
+    $('ouNewView').classList.toggle('hidden', t !== 'new');
+    $('ouListView').classList.toggle('hidden', t !== 'list');
+    if (t === 'list') loadList();
+  }
+  function loadList() {
+    $('ouList').innerHTML = spinner();
+    P.call('listOutward', [P.state.token, $('ouSearch').value], function (rows) {
+      st.list = rows;
+      $('ouList').innerHTML = rows.length ? rows.map(function (r, i) {
+        return '<div class="item click" data-i="' + i + '"><div class="item-main">' +
+          '<div class="item-t">' + esc(r.party) + (r.partyType ? ' <span class="badge">' + esc(r.partyType) + '</span>' : '') + '</div>' +
+          '<div class="item-s">' + esc(r.postId) + ' · ' + esc(r.postDate) + (r.city ? ' · ' + esc(r.city) : '') + '</div>' +
+          '<div class="item-s">' + esc(r.items.join(', ')) + (r.files.length ? ' · ' + r.files.length + ' file(s)' : '') + '</div>' +
+          '</div></div>';
+      }).join('') : '<p class="muted">No posts.</p>';
+    }, function (msg) { $('ouList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+  var sT;
+  $('ouSearch').addEventListener('input', function () { clearTimeout(sT); sT = setTimeout(loadList, 400); });
+  $('ouList').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-i]'); if (!el) return;
+    var r = st.list[+el.dataset.i];
+    function line(k, v) { return v ? '<div><b>' + esc(k) + '</b> ' + esc(v) + '</div>' : ''; }
+    P.modal(r.postId, '<div class="head-box">' +
+      line('Date', r.postDate) + line('Sent to', r.party + (r.partyType ? ' (' + r.partyType + ')' : '')) + line('City', r.city) +
+      line('Courier', r.courier) + line('LR No', r.lrNo) + line('Items', r.items.join(', ')) +
+      line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) + '</div>' +
+      (r.files.length ? '<div class="badges">' + r.files.map(function (u, i) {
+        return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">File ' + (i + 1) + '</a>';
+      }).join('') + '</div>' : '<p class="muted">No files.</p>'));
+  });
+
+  $('ouTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
+  $('ouBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
     <div id="sampleScreen" class="screen hidden">
   <div class="header">
     <button class="btn btn-light" id="smBack">&larr; Back</button>
@@ -2069,6 +2300,144 @@ index.html
   });
 });
 </script>
+    <style>
+  .card.rem-od { border-left-color: #c0392b; }
+  .card h3 .sub.od { color: #c0392b; font-weight: 700; }
+  .rem-grp { font-size: 12px; font-weight: 800; letter-spacing: .5px; margin: 14px 0 6px; color: var(--blue); }
+  .rem-grp.od { color: #c0392b; }
+  .rem-acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .list-card .item.rem-od { border-left: 4px solid #c0392b; }
+</style>
+
+<div id="remindersScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="rmBack">&larr; Back</button>
+    <div class="b">REMINDERS</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="card">
+      <h3>New reminder</h3>
+      <div class="fld"><label>Title *</label><input id="rmTitle" type="text" maxlength="200" placeholder="What to remember"></div>
+      <div class="row2">
+        <div class="fld"><label>Date *</label><input id="rmDate" type="date"></div>
+        <div class="fld"><label>Time</label><input id="rmTime" type="time"></div>
+      </div>
+      <div class="fld"><label>Note</label><textarea id="rmNote" rows="2" maxlength="1000"></textarea></div>
+      <div class="err" id="rmErr"></div>
+      <button class="btn btn-teal btn-full" id="rmAdd">Add reminder</button>
+    </div>
+    <div id="rmList"></div>
+  </div>
+</div>
+
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var st = { data: null };
+
+  function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
+  function todayLocal() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function resetForm() {
+    $('rmTitle').value = ''; $('rmTime').value = ''; $('rmNote').value = '';
+    $('rmDate').value = (st.data && st.data.today) || todayLocal();
+    $('rmErr').textContent = '';
+  }
+
+  P.openReminders = function () {
+    P.show('remindersScreen');
+    resetForm();
+    load();
+  };
+
+  function load() {
+    $('rmList').innerHTML = spinner();
+    P.call('remList', [P.state.token], function (d) {
+      var first = !st.data; st.data = d;
+      if (first) $('rmDate').value = d.today;
+      render();
+    }, function (msg) { $('rmList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
+  }
+
+  function itemHtml(r) {
+    var od = r.group === 'overdue';
+    return '<div class="item' + (od ? ' rem-od' : '') + '"><div class="item-main">' +
+      '<div class="item-t">' + esc(r.title) + '</div>' +
+      '<div class="item-s"><span class="' + (od ? 'od' : r.group === 'today' ? 'td' : '') + '">' + esc(r.dateShort) +
+      (r.time ? ' · ' + esc(r.time) : '') + '</span> · ' + esc(r.id) + '</div>' +
+      '<div class="item-s">Added by ' + esc(r.addedBy || '—') + '</div>' +
+      (r.note ? '<div class="item-s">' + esc(r.note) + '</div>' : '') +
+      '<div class="rem-acts">' +
+      '<button class="btn btn-teal btn-sm" data-act="done" data-id="' + esc(r.id) + '">Done</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="snooze" data-id="' + esc(r.id) + '">Snooze</button>' +
+      '<button class="btn btn-danger btn-sm" data-act="delete" data-id="' + esc(r.id) + '">Delete</button>' +
+      '</div></div></div>';
+  }
+
+  function render() {
+    var d = st.data, groups = [['overdue', 'OVERDUE', 'od'], ['today', 'TODAY', ''], ['upcoming', 'UPCOMING', '']];
+    var html = '';
+    groups.forEach(function (g) {
+      var list = d.open.filter(function (r) { return r.group === g[0]; });
+      html += '<div class="rem-grp ' + g[2] + '">' + g[1] + ' (' + list.length + ')</div>';
+      html += list.length ? '<div class="list-card">' + list.map(itemHtml).join('') + '</div>'
+        : '<p class="muted">Nothing here.</p>';
+    });
+    if (d.done.length) {
+      html += '<div class="rem-grp">RECENTLY DONE</div><div class="list-card">' + d.done.map(function (r) {
+        return '<div class="item"><div class="item-main"><div class="item-t" style="text-decoration:line-through;color:var(--muted)">' +
+          esc(r.title) + '</div><div class="item-s">' + esc(r.dateFmt) + ' · ' + esc(r.id) + ' · Added by ' + esc(r.addedBy || '—') + '</div>' +
+          '<div class="rem-acts"><button class="btn btn-danger btn-sm" data-act="delete" data-id="' + esc(r.id) + '">Delete</button></div>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    $('rmList').innerHTML = html;
+  }
+
+  function find(id) {
+    var all = st.data ? st.data.open.concat(st.data.done) : [];
+    return all.filter(function (r) { return r.id === id; })[0] || { id: id, title: id };
+  }
+
+  $('rmAdd').addEventListener('click', function () {
+    var btn = this, data = { title: $('rmTitle').value.trim(), date: $('rmDate').value, time: $('rmTime').value, note: $('rmNote').value.trim() };
+    if (!data.title) { $('rmErr').textContent = 'Title is required.'; return; }
+    if (!data.date) { $('rmErr').textContent = 'Date is required.'; return; }
+    btn.disabled = true; $('rmErr').textContent = '';
+    P.call('remAdd', [P.state.token, data], function (id) {
+      btn.disabled = false; P.toast('Added ' + id); resetForm(); load();
+    }, function (msg) { btn.disabled = false; $('rmErr').textContent = msg; });
+  });
+
+  $('rmList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var id = b.dataset.id, act = b.dataset.act;
+    if (act === 'done') {
+      b.disabled = true;
+      P.call('remDone', [P.state.token, id], function () { P.toast('Done'); load(); }, function (m) { b.disabled = false; P.toast(m); });
+    } else if (act === 'snooze') {
+      b.disabled = true;
+      P.call('remSnooze', [P.state.token, id], function (d) { P.toast('Moved to ' + d); load(); }, function (m) { b.disabled = false; P.toast(m); });
+    } else if (act === 'delete') {
+      var r = find(id);
+      P.modal('Delete reminder?', '<p><b>' + esc(r.title) + '</b></p><p class="muted">This cannot be undone.</p>' +
+        '<div class="err" id="rmDelErr"></div><div class="row2"><button class="btn btn-outline" id="rmDelNo">Cancel</button>' +
+        '<button class="btn btn-danger" id="rmDelYes">Delete</button></div>');
+      $('rmDelNo').addEventListener('click', P.closeModal);
+      $('rmDelYes').addEventListener('click', function () {
+        var y = this; y.disabled = true;
+        P.call('remDelete', [P.state.token, id], function () { P.closeModal(); P.toast('Deleted'); load(); },
+          function (m) { y.disabled = false; $('rmDelErr').textContent = m; });
+      });
+    }
+  });
+
+  $('rmBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
   </div>
   <div id="modal" class="modal-bg hidden">
     <div class="modal">
@@ -2221,7 +2590,7 @@ index.html
       ? 'Previous login: ' + esc(h.previousLogin.when) + ' · ' + esc(h.previousLogin.device) + '. Not you? Tell the owner.'
       : 'Previous login: first login.';
 
-    $('placeholderCards').innerHTML = renderCards(h);
+    $('placeholderCards').innerHTML = remCardHtml(h) + renderCards(h);
 
     $('appTiles').innerHTML = h.apps.map(function (a, i) {
       return '<div class="tile" data-i="' + i + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>';
@@ -2324,6 +2693,32 @@ index.html
   }
 
    
+  function remCardHtml(h) {
+    if (h.role !== 'Owner' || (!h.reminders && !h.remindersError)) return '';
+    var list = h.reminders || [];
+    var nOver = list.filter(function (r) { return r.group === 'overdue'; }).length;
+    return '<div class="card' + (nOver ? ' rem-od' : ' blue') + '" id="cardRem"><h3>Today\'s Reminders<span class="count">' + list.length + '</span>' +
+      (nOver ? '<span class="sub od">' + nOver + ' overdue</span>' : '') + '</h3>' +
+      (h.remindersError ? '<p class="err">' + esc(h.remindersError) + '</p>' : '') +
+      (list.length ? list.map(function (r) {
+        return '<div class="item"><div class="item-main"><div class="item-t">' + esc(r.title) + '</div>' +
+          '<div class="item-s"><span class="' + (r.group === 'overdue' ? 'od' : 'td') + '">' +
+          (r.group === 'overdue' ? 'Overdue · ' : 'Today') + (r.group === 'overdue' ? esc(r.dateFmt) : '') +
+          (r.time ? ' · ' + esc(r.time) : '') + '</span>' + (r.addedBy ? ' · by ' + esc(r.addedBy) : '') +
+          (r.note ? ' · ' + esc(r.note) : '') + '</div></div>' +
+          '<button class="btn btn-teal btn-done" data-remdone="' + esc(r.id) + '">Done</button></div>';
+      }).join('') : '<p>No reminders for today.</p>') +
+      '<div style="margin-top:8px"><button class="btn btn-outline btn-sm" data-remopen="1">Open Reminders</button></div></div>';
+  }
+  function onRemCardClick(e) {
+    if (e.target.closest('[data-remopen]')) { if (P.openReminders) P.openReminders(); return; }
+    var b = e.target.closest('[data-remdone]'); if (!b) return;
+    b.disabled = true;
+    call('remDone', [state.token, b.dataset.remdone], function () { toast('Reminder done'); refreshHome(); },
+      function (msg) { b.disabled = false; toast(msg); });
+  }
+
+   
   var dlgItems = {};
   function urgBadge(u) { u = u || 'Medium'; return '<span class="badge u' + esc(u.charAt(0)) + '">' + esc(u) + '</span>'; }
   function dlgItemHtml(it, canDone) {
@@ -2409,6 +2804,8 @@ index.html
     if (key === 'rate' && P.openRate) { P.openRate(); return; }
     if (key === 'delegation' && P.openDelegation) { P.openDelegation(); return; }
     if (key === 'settings' && P.openSettings) { P.openSettings(); return; }
+    if (key === 'outward' && P.openOutward) { P.openOutward(); return; }
+    if (key === 'reminders' && P.openReminders) { P.openReminders(); return; }
     $('csIcon').textContent = a.icon; $('csTitle').textContent = a.name;
     show('comingSoonScreen');
   }
@@ -2564,6 +2961,7 @@ index.html
   });
   bindDone($('placeholderCards'), refreshHome);
   $('placeholderCards').addEventListener('click', onDlgClick);
+  $('placeholderCards').addEventListener('click', onRemCardClick);
   bindDone($('modalBody'), refreshHome);
   $('modalClose').addEventListener('click', closeModal);
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
