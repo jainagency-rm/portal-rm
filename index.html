@@ -1,7 +1,8 @@
 
 index.html
-100%
-﻿<!DOCTYPE html>
+
+
+<!DOCTYPE html>
 <html>
 <head>
   <title>JAIN AGENCY Portal</title>
@@ -33,7 +34,6 @@ index.html
   .spinner { width: 36px; height: 36px; border: 4px solid var(--border); border-top-color: var(--teal);
     border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
    
   .login-wrap { padding: 40px 20px; text-align: center; }
   .brand { font-weight: 800; letter-spacing: 3px; color: var(--blue); font-size: 26px; }
@@ -49,7 +49,6 @@ index.html
     box-shadow: 0 1px 3px rgba(0,0,0,.08); color: var(--blue); cursor: pointer; user-select: none; }
   .key:active { background: #efe9da; }
   .key.ghost { background: transparent; box-shadow: none; font-size: 16px; color: var(--muted); }
-
    
   .header { background: var(--blue); color: #fff; border-bottom: 3px solid var(--gold);
     padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 5; }
@@ -59,7 +58,6 @@ index.html
   .btn-light { background: rgba(255,255,255,.15); color: #fff; }
   .btn-teal { background: var(--teal); color: #fff; }
   .btn-outline { background: transparent; border: 1px solid var(--blue); color: var(--blue); }
-
   .content { padding: 14px 16px 40px; }
   .prev { font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--border);
     border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
@@ -74,7 +72,6 @@ index.html
   .tile:active { transform: scale(.97); }
   .tile .i { font-size: 28px; }
   .tile .n { margin-top: 6px; font-size: 13px; color: var(--blue); font-weight: 600; }
-
    
   .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
   .tabs .btn.active { background: var(--blue); color: #fff; }
@@ -82,12 +79,10 @@ index.html
   .log .t { font-weight: 600; color: var(--blue); }
   .log .fail { color: #c0392b; font-weight: 700; }
   .log .ok { color: var(--teal); font-weight: 700; }
-
   .cs { text-align: center; padding: 60px 20px; }
   .cs .i { font-size: 56px; }
   .cs h2 { color: var(--blue); margin: 12px 0 6px; }
   .cs p { color: var(--muted); }
-
    
   .card h3 .sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
   .card h3 .count { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 6px; border-radius: 11px;
@@ -126,7 +121,6 @@ index.html
   .pay { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #f1ece0; font-size: 13px; }
   .pay:first-of-type { border-top: none; }
   .pay .amt { font-weight: 700; color: var(--blue); white-space: nowrap; }
-
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 15; display: flex; align-items: flex-end; justify-content: center; }
   .modal { background: var(--ivory); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
     border-radius: 16px 16px 0 0; padding: 14px 16px 24px; }
@@ -147,7 +141,6 @@ index.html
   .file-btn { display: inline-block; position: relative; overflow: hidden; }
   .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .btn-full { width: 100%; padding: 12px; font-size: 16px; margin-top: 6px; }
-
    
   .fld textarea { width: 100%; padding: 10px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px;
     background: #fff; font-family: inherit; min-height: 64px; resize: vertical; }
@@ -179,7 +172,6 @@ index.html
   .done-box { text-align: center; padding: 40px 10px; }
   .done-box .big { font-size: 22px; font-weight: 800; color: var(--blue); margin: 10px 0; }
   .click { cursor: pointer; }
-
    
   .htiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
   @media (min-width: 480px) { .htiles { grid-template-columns: repeat(4, 1fr); } }
@@ -196,14 +188,12 @@ index.html
   .htile.zero { background: #f6f4ef; }
   .htile.open { box-shadow: 0 0 0 2px var(--blue) inset; }
   .htile .ht-v .g, .htile .ht-v .y, .htile .ht-v .r { font-weight: 800; }
-
    
   .badge.uH { background: #ffebee; color: #b71c1c; font-weight: 700; }
   .badge.uM { background: #fff8e1; color: #7c5800; font-weight: 700; }
   .badge.uL { background: #e3f2fd; color: #1565c0; font-weight: 700; }
   .dl-btns { display: flex; flex-direction: column; gap: 6px; }
   .dl-new { background: #fff; border: 1px dashed var(--gold); border-radius: 10px; padding: 10px; margin: 6px 0 10px; }
-
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff;
     padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 30; max-width: 90%; }
 </style>
@@ -237,19 +227,15 @@ index.html
     </div>
     <button class="btn btn-light" id="btnLogout">Logout</button>
   </div>
-
   <div class="content" id="homeMain">
     <div class="prev">
       <span id="prevLogin">Previous login: —</span>
       <button class="btn btn-outline" id="btnLogs">Logs</button>
     </div>
-
     <div id="placeholderCards" style="margin-top:14px"></div>
-
     <div class="section-title">APPS</div>
     <div class="tiles" id="appTiles"></div>
   </div>
-
   <div class="content hidden" id="logsView">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <button class="btn btn-outline" id="btnLogsBack">&larr; Back</button>
@@ -285,19 +271,15 @@ index.html
     <div id="clList" class="list-card"></div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var cl = { data: null, tab: 'due' };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
-
   P.openChecklist = function () {
     P.show('checklistScreen');
     load();
   };
-
   function load() {
     $('clList').innerHTML = spinner();
     P.call('getMyChecklist', [P.state.token], function (d) {
@@ -307,7 +289,6 @@ index.html
       render();
     }, function (msg) { $('clList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
-
   function render() {
     var d = cl.data;
     $('clTabs').innerHTML = d.tabs.map(function (t) {
@@ -318,7 +299,6 @@ index.html
     $('clList').innerHTML = tab.items.length ? tab.items.map(P.itemHtml).join('')
       : '<p class="muted">' + (tab.key === 'due' ? 'Nothing due. Well done!' : 'No tasks.') + '</p>';
   }
-
   $('clTabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-tab]'); if (!b) return;
     cl.tab = b.dataset.tab; render();
@@ -326,9 +306,7 @@ index.html
   $('clBack').addEventListener('click', function () { P.loadHome(); });
   $('clManage').addEventListener('click', function () { if (P.openAdmin) P.openAdmin(); });
   P.bindDone($('clList'), load);
-
    
-
    
   function compress(file, cb) {
     var reader = new FileReader();
@@ -350,14 +328,12 @@ index.html
     reader.onerror = function () { cb(null); };
     reader.readAsDataURL(file);
   }
-
   function submitDone(it, amount, photos, onOk, onFail) {
     P.call('markDone', [P.state.token, it.taskId, amount, photos], function (res) {
       P.toast('Done (' + res.result + '). Next due ' + res.nextDue);
       onOk();
     }, onFail);
   }
-
   P.openDone = function (it, btn, after) {
     after = after || function () {};
     if (!it.needPhoto && !it.needAmount) {
@@ -367,7 +343,6 @@ index.html
       });
       return;
     }
-
     var photos = [];
     var html = '<div class="muted" style="margin-bottom:10px">' + esc(it.taskId) + ' · ' + esc(it.dueText) +
       (it.coveringFor ? ' · Covering for ' + esc(it.coveringFor) : '') + '</div>';
@@ -383,7 +358,6 @@ index.html
     }
     html += '<div class="err" id="dnErr"></div><button class="btn btn-teal btn-full" id="dnSave">Mark Done</button>';
     P.modal(it.task, html);
-
     function renderThumbs() {
       var el = $('dnThumbs'); if (!el) return;
       el.innerHTML = photos.map(function (p, i) {
@@ -432,7 +406,6 @@ index.html
       <button class="btn btn-outline" data-t="reassign" id="adTabRe">Reassign</button>
       <button class="btn btn-outline" data-t="log">Done Log</button>
     </div>
-
     <div id="adTasks">
       <div class="filters">
         <select id="fDoer"><option value="">All doers</option></select>
@@ -446,31 +419,26 @@ index.html
       </div>
       <div id="adTaskList" class="list-card"></div>
     </div>
-
     <div id="adAbsence" class="hidden">
       <div id="adAbsForm"></div>
       <div id="adAbsList" class="list-card"></div>
     </div>
-
     <div id="adReassign" class="hidden">
       <div id="adReForm"></div>
       <div id="adReList" class="list-card"></div>
     </div>
-
     <div id="adLog" class="hidden">
       <div class="filters" style="grid-template-columns:1fr"><input id="lgSearch" type="search" placeholder="Search task, ID or name"></div>
       <div id="adLogList" class="list-card"></div>
     </div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var ad = { meta: null, tab: 'tasks', tasksById: {}, filtersReady: false };
   var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function opts(list, sel, first) {
     return (first || '') + list.map(function (v) {
@@ -479,7 +447,6 @@ index.html
     }).join('');
   }
   
-
   function confirmAction(title, question, confirmLabel, serverFn, args, okMsg, reload) {
     P.modal(title,
       '<p style="font-size:15px;color:var(--text);margin:4px 0 16px">' + esc(question) + '</p>' +
@@ -502,14 +469,12 @@ index.html
     });
   }
   function shortDate(s) { return String(s || '').slice(0, 6); } 
-
   P.openAdmin = function (fromSettings, tab) {
     ad.fromSettings = !!fromSettings;
     P.show('adminScreen');
     if (tab) { switchTab(tab); return; }
     switchTab('tasks');
   };
-
   function switchTab(t) {
     ad.tab = t;
     Array.prototype.forEach.call($('adTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
@@ -520,13 +485,11 @@ index.html
     if (t === 'absence' || t === 'reassign') loadBuddy();
     if (t === 'log') loadLog();
   }
-
    
   function filters() {
     return { doer: $('fDoer').value, freq: $('fFreq').value, group: $('fGroup').value,
       search: $('fSearch').value, showInactive: $('fInactive').checked };
   }
-
   function loadTasks() {
     $('adTaskList').innerHTML = spinner();
     P.call('getAllTasks', [P.state.token, filters()], function (d) {
@@ -543,7 +506,6 @@ index.html
       renderTasks();
     }, function (msg) { $('adTaskList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
-
   function ruleText(t) {
     if (t.freq === 'Daily') return 'Daily' + (t.time ? ' at ' + t.time : '');
     if (t.freq === 'Weekly') return 'Weekly · ' + (t.rule || '-');
@@ -551,7 +513,6 @@ index.html
     if (t.freq === 'Bi-Monthly') return 'Bi-Monthly · day ' + (t.rule || '-');
     return t.freq;
   }
-
   function renderTasks() {
     var d = ad.meta;
     ad.tasksById = {};
@@ -579,7 +540,6 @@ index.html
           '</div>';
       }).join('') || '<p class="muted">No tasks match.</p>');
   }
-
   var searchT;
   $('fSearch').addEventListener('input', function () { clearTimeout(searchT); searchT = setTimeout(loadTasks, 400); });
   ['fDoer', 'fFreq', 'fGroup', 'fInactive'].forEach(function (id) { $(id).addEventListener('change', loadTasks); });
@@ -603,7 +563,6 @@ index.html
         function () { return t.taskId + (t.active ? ' deactivated' : ' activated'); }, loadTasks);
     }
   });
-
    
   function openForm(t) {
     var d = ad.meta, isEdit = !!t;
@@ -626,10 +585,8 @@ index.html
       '<div class="err" id="tfErr"></div>' +
       '<button class="btn btn-teal btn-full" id="tfSave">' + (isEdit ? 'Save changes' : 'Add task') + '</button>';
     P.modal(isEdit ? 'Edit ' + t.taskId : 'Add task', html);
-
     
     if (t.doer && d.doers.indexOf(t.doer) < 0) $('tfDoer').innerHTML += '<option selected>' + esc(t.doer) + '</option>';
-
     function renderDue() {
       var f = $('tfFreq').value, h = '';
       if (f === 'Daily') {
@@ -660,7 +617,6 @@ index.html
       $('tfGroupNew').classList.toggle('hidden', this.value !== '__new');
       if (this.value === '__new') $('tfGroupNew').focus();
     });
-
     $('tfSave').addEventListener('click', function () {
       function v(id) { var el = $(id); return el ? el.value : ''; }
       var group = v('tfGroup') === '__new' ? v('tfGroupNew').trim() : v('tfGroup');
@@ -686,7 +642,6 @@ index.html
       });
     });
   }
-
    
   function loadBuddy() {
     var listEl = ad.tab === 'absence' ? $('adAbsList') : $('adReList');
@@ -697,7 +652,6 @@ index.html
       else P.call('getAllTasks', [P.state.token, {}], function (td) { ad.activeTasks = td.tasks; renderReassign(); });
     }, function (msg) { listEl.innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
-
   function renderAbsence() {
     var d = ad.buddy, today = ad.meta ? ad.meta.today : '';
     $('adAbsForm').innerHTML = d.canEdit ?
@@ -714,7 +668,6 @@ index.html
         (d.canEdit && a.status !== 'Past' ? '<div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-outline btn-sm" data-eab="' + esc(a.id) + '">Edit</button>' +
           '<button class="btn btn-danger btn-sm" data-cab="' + esc(a.id) + '">Cancel</button></div>' : '') + '</div>';
     }).join('') : '<p class="muted">No absences.</p>';
-
     if (d.canEdit) $('abSave').addEventListener('click', function () {
       var b = this; b.disabled = true;
       P.call('addAbsence', [P.state.token, $('abDoer').value, $('abBuddy').value, $('abFrom').value, $('abTo').value], function () {
@@ -732,7 +685,6 @@ index.html
       ' (' + shortDate(a.from) + ' to ' + shortDate(a.to) + ')?', 'Cancel absence',
       'cancelAbsence', [P.state.token, a.id], function () { return 'Absence ' + a.id + ' cancelled'; }, loadBuddy);
   });
-
   function editAbsenceForm(a) {
     if (!a) return;
     var d = ad.buddy;
@@ -751,7 +703,6 @@ index.html
         function (m) { b.disabled = false; $('eaErr').textContent = m; });
     });
   }
-
   function renderReassign() {
     var d = ad.buddy;
     var taskOpts = (ad.activeTasks || []).map(function (t) {
@@ -767,7 +718,6 @@ index.html
         '<div class="item-s">by ' + esc(r.by) + '</div></div>' +
         (d.canEdit ? '<button class="btn btn-danger btn-sm" data-cre="' + r.rowId + '">Cancel</button>' : '') + '</div>';
     }).join('') : '<p class="muted">No reassignments today.</p>');
-
     if (d.canEdit) $('reSave').addEventListener('click', function () {
       if (!$('reTask').value) { $('reErr').textContent = 'Choose a task.'; return; }
       var b = this; b.disabled = true;
@@ -784,7 +734,6 @@ index.html
       'Cancel reassign', 'cancelReassign', [P.state.token, r.rowId],
       function () { return 'Reassign of ' + r.taskId + ' cancelled'; }, loadBuddy);
   });
-
    
   function loadLog() {
     $('adLogList').innerHTML = spinner();
@@ -815,7 +764,6 @@ index.html
       'undo', [P.state.token, r.rowId],
       function (res) { return 'Undone ' + r.taskId + '. Due again ' + res.restoredDue; }, loadLog);
   });
-
   $('adTabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t);
   });
@@ -833,7 +781,6 @@ index.html
       <button class="btn btn-outline active" data-t="new">New entry</button>
       <button class="btn btn-outline" data-t="list">List</button>
     </div>
-
     <div id="inNewView">
       <div id="inForm">
         <div class="fld"><label>Post date</label><input id="inDate" type="date"></div>
@@ -841,10 +788,8 @@ index.html
         <div class="fld"><label>City</label><input id="inCity" placeholder="City"><div class="hint" id="inCityHint"></div></div>
         <div class="fld"><label>Courier</label><input id="inCourier" placeholder="Search or type a courier"><div class="hint" id="inCourierHint"></div></div>
         <div class="fld"><label>Receipt no.</label><input id="inReceipt"></div>
-
         <div class="fld"><label>Items (tick and enter quantity)</label><div id="inItems"></div>
           <input id="inOtherName" class="hidden" style="margin-top:8px" placeholder="Name of other item (required)"></div>
-
         <div class="fld"><label>Attachments (photos / PDF)</label>
           <div class="row2">
             <span class="btn btn-outline file-btn">Camera<input id="inCam" type="file" accept="image/*" capture="environment"></span>
@@ -852,12 +797,10 @@ index.html
           </div>
           <div class="file-list" id="inFiles"></div>
         </div>
-
         <div class="fld"><label>Remarks</label><textarea id="inRemarks"></textarea></div>
         <div class="err" id="inErr"></div>
         <button class="btn btn-teal btn-full" id="inSave">Save</button>
       </div>
-
       <div id="inDone" class="done-box hidden">
         <div style="font-size:44px">&#10003;</div>
         <div class="big" id="inDoneId"></div>
@@ -865,14 +808,12 @@ index.html
         <button class="btn btn-teal btn-full" id="inNew" style="margin-top:20px">New entry</button>
       </div>
     </div>
-
     <div id="inListView" class="hidden">
       <div class="filters" style="grid-template-columns:1fr"><input id="inSearch" type="search" placeholder="Search party or PostID"></div>
       <div id="inList" class="list-card"></div>
     </div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
@@ -882,7 +823,6 @@ index.html
   ];
   var st = { m: { parties: [], cities: [], couriers: [], categories: [] }, partyType: '', files: [], list: [] };
   P.inwardMasters = function () { return st.m; };
-
    
   P.makeThumb = function (dataUrl, cb) {
     var img = new Image();
@@ -918,7 +858,6 @@ index.html
       if (box) box.outerHTML = '<img src="' + r.data + '" style="width:100%;border-radius:8px;display:block">';
     }, function (m) { var box = document.getElementById('phBox'); if (box) box.innerHTML = '<p class="err">' + esc(m) + '</p>'; });
   };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function cityFor(code) {
     code = String(code || '').toUpperCase();
@@ -926,7 +865,6 @@ index.html
     return '';
   }
   function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
-
    
   $('inItems').innerHTML = ITEMS.map(function (it) {
     return '<div class="chk-row"><label><input type="checkbox" id="inChk_' + it.key + '" data-k="' + it.key + '">' + esc(it.label) + '</label>' +
@@ -937,7 +875,6 @@ index.html
     $('inQty_' + k).disabled = !e.target.checked;
     if (k === 'Other') $('inOtherName').classList.toggle('hidden', !e.target.checked);
   });
-
    
   P.picker($('inParty'), function () {
     return st.m.parties.map(function (p) { return { label: p.name, sub: p.type === 'S' ? 'S' : 'B', p: p }; });
@@ -955,7 +892,6 @@ index.html
     return st.m.couriers.map(function (c) { return { label: c }; });
   }, function () { updateCourierHint(); }, function () { updateCourierHint(); });
   $('inCity').addEventListener('input', updatePartyHints);
-
   function updatePartyHints() {
     var name = $('inParty').value.trim(), code = codeOf(name);
     var known = st.m.parties.filter(function (p) { return p.name === name; })[0];
@@ -970,7 +906,6 @@ index.html
     var known = st.m.couriers.some(function (c) { return c.toLowerCase() === v.toLowerCase(); });
     $('inCourierHint').textContent = v && !known ? 'New courier will be saved' : '';
   }
-
    
   function renderFiles() {
     $('inFiles').innerHTML = st.files.map(function (f, i) {
@@ -993,7 +928,6 @@ index.html
     var b = e.target.closest('[data-rmf]'); if (!b) return;
     st.files.splice(+b.dataset.rmf, 1); renderFiles();
   });
-
    
   P.openInward = function () {
     P.show('inwardScreen');
@@ -1018,7 +952,6 @@ index.html
     st.partyType = ''; st.files = []; renderFiles();
     $('inSave').disabled = false; $('inSave').textContent = 'Save';
   }
-
    
   $('inSave').addEventListener('click', function () {
     var err = $('inErr'); err.textContent = '';
@@ -1034,14 +967,12 @@ index.html
     if (!data.party) { err.textContent = 'Party is required.'; return; }
     if (!any) { err.textContent = 'Tick at least one item.'; return; }
     if (items.Other && !data.otherName) { err.textContent = 'Enter the name for Other.'; return; }
-
     var b = this; b.disabled = true; b.textContent = 'Saving...';
     P.call('saveInward', [P.state.token, data], function (res) {
       
       if (data.courier && st.m.couriers.indexOf(data.courier) < 0) st.m.couriers.push(data.courier);
       var code = codeOf(data.party);
       if (code && data.city && !cityFor(code)) st.m.cities.push({ code: code, city: data.city });
-
       var jobs = st.files.map(function (f) { return { id: res.postId, file: f }; });
       P.uploadQueue('uploadInwardFile', jobs, function (i, n) { b.textContent = 'Uploading file ' + (i + 1) + ' of ' + n + '...'; },
         function (errors) {
@@ -1060,7 +991,6 @@ index.html
     }, function (msg) { b.disabled = false; b.textContent = 'Save'; err.textContent = msg; });
   });
   $('inNew').addEventListener('click', resetForm);
-
    
   function switchTab(t) {
     Array.prototype.forEach.call($('inTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
@@ -1095,14 +1025,12 @@ index.html
         return '<a class="badge" href="#" data-ph="' + i + '">File ' + (i + 1) + '</a>';
       }).join('') + '</div>' : '<p class="muted">No files.</p>'));
   });
-
   
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-ph]'); if (!a || !st.open) return;
     e.preventDefault();
     var u = st.open.files[+a.dataset.ph]; if (u) P.showPhoto(u, st.open.postId + ' · File ' + (+a.dataset.ph + 1));
   });
-
   $('inTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
   $('inBack').addEventListener('click', function () { P.loadHome(); });
 });
@@ -1118,7 +1046,6 @@ index.html
       <button class="btn btn-outline active" data-t="new">New entry</button>
       <button class="btn btn-outline" data-t="list">List</button>
     </div>
-
     <div id="ouNewView">
       <div id="ouForm">
         <div class="fld"><label>Post date</label><input id="ouDate" type="date"></div>
@@ -1126,10 +1053,8 @@ index.html
         <div class="fld"><label>City</label><input id="ouCity" placeholder="City"><div class="hint" id="ouCityHint"></div></div>
         <div class="fld"><label>Courier</label><input id="ouCourier" placeholder="Search or type a courier"><div class="hint" id="ouCourierHint"></div></div>
         <div class="fld"><label>LR No</label><input id="ouLR"></div>
-
         <div class="fld"><label>Items (tick and enter quantity)</label><div id="ouItems"></div>
           <input id="ouOtherName" class="hidden" style="margin-top:8px" placeholder="Name of other item (required)"></div>
-
         <div class="fld"><label>Attachments (photos / PDF)</label>
           <div class="row2">
             <span class="btn btn-outline file-btn">Camera<input id="ouCam" type="file" accept="image/*" capture="environment"></span>
@@ -1137,12 +1062,10 @@ index.html
           </div>
           <div class="file-list" id="ouFiles"></div>
         </div>
-
         <div class="fld"><label>Remarks</label><textarea id="ouRemarks"></textarea></div>
         <div class="err" id="ouErr"></div>
         <button class="btn btn-teal btn-full" id="ouSave">Save</button>
       </div>
-
       <div id="ouDone" class="done-box hidden">
         <div style="font-size:44px">&#10003;</div>
         <div class="big" id="ouDoneId"></div>
@@ -1150,20 +1073,17 @@ index.html
         <button class="btn btn-teal btn-full" id="ouNew" style="margin-top:20px">New entry</button>
       </div>
     </div>
-
     <div id="ouListView" class="hidden">
       <div class="filters" style="grid-template-columns:1fr"><input id="ouSearch" type="search" placeholder="Search party or PostID"></div>
       <div id="ouList" class="list-card"></div>
     </div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var ITEMS = [{ key: 'BillLR', label: 'Bill & LR' }, { key: 'Other', label: 'Other' }];
   var st = { m: { parties: [], cities: [], couriers: [] }, partyType: '', files: [], list: [] };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function cityFor(code) {
     code = String(code || '').toUpperCase();
@@ -1171,7 +1091,6 @@ index.html
     return '';
   }
   function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
-
    
   $('ouItems').innerHTML = ITEMS.map(function (it) {
     return '<div class="chk-row"><label><input type="checkbox" id="ouChk_' + it.key + '" data-k="' + it.key + '">' + esc(it.label) + '</label>' +
@@ -1182,7 +1101,6 @@ index.html
     $('ouQty_' + k).disabled = !e.target.checked;
     if (k === 'Other') $('ouOtherName').classList.toggle('hidden', !e.target.checked);
   });
-
    
   P.picker($('ouParty'), function () {
     return st.m.parties.map(function (p) { return { label: p.name, sub: p.type === 'S' ? 'S' : 'B', p: p }; });
@@ -1200,7 +1118,6 @@ index.html
     return st.m.couriers.map(function (c) { return { label: c }; });
   }, function () { updateCourierHint(); }, function () { updateCourierHint(); });
   $('ouCity').addEventListener('input', updatePartyHints);
-
   function updatePartyHints() {
     var name = $('ouParty').value.trim(), code = codeOf(name);
     var known = st.m.parties.filter(function (p) { return p.name === name; })[0];
@@ -1215,7 +1132,6 @@ index.html
     var known = st.m.couriers.some(function (c) { return c.toLowerCase() === v.toLowerCase(); });
     $('ouCourierHint').textContent = v && !known ? 'New courier will be saved' : '';
   }
-
    
   function renderFiles() {
     $('ouFiles').innerHTML = st.files.map(function (f, i) {
@@ -1238,7 +1154,6 @@ index.html
     var b = e.target.closest('[data-rmf]'); if (!b) return;
     st.files.splice(+b.dataset.rmf, 1); renderFiles();
   });
-
    
   P.openOutward = function () {
     P.show('outwardScreen');
@@ -1263,7 +1178,6 @@ index.html
     st.partyType = ''; st.files = []; renderFiles();
     $('ouSave').disabled = false; $('ouSave').textContent = 'Save';
   }
-
    
   $('ouSave').addEventListener('click', function () {
     var err = $('ouErr'); err.textContent = '';
@@ -1279,13 +1193,11 @@ index.html
     if (!data.party) { err.textContent = 'Sent to is required.'; return; }
     if (!any) { err.textContent = 'Tick at least one item.'; return; }
     if (items.Other && !data.otherName) { err.textContent = 'Enter the name for Other.'; return; }
-
     var b = this; b.disabled = true; b.textContent = 'Saving...';
     P.call('saveOutward', [P.state.token, data], function (res) {
       if (data.courier && st.m.couriers.indexOf(data.courier) < 0) st.m.couriers.push(data.courier);
       var code = codeOf(data.party);
       if (code && data.city && !cityFor(code)) st.m.cities.push({ code: code, city: data.city });
-
       var jobs = st.files.map(function (f) { return { id: res.postId, file: f }; });
       P.uploadQueue('uploadOutwardFile', jobs, function (i, n) { b.textContent = 'Uploading file ' + (i + 1) + ' of ' + n + '...'; },
         function (errors) {
@@ -1298,7 +1210,6 @@ index.html
     }, function (msg) { b.disabled = false; b.textContent = 'Save'; err.textContent = msg; });
   });
   $('ouNew').addEventListener('click', resetForm);
-
    
   function switchTab(t) {
     Array.prototype.forEach.call($('ouTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
@@ -1315,7 +1226,7 @@ index.html
           '<div class="item-t">' + esc(r.party) + (r.partyType ? ' <span class="badge">' + esc(r.partyType) + '</span>' : '') + '</div>' +
           '<div class="item-s">' + esc(r.postId) + ' · ' + esc(r.postDate) + (r.city ? ' · ' + esc(r.city) : '') + '</div>' +
           '<div class="item-s">' + esc(r.items.join(', ')) + (r.files.length ? ' · ' + r.files.length + ' file(s)' : '') + '</div>' +
-          '</div></div>';
+          '</div>' + (r.files.length ? '' : '<span class="badge" style="background:#fdecea;color:#c0392b">No photo</span>') + '</div>';
       }).join('') : '<p class="muted">No posts.</p>';
     }, function (msg) { $('ouList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
@@ -1331,9 +1242,35 @@ index.html
       line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) + '</div>' +
       (r.files.length ? '<div class="badges">' + r.files.map(function (u, i) {
         return '<a class="badge" href="' + esc(u) + '" target="_blank" rel="noopener">File ' + (i + 1) + '</a>';
-      }).join('') + '</div>' : '<p class="muted">No files.</p>'));
+      }).join('') + '</div>' : '<p class="muted">No files.</p>') +
+      '<div class="fld" style="margin-top:12px"><label>Add photos / PDF</label><div class="row2">' +
+      '<span class="btn btn-outline file-btn">Camera<input id="ouLateCam" type="file" accept="image/*" capture="environment"></span>' +
+      '<span class="btn btn-outline file-btn">Choose files<input id="ouLatePick" type="file" accept="image/*,application/pdf" multiple></span>' +
+      '</div><div class="muted" id="ouLateMsg" style="margin-top:6px"></div></div>');
+    function lateUpload() {
+      var input = this, files = Array.prototype.slice.call(input.files || []);
+      if (!files.length) return;
+      var ready = [], left = files.length, msg = document.getElementById('ouLateMsg');
+      msg.textContent = 'Preparing...';
+      files.forEach(function (file) {
+        P.readAttachment(file, function (f, err) {
+          if (f) ready.push(f); else P.toast(err);
+          if (--left) return;
+          if (!ready.length) { msg.textContent = ''; return; }
+          var jobs = ready.map(function (f) { return { id: r.postId, file: f }; });
+          P.uploadQueue('uploadOutwardFile', jobs, function (i, n) { msg.textContent = 'Uploading ' + (i + 1) + ' of ' + n + '...'; },
+            function (errors) {
+              P.closeModal();
+              P.toast(errors.length ? (jobs.length - errors.length) + ' uploaded, ' + errors.length + ' failed: ' + errors[0] : jobs.length + ' file(s) added to ' + r.postId);
+              loadList();
+            });
+        });
+      });
+      input.value = '';
+    }
+    document.getElementById('ouLateCam').addEventListener('change', lateUpload);
+    document.getElementById('ouLatePick').addEventListener('change', lateUpload);
   });
-
   $('ouTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
   $('ouBack').addEventListener('click', function () { P.loadHome(); });
 });
@@ -1349,7 +1286,6 @@ index.html
       <button class="btn btn-outline active" data-t="new">New entry</button>
       <button class="btn btn-outline" data-t="list">List</button>
     </div>
-
     <div id="smNewView">
       <div id="smForm">
         <div id="smHeadInward" class="head-box hidden"></div>
@@ -1363,7 +1299,6 @@ index.html
         <div class="err" id="smErr" style="margin-top:10px"></div>
         <button class="btn btn-teal btn-full" id="smSave">Save samples</button>
       </div>
-
       <div id="smDone" class="done-box hidden">
         <div style="font-size:44px">&#10003;</div>
         <div class="big" id="smDoneId"></div>
@@ -1373,7 +1308,6 @@ index.html
         <button class="btn btn-outline btn-full" id="smHome">Home</button>
       </div>
     </div>
-
     <div id="smListView" class="hidden">
       <div class="filters">
         <input id="sfParty" type="search" placeholder="Party">
@@ -1385,12 +1319,10 @@ index.html
     </div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var st = { m: { parties: [], cities: [], categories: [] }, prefill: null, cards: [], seq: 0 };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function cityFor(code) {
     code = String(code || '').toUpperCase();
@@ -1398,7 +1330,6 @@ index.html
     return '';
   }
   function codeOf(name) { var s = String(name || ''), i = s.indexOf('-'); return i > 0 ? s.slice(0, i).trim().toUpperCase() : ''; }
-
    
   P.picker($('smParty'), function () {
     return st.m.parties.map(function (p) { return { label: p.name, sub: p.type, p: p }; });
@@ -1410,9 +1341,7 @@ index.html
     if (c) $('smCity').value = c;
     $('smPartyHint').textContent = $('smParty').value.trim() ? 'New party (not in FMS)' : '';
   });
-
   
-
   P.openSample = function (prefill) {
     st.prefill = prefill || null;
     P.show('sampleScreen');
@@ -1425,7 +1354,6 @@ index.html
       if (m.partyError) P.toast(m.partyError);
     });
   };
-
   function resetForm() {
     $('smForm').classList.remove('hidden'); $('smDone').classList.add('hidden');
     var pf = st.prefill;
@@ -1444,7 +1372,6 @@ index.html
     $('smErr').textContent = '';
     $('smSave').disabled = false; $('smSave').textContent = 'Save samples';
   }
-
    
   function catOptions(sel) {
     return '<option value="">Select category</option>' + st.m.categories.map(function (c) {
@@ -1493,7 +1420,6 @@ index.html
       return '<div class="thumb"><img src="' + p.data + '"><button data-rmph="' + c.id + ':' + i + '">&times;</button></div>';
     }).join('');
   }
-
   $('smAdd').addEventListener('click', function () { addCard(); });
   $('smCards').addEventListener('click', function (e) {
     var b = e.target.closest('[data-rmcard]');
@@ -1527,7 +1453,6 @@ index.html
       t.value = '';
     }
   });
-
    
   $('smSave').addEventListener('click', function () {
     var err = $('smErr'); err.textContent = '';
@@ -1541,11 +1466,9 @@ index.html
       cards.push({ item: item, category: cat, remarks: $('smRem_' + c.id).value.trim() });
     });
     if (bad) { err.textContent = 'Sample ' + bad + ': Item / Design is required.'; return; }
-
     var pf = st.prefill;
     var head = pf ? { source: 'Inward', batchId: pf.batchId }
       : { source: 'Local', date: $('smDate').value, party: $('smParty').value.trim(), city: $('smCity').value.trim() };
-
     var b = this; b.disabled = true; b.textContent = 'Saving...';
     var photosByCard = st.cards.map(function (c) { return c.photos; });
     P.call('saveSamples', [P.state.token, head, cards], function (res) {
@@ -1574,7 +1497,6 @@ index.html
   $('smNew').addEventListener('click', resetForm);
   $('smNewInward').addEventListener('click', function () { if (P.openInward) P.openInward(); });
   $('smHome').addEventListener('click', function () { P.loadHome(); });
-
    
   function switchTab(t) {
     Array.prototype.forEach.call($('smTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
@@ -1612,7 +1534,6 @@ index.html
   $('sfCat').addEventListener('change', loadList);
   $('sfDate').addEventListener('change', loadList);
   $('sfClear').addEventListener('click', function () { $('sfParty').value = ''; $('sfCat').value = ''; $('sfDate').value = ''; loadList(); });
-
   $('smTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) switchTab(b.dataset.t); });
   $('smBack').addEventListener('click', function () { P.loadHome(); });
 });
@@ -1636,17 +1557,14 @@ index.html
     <div id="rtResult"></div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var st = { meta: null, cat: 'All', seq: 0 };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function isNighty(item) { var s = String(item || '').toUpperCase(); return s.indexOf('N-') === 0 || s.indexOf('NIGHTY') >= 0; }
   function num(n) { return n === '' || n == null ? '-' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
   function rupee(n) { return n === '' || n == null ? '-' : '₹' + num(n); }
-
   P.openRate = function () {
     P.show('rateScreen');
     if (st.meta) { refreshLists(); run(); return; }
@@ -1657,7 +1575,6 @@ index.html
       refreshLists(); run();
     }, function (msg) { $('rtResult').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   };
-
    
   function combos(useBuyer, useSupplier) {
     var m = st.meta, words = $('rtText').value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
@@ -1675,7 +1592,6 @@ index.html
       return true;
     });
   }
-
   function fillSelect(sel, names, idxs, allLabel) {
     var cur = sel.value, uniq = {}, list = [];
     idxs.forEach(function (i) { if (!uniq[i]) { uniq[i] = 1; list.push(names[i]); } });
@@ -1685,7 +1601,6 @@ index.html
     }).join('');
     if (cur && list.indexOf(cur) < 0) sel.value = '';
   }
-
    
   function refreshLists() {
     var m = st.meta;
@@ -1693,7 +1608,6 @@ index.html
     fillSelect($('rtSupplier'), m.suppliers, combos(true, false).map(function (c) { return c[1]; }), 'All suppliers');
     fillSelect($('rtItem'), m.items, combos(true, true).map(function (c) { return c[2]; }), 'All items');
   }
-
   function run() {
     var f = { buyer: $('rtBuyer').value, supplier: $('rtSupplier').value, item: $('rtItem').value,
       category: st.cat, text: $('rtText').value.trim() };
@@ -1725,7 +1639,6 @@ index.html
       $('rtResult').innerHTML = html;
     }, function (msg) { if (my === st.seq) $('rtResult').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
-
   var tT;
   $('rtText').addEventListener('input', function () {
     if (!st.meta) return;
@@ -1758,7 +1671,6 @@ index.html
       <button class="btn btn-outline" data-t="verify">Verification</button>
       <button class="btn btn-outline" data-t="cancelled">Cancelled</button>
     </div>
-
     <div id="dlAdd" class="hidden">
       <div class="card">
         <div class="fld">
@@ -1782,26 +1694,22 @@ index.html
         <button class="btn btn-teal btn-full" id="dlSubmit">Add Task</button>
       </div>
     </div>
-
     <div id="dlListWrap" class="hidden">
       <div class="filters" style="grid-template-columns:1fr"><input id="dlSearch" type="search" placeholder="Search name / number / task"></div>
       <div id="dlList"></div>
     </div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var st = { tab: 'followup', today: '', doers: [], items: [], can: { manage: false, edit: false, cancel: false } };
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
-
   P.openDelegation = function () {
     P.show('delegationScreen');
     loadInit();
     setTab(st.tab);
   };
-
   function loadInit(after) {
     P.call('dlInit', [P.state.token], function (d) {
       st.today = d.today; st.doers = d.doers; st.can = d.can || st.can;
@@ -1813,14 +1721,12 @@ index.html
       if (after) after();
     }, function (msg) { $('dlAddErr').textContent = msg; });
   }
-
   function renderDoers(pickN10) {
     var cur = pickN10 || $('dlDoer').value;
     $('dlDoer').innerHTML = '<option value="">Choose doer</option>' + st.doers.map(function (d) {
       return '<option value="' + esc(d.n10) + '"' + (d.n10 === cur ? ' selected' : '') + '>' + esc(d.name) + ' - ' + esc(d.number) + '</option>';
     }).join('');
   }
-
   function setTab(t) {
     st.tab = t;
     Array.prototype.forEach.call($('dlTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
@@ -1828,7 +1734,6 @@ index.html
     $('dlListWrap').classList.toggle('hidden', t === 'add');
     if (t !== 'add') loadList();
   }
-
   function loadList() {
     var t = st.tab;
     $('dlList').innerHTML = spinner();
@@ -1846,7 +1751,6 @@ index.html
       render();
     }, fail);
   }
-
   function renderCancelled(list) {
     if (!list.length) { $('dlList').innerHTML = '<p class="muted">No cancelled tasks.</p>'; return; }
     $('dlList').innerHTML = '<div class="card gold"><h3>Cancelled<span class="count">' + list.length + '</span></h3>' + list.map(function (it) {
@@ -1859,7 +1763,6 @@ index.html
         (st.can.cancel ? '<button class="btn btn-outline btn-sm" data-restore="' + it.sheetRow + '">Restore</button>' : '') + '</div>';
     }).join('') + '</div>';
   }
-
   function render() {
     var words = $('dlSearch').value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
     var list = st.items.filter(function (it) {
@@ -1890,9 +1793,7 @@ index.html
           '<div class="badges">' + P.urgBadge(it.urgency) + '</div></div>' + btns + '</div>';
       }).join('') + '</div>';
   }
-
   function find(id) { return st.items.filter(function (x) { return x.id === id; })[0]; }
-
    
   $('dlSubmit').addEventListener('click', function () {
     var btn = this, err = $('dlAddErr');
@@ -1909,7 +1810,6 @@ index.html
       P.toast('Task added for ' + r.doer);
     }, function (msg) { btn.disabled = false; err.textContent = msg; });
   });
-
    
   $('dlNewDoerBtn').addEventListener('click', function () { $('dlNewDoer').classList.toggle('hidden'); $('dlNdErr').textContent = ''; });
   $('dlNdCancel').addEventListener('click', function () { $('dlNewDoer').classList.add('hidden'); });
@@ -1927,7 +1827,6 @@ index.html
       loadInit(function () { renderDoers(r.doer.n10); });
     }, function (msg) { btn.disabled = false; $('dlNdErr').textContent = msg; });
   });
-
    
   $('dlList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-rev],[data-ok],[data-rej],[data-edit],[data-cancel],[data-restore]'); if (!b) return;
@@ -1949,7 +1848,6 @@ index.html
       }, function (msg) { $('dlVErr').textContent = msg; $('dlVYes').disabled = false; });
     });
   });
-
   function openRevise(it) {
     if (!it) return;
     P.modal('Revise', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · planned ' + esc(it.latestFmt) +
@@ -1969,7 +1867,6 @@ index.html
       }, function (msg) { $('dlRErr').textContent = msg; $('dlRYes').disabled = false; });
     });
   }
-
   function openEdit(it) {
     if (!it) return;
     P.modal('Edit task', '<p class="muted">' + esc(it.doer) + ' · planned ' + esc(it.latestFmt) + '</p>' +
@@ -1986,7 +1883,6 @@ index.html
         function (msg) { $('dlEErr').textContent = msg; $('dlEYes').disabled = false; });
     });
   }
-
   function openCancel(it) {
     if (!it) return;
     P.modal('Cancel task', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · ' + esc(it.status) + '</p>' +
@@ -2003,7 +1899,6 @@ index.html
         function (msg) { $('dlCErr').textContent = msg; $('dlCYes').disabled = false; });
     });
   }
-
   function openRestore(it) {
     if (!it) return;
     P.modal('Restore task', '<p><b>' + esc(it.task) + '</b></p><p class="muted">' + esc(it.doer) + ' · back to Master as ' + esc(it.status) + '</p>' +
@@ -2016,7 +1911,6 @@ index.html
         function (msg) { $('dlSErr').textContent = msg; $('dlSYes').disabled = false; });
     });
   }
-
   $('dlTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
   var tS; $('dlSearch').addEventListener('input', function () { clearTimeout(tS); tS = setTimeout(render, 200); });
   $('dlRefresh').addEventListener('click', function () { loadInit(); if (st.tab !== 'add') loadList(); });
@@ -2041,22 +1935,18 @@ index.html
     <div id="stBody"></div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc, st = { tab: 'staff', staff: null, apps: null };
   function spin() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function err(m) { $('stBody').innerHTML = '<p class="err">' + esc(m) + '</p>'; }
-
   P.openSettings = function () { P.show('settingsScreen'); setTab(st.tab); };
-
   function setTab(t) {
     st.tab = t;
     Array.prototype.forEach.call($('stTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === t); });
     if (t === 'staff') loadStaff(); else if (t === 'apps') loadApps();
     else if (t === 'checklist') renderChecklistTab(); else if (t === 'masters') loadMasters(); else if (t === 'system') loadSystem(); else loadLogs('');
   }
-
    
   function loadStaff() {
     $('stBody').innerHTML = spin();
@@ -2108,7 +1998,6 @@ index.html
         function (m) { b.disabled = false; $('stcErr').textContent = m; });
     });
   }
-
    
   function loadApps() {
     $('stBody').innerHTML = spin();
@@ -2135,7 +2024,6 @@ index.html
     P.call('stSaveApp', [P.state.token, { key: a.key, roles: a.roles, active: a.active }],
       function () { P.toast('Saved'); loadApps(); }, function (m) { P.toast(m); loadApps(); });
   }
-
    
   function loadLogs(q) {
     $('stBody').innerHTML = '<div class="fld"><input id="stLogQ" type="search" placeholder="Filter by name"></div><div id="stLogList">' + spin() + '</div>';
@@ -2156,7 +2044,6 @@ index.html
       }).join('') : '<p class="muted">No imports.</p>') + '</div>';
     }, function (m) { $('stLogList').innerHTML = '<p class="err">' + esc(m) + '</p>'; });
   }
-
    
   function renderChecklistTab() {
     $('stBody').innerHTML = '<div class="card"><h3>Checklist</h3><p class="muted">Add, edit, turn off or delete tasks, and set buddies for absence.</p>' +
@@ -2164,7 +2051,6 @@ index.html
     $('stClTasks').addEventListener('click', function () { P.openAdmin(true, 'tasks'); });
     $('stClAbs').addEventListener('click', function () { P.openAdmin(true, 'absence'); });
   }
-
    
   var MASTER_TITLES = { city: 'City codes', couriers: 'Couriers', categories: 'Sample categories' };
   function loadMasters() {
@@ -2200,7 +2086,6 @@ index.html
         function (m) { b.disabled = false; $('mfErr').textContent = m; });
     });
   }
-
    
   function loadSystem() {
     $('stBody').innerHTML = spin();
@@ -2243,7 +2128,6 @@ index.html
         function (m) { b.disabled = false; b.textContent = 'Backup now'; $('bkErr').textContent = m; });
     });
   }
-
    
   $('stTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); });
   $('stBack').addEventListener('click', function () { P.loadHome(); });
@@ -2308,7 +2192,6 @@ index.html
   .rem-acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .list-card .item.rem-od { border-left: 4px solid #c0392b; }
 </style>
-
 <div id="remindersScreen" class="screen hidden">
   <div class="header">
     <button class="btn btn-light" id="rmBack">&larr; Back</button>
@@ -2330,12 +2213,10 @@ index.html
     <div id="rmList"></div>
   </div>
 </div>
-
 <script>
 (window.PortalModules = window.PortalModules || []).push(function (P) {
   var $ = P.$, esc = P.esc;
   var st = { data: null };
-
   function spinner() { return '<div class="center" style="padding:30px"><div class="spinner"></div></div>'; }
   function todayLocal() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -2346,13 +2227,11 @@ index.html
     $('rmDate').value = (st.data && st.data.today) || todayLocal();
     $('rmErr').textContent = '';
   }
-
   P.openReminders = function () {
     P.show('remindersScreen');
     resetForm();
     load();
   };
-
   function load() {
     $('rmList').innerHTML = spinner();
     P.call('remList', [P.state.token], function (d) {
@@ -2361,7 +2240,6 @@ index.html
       render();
     }, function (msg) { $('rmList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
-
   function itemHtml(r) {
     var od = r.group === 'overdue';
     return '<div class="item' + (od ? ' rem-od' : '') + '"><div class="item-main">' +
@@ -2376,7 +2254,6 @@ index.html
       '<button class="btn btn-danger btn-sm" data-act="delete" data-id="' + esc(r.id) + '">Delete</button>' +
       '</div></div></div>';
   }
-
   function render() {
     var d = st.data, groups = [['overdue', 'OVERDUE', 'od'], ['today', 'TODAY', ''], ['upcoming', 'UPCOMING', '']];
     var html = '';
@@ -2396,12 +2273,10 @@ index.html
     }
     $('rmList').innerHTML = html;
   }
-
   function find(id) {
     var all = st.data ? st.data.open.concat(st.data.done) : [];
     return all.filter(function (r) { return r.id === id; })[0] || { id: id, title: id };
   }
-
   $('rmAdd').addEventListener('click', function () {
     var btn = this, data = { title: $('rmTitle').value.trim(), date: $('rmDate').value, time: $('rmTime').value, note: $('rmNote').value.trim() };
     if (!data.title) { $('rmErr').textContent = 'Title is required.'; return; }
@@ -2411,7 +2286,6 @@ index.html
       btn.disabled = false; P.toast('Added ' + id); resetForm(); load();
     }, function (msg) { btn.disabled = false; $('rmErr').textContent = msg; });
   });
-
   $('rmList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var id = b.dataset.id, act = b.dataset.act;
@@ -2434,8 +2308,42 @@ index.html
       });
     }
   });
-
   $('rmBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
+    <div id="attendanceScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="atBack">&larr; Back</button>
+    <div class="b">ATTENDANCE</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div id="atTop" class="hidden" style="margin-bottom:10px"><input id="atDate" type="date"></div>
+    <div id="atList" class="list-card"></div>
+  </div>
+</div>
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  function load() {
+    $('atList').innerHTML = '<div class="center" style="padding:30px"><div class="spinner"></div></div>';
+    P.call('attView', [P.state.token, $('atDate').value], function (d) {
+      $('atTop').classList.toggle('hidden', !d.owner);
+      if (d.owner && !$('atDate').value) $('atDate').value = d.ymd;
+      if (d.note) { $('atList').innerHTML = '<p class="muted">' + esc(d.note) + '</p>'; return; }
+      $('atList').innerHTML = (d.rows.map(function (r) {
+        var head = d.owner ? esc(r.name) : esc(P.fmtDate ? P.fmtDate(r.ymd) : r.ymd);
+        if (r.absent) return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div></div><span class="badge off">Absent</span></div>';
+        return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div>' +
+          '<div class="item-s">In ' + esc(r.inT || '-') + ' · Out ' + esc(r.outT || '-') + ' · Work ' + esc(r.work || '-') + '</div></div>' +
+          (r.late ? '<span class="badge" style="background:#fdecea;color:#c0392b">Late ' + esc(r.late) + '</span>' : '<span class="badge cov">On time</span>') + '</div>';
+      }).join('') || '<p class="muted">No attendance.</p>') +
+        (d.synced ? '<p class="muted" style="margin-top:8px">Last update: ' + esc(d.synced) + '</p>' : '');
+    }, function (m) { $('atList').innerHTML = '<p class="err">' + esc(m) + '</p>'; });
+  }
+  P.openAttendance = function () { P.show('attendanceScreen'); load(); };
+  $('atDate').addEventListener('change', load);
+  $('atBack').addEventListener('click', function () { P.loadHome(); });
 });
 </script>
   </div>
@@ -2450,19 +2358,16 @@ index.html
 (function () {
   var LS_TOKEN = 'ja_portal_token', LS_NAME = 'ja_portal_name';
   var state = { token: null, pin: '', busy: false, home: null };
-
   function $(id) { return document.getElementById(id); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.add('hidden'); }, 2800);
   }
-
   function show(id) {
     Array.prototype.forEach.call(document.querySelectorAll('#app > .screen'), function (el) {
       el.classList.toggle('hidden', el.id !== id);
@@ -2470,7 +2375,6 @@ index.html
     closeModal();
     window.scrollTo(0, 0);
   }
-
    
   function call(fn, args, ok, fail) {
     function onFail(err) {
@@ -2488,13 +2392,11 @@ index.html
       if (fail) fail(m);
     }
   }
-
   function sessionExpired() {
     state.token = null; lsDel(LS_TOKEN);
     toast('Session expired. Please log in again.');
     showLogin();
   }
-
    
   function modal(title, html) {
     $('modalTitle').textContent = title;
@@ -2503,7 +2405,6 @@ index.html
     return $('modalBody');
   }
   function closeModal() { $('modal').classList.add('hidden'); $('modalBody').innerHTML = ''; }
-
    
   var items = {};
   function fmtAmt(n) {
@@ -2533,7 +2434,6 @@ index.html
       if (P.openDone) P.openDone(it, b, after);
     });
   }
-
    
   var LS_MOBILE = 'ja_portal_mobile';
   function showLogin() {
@@ -2545,7 +2445,6 @@ index.html
     $('loginBtn').textContent = 'Login';
     show('loginScreen');
   }
-
   function submitLogin() {
     if (state.busy) return;
     var mobile = $('loginMobile').value.replace(/\D/g, '');
@@ -2572,7 +2471,6 @@ index.html
       loadHome();
     }, function (msg) { state.busy = false; $('loginBtn').disabled = false; $('loginErr').textContent = msg; });
   }
-
    
   function loadHome() {
     state.homePanel = null; 
@@ -2583,23 +2481,18 @@ index.html
   function refreshHome() {
     call('getHome', [state.token], function (h) { state.home = h; renderHome(h); });
   }
-
   function renderHome(h) {
     $('hdrUser').textContent = h.name + ' · ' + h.role;
     $('prevLogin').innerHTML = h.previousLogin
       ? 'Previous login: ' + esc(h.previousLogin.when) + ' · ' + esc(h.previousLogin.device) + '. Not you? Tell the owner.'
       : 'Previous login: first login.';
-
     $('placeholderCards').innerHTML = remCardHtml(h) + renderCards(h);
-
     $('appTiles').innerHTML = h.apps.map(function (a, i) {
       return '<div class="tile" data-i="' + i + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>';
     }).join('') || '<p style="color:var(--muted)">No apps assigned.</p>';
-
     $('tabAll').classList.toggle('hidden', !(h.role === 'Owner' || h.role === 'EA'));
     showHomeMain();
   }
-
   function renderCards(h) {
     var c = h.checklist;
     if (!c) {
@@ -2608,7 +2501,6 @@ index.html
     }
     var html = '';
     var tiles = [];
-
     
     if (c.score.team) {
       var teamPending = c.score.rows.reduce(function (s, r) { return s + (r.pending || 0); }, 0);
@@ -2636,11 +2528,9 @@ index.html
       return '<div class="' + cls + '" data-tile="' + t.key + '"><div class="ht-t">' + esc(t.title) + '</div>' +
         '<div class="ht-v">' + (t.valueHtml || esc(t.value)) + '</div><div class="ht-s">' + esc(t.sub || '') + '</div></div>';
     }).join('') + '</div>';
-
     function panel(key, inner) {
       return '<div class="hpanel' + (open === key ? '' : ' hidden') + '" data-panel="' + key + '">' + inner + '</div>';
     }
-
     
     html += '<div class="hpanel' + (open === 'score' ? '' : ' hidden') + '" data-panel="score">';
     html += '<div class="card blue"><h3>Score Card<span class="sub">' + esc(c.score.week) + '</span></h3>';
@@ -2662,7 +2552,6 @@ index.html
         '<div class="chip"><b>' + r.pending + '</b>Pending</div></div>' + srcTableHtml(r);
     }
     html += '</div></div>';
-
     
     html += panel('today', '<div class="card" id="cardToday"><h3>Today\'s Work<span class="count">' + nToday + '</span></h3>' +
       (nToday ? c.today.map(itemHtml).join('') + dToday.map(function (it) { return dlgItemHtml(it, true); }).join('')
@@ -2670,13 +2559,11 @@ index.html
       (c.dlgError ? '<p class="err">' + esc(c.dlgError) + '</p>' : '') +
       (dAwait.length ? '<div class="section-title" style="margin:14px 0 4px">AWAITING VERIFICATION (' + dAwait.length + ')</div>' +
         dAwait.map(function (it) { return dlgItemHtml(it, false); }).join('') : '') + '</div>');
-
     
     if (h.role !== 'Owner') {
       html += panel('cover', '<div class="card gold" id="cardCover"><h3>Covering Today<span class="count">' + nCover + '</span></h3>' +
         (nCover ? c.covering.map(itemHtml).join('') : '<p>Nothing today</p>') + '</div>');
     }
-
     
     if (c.payments) {
       html += '<div class="hpanel' + (open === 'pay' ? '' : ' hidden') + '" data-panel="pay">';
@@ -2691,7 +2578,6 @@ index.html
     }
     return html;
   }
-
    
   function remCardHtml(h) {
     if (h.role !== 'Owner' || (!h.reminders && !h.remindersError)) return '';
@@ -2717,7 +2603,6 @@ index.html
     call('remDone', [state.token, b.dataset.remdone], function () { toast('Reminder done'); refreshHome(); },
       function (msg) { b.disabled = false; toast(msg); });
   }
-
    
   var dlgItems = {};
   function urgBadge(u) { u = u || 'Medium'; return '<span class="badge u' + esc(u.charAt(0)) + '">' + esc(u) + '</span>'; }
@@ -2745,7 +2630,6 @@ index.html
         function (msg) { $('dgErr').textContent = msg; $('dgOk').disabled = false; });
     });
   }
-
    
   function srcTableHtml(r) {
     if (!r || !r.src) return '';
@@ -2757,7 +2641,6 @@ index.html
       }).join('') + '</table></div>' +
       '<p class="muted" style="margin-top:6px">Open = delegation tasks of this week not completed yet (counted in total, no colour).</p>';
   }
-
    
   function shortAmt(n) {
     n = Number(n) || 0;
@@ -2766,7 +2649,6 @@ index.html
     if (n >= 1e5) return '₹' + r2(n / 1e5) + 'L';
     return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
   }
-
    
   function toggleHomePanel(key) {
     state.homePanel = state.homePanel === key ? null : key;
@@ -2777,7 +2659,6 @@ index.html
       p.classList.toggle('hidden', p.dataset.panel !== state.homePanel);
     });
   }
-
   function openPerson(name) {
     var rows = (state.home && state.home.checklist && state.home.checklist.score.rows) || [];
     var r = rows.filter(function (x) { return x.name === name; })[0];
@@ -2793,9 +2674,7 @@ index.html
     }, function (msg) { var el = $('personPending'); if (el) el.innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
     return body;
   }
-
   function showHomeMain() { $('homeMain').classList.remove('hidden'); $('logsView').classList.add('hidden'); }
-
   function openApp(a) {
     var key = String(a.key).toLowerCase();
     if (key === 'checklist' && P.openChecklist) { P.openChecklist(); return; }
@@ -2804,12 +2683,12 @@ index.html
     if (key === 'rate' && P.openRate) { P.openRate(); return; }
     if (key === 'delegation' && P.openDelegation) { P.openDelegation(); return; }
     if (key === 'settings' && P.openSettings) { P.openSettings(); return; }
+    if (key === 'attendance' && P.openAttendance) { P.openAttendance(); return; }
     if (key === 'outward' && P.openOutward) { P.openOutward(); return; }
     if (key === 'reminders' && P.openReminders) { P.openReminders(); return; }
     $('csIcon').textContent = a.icon; $('csTitle').textContent = a.name;
     show('comingSoonScreen');
   }
-
    
   function openLogs() {
     $('homeMain').classList.add('hidden'); $('logsView').classList.remove('hidden');
@@ -2826,15 +2705,12 @@ index.html
       }).join('') : '<p style="color:var(--muted)">No logins yet.</p>';
     });
   }
-
   function doLogout() {
     var t = state.token; state.token = null; lsDel(LS_TOKEN);
     if (t) call('logout', [t], function () {});
     showLogin();
   }
-
    
-
    
   function compressImage(file, cb) {
     var reader = new FileReader();
@@ -2855,9 +2731,7 @@ index.html
     reader.onerror = function () { cb(null); };
     reader.readAsDataURL(file);
   }
-
   
-
   function readAttachment(file, cb) {
     var isImg = /^image\//.test(file.type);
     if (isImg) {
@@ -2873,9 +2747,7 @@ index.html
     r.onerror = function () { cb(null, 'Could not read ' + file.name); };
     r.readAsDataURL(file);
   }
-
   
-
   function picker(input, getItems, onPick, onType) {
     var wrap = document.createElement('div');
     wrap.className = 'picker-wrap';
@@ -2885,7 +2757,6 @@ index.html
     list.className = 'picker-list hidden';
     wrap.appendChild(list);
     var shown = [];
-
     function render() {
       var words = input.value.toLowerCase().split(/\s+/).filter(function (w) { return w; });
       var all = getItems();
@@ -2913,9 +2784,7 @@ index.html
       onPick(it);
     });
   }
-
   
-
   function uploadQueue(serverFn, jobs, progress, done) {
     var i = 0, errors = [];
     function next() {
@@ -2928,7 +2797,6 @@ index.html
     }
     next();
   }
-
    
   var P = window.Portal = {
     state: state, $: $, esc: esc, toast: toast, show: show, call: call,
@@ -2936,7 +2804,6 @@ index.html
     loadHome: loadHome, refreshHome: refreshHome,
     compressImage: compressImage, readAttachment: readAttachment, picker: picker, uploadQueue: uploadQueue
   };
-
    
   $('loginBtn').addEventListener('click', submitLogin);
   $('loginEye').addEventListener('click', function () {
@@ -2965,10 +2832,8 @@ index.html
   bindDone($('modalBody'), refreshHome);
   $('modalClose').addEventListener('click', closeModal);
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
-
    
   (window.PortalModules || []).forEach(function (init) { init(P); });
-
    
   var saved = lsGet(LS_TOKEN);
   if (saved) { state.token = saved; loadHome(); } else { showLogin(); }
