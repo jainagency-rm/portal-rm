@@ -1052,6 +1052,7 @@ index.html
         <div class="fld"><label>Sent to</label><input id="ouParty" placeholder="Search or type a new name"><div class="hint" id="ouPartyHint"></div></div>
         <div class="fld"><label>City</label><input id="ouCity" placeholder="City"><div class="hint" id="ouCityHint"></div></div>
         <div class="fld"><label>Courier</label><input id="ouCourier" placeholder="Search or type a courier"><div class="hint" id="ouCourierHint"></div></div>
+        <div class="fld"><label>Tracking link (optional)</label><input id="ouTrack" placeholder="Fills when you pick a courier"></div>
         <div class="fld"><label>LR No</label><input id="ouLR"></div>
         <div class="fld"><label>Items (tick and enter quantity)</label><div id="ouItems"></div>
           <input id="ouOtherName" class="hidden" style="margin-top:8px" placeholder="Name of other item (required)"></div>
@@ -1116,7 +1117,25 @@ index.html
   });
   P.picker($('ouCourier'), function () {
     return st.m.couriers.map(function (c) { return { label: c }; });
-  }, function () { updateCourierHint(); }, function () { updateCourierHint(); });
+  }, function () { updateCourierHint(); fillTrack(); }, function () { updateCourierHint(); fillTrack(); });
+   
+  function trackFor(courier, lr) {
+    var u = ((st.m.courierLinks || {})[String(courier || '').trim().toLowerCase()]) || '';
+    return u.replace(/\{LR\}/gi, encodeURIComponent(lr || ''));
+  }
+  function fillTrack() {
+    var u = trackFor($('ouCourier').value, $('ouLR').value);
+    if (u && (!$('ouTrack').value || $('ouTrack').dataset.auto === '1')) { $('ouTrack').value = u; $('ouTrack').dataset.auto = '1'; }
+  }
+  $('ouTrack').addEventListener('input', function () { this.dataset.auto = ''; });
+  $('ouLR').addEventListener('input', fillTrack);
+   
+  P.trackOutward = function (r) {
+    var u = r.trackLink || trackFor(r.courier, r.lrNo);
+    if (!u) { P.toast('No tracking link for ' + (r.courier || 'this courier') + '. Add it in Settings > Masters.'); return; }
+    if (r.lrNo && navigator.clipboard) navigator.clipboard.writeText(r.lrNo).then(function () { P.toast('LR ' + r.lrNo + ' copied'); }, function () {});
+    window.open(/^https?:\/\//i.test(u) ? u : 'https://' + u, '_blank', 'noopener');
+  };
   $('ouCity').addEventListener('input', updatePartyHints);
   function updatePartyHints() {
     var name = $('ouParty').value.trim(), code = codeOf(name);
@@ -1171,7 +1190,8 @@ index.html
   function resetForm() {
     $('ouForm').classList.remove('hidden'); $('ouDone').classList.add('hidden');
     $('ouDate').value = st.m.today || new Date().toISOString().slice(0, 10);
-    ['ouParty', 'ouCity', 'ouCourier', 'ouLR', 'ouRemarks', 'ouOtherName'].forEach(function (id) { $(id).value = ''; });
+    ['ouParty', 'ouCity', 'ouCourier', 'ouLR', 'ouRemarks', 'ouOtherName', 'ouTrack'].forEach(function (id) { $(id).value = ''; });
+    $('ouTrack').dataset.auto = '';
     ['ouPartyHint', 'ouCityHint', 'ouCourierHint', 'ouErr'].forEach(function (id) { $(id).textContent = ''; });
     ITEMS.forEach(function (it) { $('ouChk_' + it.key).checked = false; $('ouQty_' + it.key).value = 1; $('ouQty_' + it.key).disabled = true; });
     $('ouOtherName').classList.add('hidden');
@@ -1187,7 +1207,7 @@ index.html
     });
     var data = {
       postDate: $('ouDate').value, party: $('ouParty').value.trim(), partyType: st.partyType,
-      city: $('ouCity').value.trim(), courier: $('ouCourier').value.trim(), lrNo: $('ouLR').value.trim(),
+      city: $('ouCity').value.trim(), courier: $('ouCourier').value.trim(), lrNo: $('ouLR').value.trim(), trackLink: $('ouTrack').value.trim(),
       items: items, otherName: $('ouOtherName').value.trim(), remarks: $('ouRemarks').value.trim()
     };
     if (!data.party) { err.textContent = 'Sent to is required.'; return; }
@@ -1226,13 +1246,17 @@ index.html
           '<div class="item-t">' + esc(r.party) + (r.partyType ? ' <span class="badge">' + esc(r.partyType) + '</span>' : '') + '</div>' +
           '<div class="item-s">' + esc(r.postId) + ' · ' + esc(r.postDate) + (r.city ? ' · ' + esc(r.city) : '') + '</div>' +
           '<div class="item-s">' + esc(r.items.join(', ')) + (r.files.length ? ' · ' + r.files.length + ' file(s)' : '') + '</div>' +
-          '</div>' + (r.files.length ? '' : '<span class="badge" style="background:#fdecea;color:#c0392b">No photo</span>') + '</div>';
+          '</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">' +
+          (r.files.length ? '' : '<span class="badge" style="background:#fdecea;color:#c0392b">No photo</span>') +
+          '<button class="btn btn-outline btn-sm" data-track="' + i + '">Track</button></div></div>';
       }).join('') : '<p class="muted">No posts.</p>';
     }, function (msg) { $('ouList').innerHTML = '<p class="err">' + esc(msg) + '</p>'; });
   }
   var sT;
   $('ouSearch').addEventListener('input', function () { clearTimeout(sT); sT = setTimeout(loadList, 400); });
   $('ouList').addEventListener('click', function (e) {
+    var tb = e.target.closest('[data-track]');
+    if (tb) { e.stopPropagation(); P.trackOutward(st.list[+tb.dataset.track]); return; }
     var el = e.target.closest('[data-i]'); if (!el) return;
     var r = st.list[+el.dataset.i];
     function line(k, v) { return v ? '<div><b>' + esc(k) + '</b> ' + esc(v) + '</div>' : ''; }
