@@ -2335,6 +2335,106 @@ index.html
   $('rmBack').addEventListener('click', function () { P.loadHome(); });
 });
 </script>
+    <div id="listsScreen" class="screen hidden">
+  <div class="header">
+    <button class="btn btn-light" id="olBack">&larr; Back</button>
+    <div class="b">OFFICE LISTS</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="content">
+    <div class="tabs" id="olTabs">
+      <button class="btn btn-outline active" data-t="contacts">Contacts</button>
+      <button class="btn btn-outline" data-t="firstaid">First Aid</button>
+      <button class="btn btn-outline" data-t="printed">Printed Stationery</button>
+      <button class="btn btn-outline" data-t="stationery">Stationery</button>
+    </div>
+    <div id="olTop" style="display:flex;gap:8px;margin:8px 0"></div>
+    <div id="olList" class="list-card"></div>
+  </div>
+</div>
+<script>
+(window.PortalModules = window.PortalModules || []).push(function (P) {
+  var $ = P.$, esc = P.esc;
+  var st = { tab: 'contacts', d: null };
+  var LABELS = {
+    contacts: { title: 'Work (e.g. Electrician)', detail: 'Person name', add: '+ Add contact' },
+    other: { title: 'Item', detail: 'Quantity to keep', add: '+ Add item' }
+  };
+  function lab() { return st.tab === 'contacts' ? LABELS.contacts : LABELS.other; }
+  function load() {
+    $('olList').innerHTML = '<div class="center" style="padding:30px"><div class="spinner"></div></div>';
+    P.call('listOffice', [P.state.token], function (d) { st.d = d; render(); },
+      function (m) { $('olList').innerHTML = '<p class="err">' + esc(m) + '</p>'; });
+  }
+  function render() {
+    var d = st.d, items = d.lists[st.tab] || [], isC = st.tab === 'contacts';
+    Array.prototype.forEach.call($('olTabs').children, function (b) { b.classList.toggle('active', b.dataset.t === st.tab); });
+    var need = items.filter(function (x) { return x.need; }).length;
+    $('olTop').innerHTML = (d.canEdit ? '<button class="btn btn-teal btn-sm" id="olAdd">' + lab().add + '</button>' : '') +
+      (!isC && need ? '<button class="btn btn-outline btn-sm" id="olClear">Clear ticks (' + need + ')</button>' : '');
+    $('olList').innerHTML = items.map(function (x) {
+      var left = isC ? '' : '<input type="checkbox" data-need="' + esc(x.id) + '"' + (x.need ? ' checked' : '') +
+        ' style="width:22px;height:22px;flex:none" title="Need to buy">';
+      var sub = isC ? esc(x.detail) + (x.note ? ' · ' + esc(x.note) : '')
+        : (x.detail ? 'Keep: ' + esc(x.detail) : '') + (x.note ? (x.detail ? ' · ' : '') + esc(x.note) : '');
+      return '<div class="item">' + left + '<div class="item-main"><div class="item-t">' + esc(x.title) + '</div>' +
+        (sub ? '<div class="item-s">' + sub + '</div>' : '') + '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
+        (isC && x.phone ? '<a class="btn btn-teal btn-sm" href="tel:' + esc(x.phone) + '">Call</a>' : '') +
+        (d.canEdit ? '<button class="btn btn-outline btn-sm" data-edit="' + esc(x.id) + '">Edit</button>' +
+          '<button class="btn btn-danger btn-sm" data-del="' + esc(x.id) + '">Delete</button>' : '') + '</div></div>';
+    }).join('') || '<p class="muted">Nothing added yet.</p>';
+  }
+  function find(id) { return (st.d.lists[st.tab] || []).filter(function (x) { return x.id === id; })[0]; }
+  function form(x) {
+    var isC = st.tab === 'contacts', L = lab();
+    P.modal((x ? 'Edit' : 'Add') + (isC ? ' contact' : ' item'),
+      '<div class="fld"><label>' + L.title + '</label><input id="olT"></div>' +
+      '<div class="fld"><label>' + L.detail + '</label><input id="olD"></div>' +
+      (isC ? '<div class="fld"><label>Phone</label><input id="olP" type="tel"></div>' : '') +
+      '<div class="fld"><label>Note</label><input id="olN"></div>' +
+      '<div class="err" id="olErr"></div><div class="row2"><button class="btn btn-outline" id="olNo">Cancel</button>' +
+      '<button class="btn btn-teal" id="olYes">Save</button></div>');
+    $('olT').value = x ? x.title : ''; $('olD').value = x ? x.detail : ''; $('olN').value = x ? x.note : '';
+    if (isC) $('olP').value = x ? x.phone : '';
+    $('olNo').addEventListener('click', P.closeModal);
+    $('olYes').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      P.call('olSave', [P.state.token, { id: x ? x.id : '', list: st.tab, title: $('olT').value, detail: $('olD').value,
+        phone: isC ? $('olP').value : '', note: $('olN').value }],
+        function () { P.closeModal(); P.toast('Saved'); load(); },
+        function (m) { b.disabled = false; $('olErr').textContent = m; });
+    });
+  }
+  P.openLists = function () { P.show('listsScreen'); load(); };
+  $('olTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-t]'); if (!b) return; st.tab = b.dataset.t; if (st.d) render();
+  });
+  $('olTop').addEventListener('click', function (e) {
+    if (e.target.id === 'olAdd') form(null);
+    if (e.target.id === 'olClear') P.call('olClearTicks', [P.state.token, st.tab], function () { P.toast('Ticks cleared'); load(); }, P.toast);
+  });
+  $('olList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-edit]'); if (b) return form(find(b.dataset.edit));
+    b = e.target.closest('[data-del]'); if (!b) return;
+    var x = find(b.dataset.del);
+    P.modal('Delete', '<p>Delete "' + esc(x.title) + '"?</p><div class="err" id="olDErr"></div><div class="row2">' +
+      '<button class="btn btn-outline" id="olDNo">Cancel</button><button class="btn btn-danger" id="olDYes">Delete</button></div>');
+    $('olDNo').addEventListener('click', P.closeModal);
+    $('olDYes').addEventListener('click', function () {
+      var y = this; y.disabled = true;
+      P.call('olDelete', [P.state.token, x.id], function () { P.closeModal(); P.toast('Deleted'); load(); },
+        function (m) { y.disabled = false; $('olDErr').textContent = m; });
+    });
+  });
+  $('olList').addEventListener('change', function (e) {
+    var c = e.target.closest('[data-need]'); if (!c) return;
+    var x = find(c.dataset.need); x.need = c.checked; render();
+    P.call('olTick', [P.state.token, x.id, c.checked], function () {}, function (m) { P.toast(m); load(); });
+  });
+  $('olBack').addEventListener('click', function () { P.loadHome(); });
+});
+</script>
     <div id="attendanceScreen" class="screen hidden">
   <div class="header">
     <button class="btn btn-light" id="atBack">&larr; Back</button>
@@ -2357,7 +2457,11 @@ index.html
       if (d.note) { $('atList').innerHTML = '<p class="muted">' + esc(d.note) + '</p>'; return; }
       $('atList').innerHTML = (d.rows.map(function (r) {
         var head = d.owner ? esc(r.name) : esc(P.fmtDate ? P.fmtDate(r.ymd) : r.ymd);
-        if (r.absent) return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div></div><span class="badge off">Absent</span></div>';
+        if (r.holiday) return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div>' +
+          (r.inT ? '<div class="item-s">In ' + esc(r.inT) + ' · Out ' + esc(r.outT || '-') + '</div>' : '') +
+          '</div><span class="badge" style="background:#eef2f7;color:#1B3A5C">Holiday</span></div>';
+        if (r.absent) return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div></div>' +
+          '<span class="badge" style="background:#fdecea;color:#c0392b">Absent</span></div>';
         return '<div class="item"><div class="item-main"><div class="item-t">' + head + '</div>' +
           '<div class="item-s">In ' + esc(r.inT || '-') + ' · Out ' + esc(r.outT || '-') + ' · Work ' + esc(r.work || '-') + '</div></div>' +
           (r.late ? '<span class="badge" style="background:#fdecea;color:#c0392b">Late ' + esc(r.late) + '</span>' : '<span class="badge cov">On time</span>') + '</div>';
@@ -2514,7 +2618,7 @@ index.html
     $('appTiles').innerHTML = h.apps.map(function (a, i) {
       return '<div class="tile" data-i="' + i + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>';
     }).join('') || '<p style="color:var(--muted)">No apps assigned.</p>';
-    $('tabAll').classList.toggle('hidden', !(h.role === 'Owner' || h.role === 'EA'));
+    $('tabAll').classList.toggle('hidden', !h.role === 'Owner');
     showHomeMain();
   }
   function renderCards(h) {
@@ -2707,6 +2811,7 @@ index.html
     if (key === 'rate' && P.openRate) { P.openRate(); return; }
     if (key === 'delegation' && P.openDelegation) { P.openDelegation(); return; }
     if (key === 'settings' && P.openSettings) { P.openSettings(); return; }
+    if (key === 'lists' && P.openLists) { P.openLists(); return; }
     if (key === 'attendance' && P.openAttendance) { P.openAttendance(); return; }
     if (key === 'outward' && P.openOutward) { P.openOutward(); return; }
     if (key === 'reminders' && P.openReminders) { P.openReminders(); return; }
