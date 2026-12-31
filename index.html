@@ -783,6 +783,7 @@ index.html
     </div>
     <div id="inNewView">
       <div id="inForm">
+        <div class="hint hidden" id="inEditNote" style="margin-bottom:8px;font-weight:600"></div>
         <div class="fld"><label>Post date</label><input id="inDate" type="date"></div>
         <div class="fld"><label>Party</label><input id="inParty" placeholder="Search or type a new name"><div class="hint" id="inPartyHint"></div></div>
         <div class="fld"><label>City</label><input id="inCity" placeholder="City"><div class="hint" id="inCityHint"></div></div>
@@ -942,7 +943,30 @@ index.html
       if (m.partyError) P.toast(m.partyError);
     });
   }
+   
+  function editPost(r) {
+    P.closeModal();
+    switchTab('new');
+    resetForm();
+    st.editId = r.postId;
+    $('inDate').value = r.ymd || '';
+    $('inParty').value = r.party; $('inCity').value = r.city; $('inCourier').value = r.courier;
+    $('inReceipt').value = r.receiptNo; $('inRemarks').value = r.remarks;
+    st.partyType = r.partyType === 'S' || r.partyType === 'B' ? r.partyType : '';
+    ITEMS.forEach(function (it) {
+      var q = (r.qty || {})[it.key];
+      $('inChk_' + it.key).checked = !!q; $('inQty_' + it.key).disabled = !q; $('inQty_' + it.key).value = q || 1;
+    });
+    if ((r.qty || {}).Other) { $('inOtherName').classList.remove('hidden'); $('inOtherName').value = r.otherName || ''; }
+    updatePartyHints(); updateCourierHint();
+    $('inSave').textContent = 'Update ' + r.postId;
+    $('inEditNote').textContent = 'Editing ' + r.postId + '. New files will be added to it.';
+    $('inEditNote').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
   function resetForm() {
+    st.editId = '';
+    if ($('inEditNote')) { $('inEditNote').classList.add('hidden'); $('inEditNote').textContent = ''; }
     $('inForm').classList.remove('hidden'); $('inDone').classList.add('hidden');
     $('inDate').value = st.m.today || new Date().toISOString().slice(0, 10);
     ['inParty', 'inCity', 'inCourier', 'inReceipt', 'inRemarks', 'inOtherName'].forEach(function (id) { $(id).value = ''; });
@@ -967,8 +991,8 @@ index.html
     if (!data.party) { err.textContent = 'Party is required.'; return; }
     if (!any) { err.textContent = 'Tick at least one item.'; return; }
     if (items.Other && !data.otherName) { err.textContent = 'Enter the name for Other.'; return; }
-    var b = this; b.disabled = true; b.textContent = 'Saving...';
-    P.call('saveInward', [P.state.token, data], function (res) {
+    var b = this, editing = st.editId; b.disabled = true; b.textContent = 'Saving...';
+    P.call(editing ? 'updateInward' : 'saveInward', editing ? [P.state.token, editing, data] : [P.state.token, data], function (res) {
       
       if (data.courier && st.m.couriers.indexOf(data.courier) < 0) st.m.couriers.push(data.courier);
       var code = codeOf(data.party);
@@ -984,7 +1008,7 @@ index.html
             return;
           }
           $('inForm').classList.add('hidden'); $('inDone').classList.remove('hidden');
-          $('inDoneId').textContent = 'Saved ' + res.postId;
+          $('inDoneId').textContent = (editing ? 'Updated ' : 'Saved ') + res.postId;
           $('inDoneNote').textContent = jobs.length ? (jobs.length - errors.length) + ' file(s) uploaded' : '';
           window.scrollTo(0, 0);
         });
@@ -1020,10 +1044,13 @@ index.html
     P.modal(r.postId, '<div class="head-box">' +
       line('Date', r.postDate) + line('Party', r.party + (r.partyType ? ' (' + r.partyType + ')' : '')) + line('City', r.city) +
       line('Courier', r.courier) + line('Receipt', r.receiptNo) + line('Items', r.items.join(', ')) +
-      line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) + '</div>' +
+      line('Remarks', r.remarks) + line('By', r.enteredBy) + line('Saved', r.when) +
+      (r.editedBy ? line('Edited', r.editedBy + ' · ' + r.editedOn) : '') + '</div>' +
       (r.files.length ? '<div class="badges">' + r.files.map(function (u, i) {
         return '<a class="badge" href="#" data-ph="' + i + '">File ' + (i + 1) + '</a>';
-      }).join('') + '</div>' : '<p class="muted">No files.</p>'));
+      }).join('') + '</div>' : '<p class="muted">No files.</p>') +
+      '<button class="btn btn-teal btn-full" id="inEditBtn" style="margin-top:12px">Edit</button>');
+    document.getElementById('inEditBtn').addEventListener('click', function () { editPost(r); });
   });
   
   document.addEventListener('click', function (e) {
